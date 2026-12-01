@@ -1,0 +1,197 @@
+# EduMotion Documentation Conflict & Open-Decision Register (`DOC-MIG-01`)
+
+**Pinned Baseline Commit:** `48394156c20c6eee9fa0082a7247515541bf93ce` (branch `docs/edumotion-v2.1-migration`)  
+**Captured At:** 2026-12-01  
+**Authority & Precedence Rules Applied:**
+1. Explicit latest Product Owner decisions / clearly approved ADRs
+2. Current repository source code & tests at pinned commit SHA (implementation truth only)
+3. Current approved contracts (`contracts/openapi-v1.yaml`, `contracts/*.schema.json`)
+4. `docs v2/` specification baseline pack (`2.1.0-hardening-overlay`)
+5. Legacy `docs/` and `source-artifacts/`
+6. Unapproved drafts, old prompts, notes, assumptions
+
+---
+
+## Summary Table
+
+| Conflict ID | Category | Priority | Owner Decision Needed? | Target Resolution Task |
+|---|---|---|---|---|
+| [`CONF-01`](#conf-01) | Package availability & ZIP CRC gap | P0 | **YES** | `DOC-MIG-02` (pre-flight) |
+| [`CONF-02`](#conf-02) | Canonical documentation root layout | P1 | **YES** | `DOC-MIG-02` / `DOC-MIG-03` |
+| [`CONF-03`](#conf-03) | `RELEASE READY` vs `SPECIFICATION HARDENING / NO-GO` | P0 | **YES** | `DOC-MIG-04` |
+| [`CONF-04`](#conf-04) | Product scope identity (Journey/Math-Physics/Gamification vs generic/multi-curriculum LMS/CBT/Proctor) | P0 | **YES** | `DOC-MIG-04` |
+| [`CONF-05`](#conf-05) | Legacy owner approvals (`ADR-001..010`, `ASM-DEC-01..10`, `OPEN-01..05`) vs v2.1 `OPEN-001..012` | P1 | **YES** | `DOC-MIG-03` / `DOC-MIG-04` |
+| [`CONF-06`](#conf-06) | RBAC & role model mismatch (14 concrete roles / 32 perms vs v2.1 roles & object-level ownership) | P0 | **YES** | `DOC-MIG-04` / `DOC-MIG-06` |
+| [`CONF-07`](#conf-07) | Auth demo-login opt-out & hardcoded `JWT_SECRET` fallback (`VF-01`, `VF-02`) | P0 | NO (code/config audit + Owner prod gate) | `DOC-MIG-06` |
+| [`CONF-08`](#conf-08) | `docker-compose.yml` references missing root `Dockerfile` (`VF-03`) | P1 | NO (document gap & future engineering task) | `DOC-MIG-06` |
+| [`CONF-09`](#conf-09) | Unused `Redis 7` claim in `README.md` & `docker-compose.yml` vs v2.1 ADR rule (`VF-06`) | P2 | **YES** (via ADR in `DOC-MIG-06`) | `DOC-MIG-06` |
+| [`CONF-10`](#conf-10) | Stale `13` persona/user count in legacy docs vs `17` across `14` roles in commit `48394156` | P2 | NO (reconcile against current code) | `DOC-MIG-03` |
+| [`CONF-11`](#conf-11) | Arabic RTL/Harakat, regional scripts, and multi-religion primary corpus governance (`VF-05`, `VF-07`) | P1 | **YES** | `DOC-MIG-04` / `DOC-MIG-06` |
+| [`CONF-12`](#conf-12) | Assessment immutability, autosave concurrency/race, & AI job ownership (`VF-04`, `VF-08..11`) | P0 | NO (evidence audit + future engineering tasks) | `DOC-MIG-06` |
+| [`CONF-13`](#conf-13) | 47 hardcoded Windows `file:///d:/Experimen/edumotion-comprehensive-review/...` URIs across 11 `docs/` files | P2 | NO (replace with relative links) | `DOC-MIG-02` / `DOC-MIG-03` |
+| [`CONF-14`](#conf-14) | Missing repo governance/license files & unpinned external reference repo branch URLs | P1 | **YES** (license/governance) | `DOC-MIG-04` / `DOC-MIG-09` |
+
+---
+
+## Detailed Conflict Entries
+
+### `CONF-01`
+- **Category:** Source package integrity & substitution gate
+- **Priority:** `P0`
+- **Owner Decision Needed:** **YES**
+- **Target Resolution Task:** `DOC-MIG-02` (before Tier B actions)
+- **Conflicting Sources:**
+  - Migration prompt §1.1 & §5 require locating and validating `EduMotion_Specification_Baseline_Pack_v2.1.zip` (including ZIP CRC and ZIP path-traversal checks).
+  - Workspace reality (`SOURCE_OBSERVED`): zero `.zip` files exist anywhere in `D:/Experimen/edumotion-comprehensive-review`. Instead, untracked directory `docs v2/` (`37` files: `MANIFEST.json` + `36` Markdown files) and untracked root file `EduMotion_v2_1_Focused_Agent_Prompts.md` are present.
+- **Evidence:**
+  - `docs v2/MANIFEST.json` SHA-256 and byte-count verification passed **`36/36`** (`0` mismatches, `0` missing, `0` extra files, `0` UTF-8 or code-fence errors, `0` symlinks, `0` unsafe paths — see [`DOC_MIG_01_V21_PACKAGE_VALIDATION.md`](DOC_MIG_01_V21_PACKAGE_VALIDATION.md)).
+  - `EduMotion_v2_1_Focused_Agent_Prompts.md` is byte-identical (SHA-256 `f90d7d30b3db48faeb309d35ed58c802e45be4a2a5a4bde5e181f4a4c54bf64d`) to `docs v2/prompts/ALL_AGENT_PROMPTS.md`.
+  - ZIP CRC-32 and ZIP entry traversal check status: **`NOT_RUN (ARCHIVE_ABSENT)`**.
+- **Recommended Resolution:** Request explicit Product Owner confirmation that pre-extracted `docs v2/` is the authorized v2.1 source baseline (and whether `EduMotion_v2_1_Focused_Agent_Prompts.md` may be removed after copying `docs v2/` into `docs/specification-baseline/`). Do not execute Tier B actions on `docs v2/` or `EduMotion_v2_1_Focused_Agent_Prompts.md` until confirmed.
+
+### `CONF-02`
+- **Category:** Canonical documentation directory structure
+- **Priority:** `P1`
+- **Owner Decision Needed:** **YES**
+- **Target Resolution Task:** `DOC-MIG-02` / `DOC-MIG-03`
+- **Conflicting Sources:**
+  - Existing repository convention: flat `docs/` (`29` files) + `contracts/` (`5` files loaded by code/tests) + `source-artifacts/` (`24` pre-Phase-1 prototype files), with no `docs/README.md`.
+  - v2.1 preferred baseline (§7 & `docs v2/README_FIRST.md`): structured `docs/specification-baseline/` (`research/`, `product/`, `design/`, `architecture/`, `implementation/`, `prompts/`) plus `docs/README.md` and `docs/migration/`.
+- **Evidence:** `SOURCE_OBSERVED` in `docs/`, `docs v2/`, and `tests/contracts/*.test.js` (`CODE_OBSERVED` direct imports from `contracts/`).
+- **Recommended Resolution:** Adopt `docs/specification-baseline/` + `docs/README.md` + `docs/migration/archive/`, keep `contracts/` in place (to preserve zero runtime/test changes), and retain `source-artifacts/` clearly marked as historical pre-Phase-1 visual/prototype references until `DOC-MIG-05` review.
+
+### `CONF-03`
+- **Category:** Product readiness & implementation authorization status
+- **Priority:** `P0`
+- **Owner Decision Needed:** **YES**
+- **Target Resolution Task:** `DOC-MIG-04`
+- **Conflicting Sources:**
+  - `docs/implementation-status.md` (`RELEASE READY`, Phase 1–4 complete, `2026-11-24`), `docs/PHASE-4-INTEGRATION-COMPLETION-REPORT.md` (`PASS / RELEASE READY`), `docs/feature-workflow-inventory.md` (`37/37 accepted`), `docs/phase-gates.md` (`APPROVED / PASS`).
+  - `docs v2/implementation/IMPLEMENTATION_STATUS.md` (`SPECIFICATION HARDENING IN PROGRESS`, `Runtime implementation authorization: NOT GRANTED`, `NOT_AUTHORIZED`), `docs v2/README_FIRST.md` (`NO-GO conditions before implementation`), `docs v2/AUDIT_COMPARISON_AND_UPGRADE_NOTES.md §5`.
+- **Evidence:** `SOURCE_OBSERVED` across legacy Phase 1–4 docs vs v2.1 pack (`2026-12-01`). Legacy tests recorded in Phase 4 reports cover the existing Phase 1–4 codebase, whereas v2.1 introduces unimplemented target requirements and preliminary security/correctness concerns (`VF-01..11`).
+- **Recommended Resolution:** Reconcile by separating **(a) Current Phase 1–4 baseline verification status** (with pinned commit SHA and explicit known gaps `CONF-07..12`) from **(b) v2.1 target hardening & expansion scope (`NOT_AUTHORIZED` for runtime feature work until gates pass)**, and request Owner sign-off on the combined readiness state.
+
+### `CONF-04`
+- **Category:** Core product identity & feature scope
+- **Priority:** `P0`
+- **Owner Decision Needed:** **YES**
+- **Target Resolution Task:** `DOC-MIG-04`
+- **Conflicting Sources:**
+  - Current implemented product (`README.md`, `docs/FEATURE-WORKFLOW-SPECIFICATION.md`, `packages/domain/`): Adaptive Learning & **Journey Engine** (`6` visual templates with immutable chapter snapshots), **14 interactive Math/Physics question types** (`graph_plot`, `formula_input`, `diagram_label`, `simulation`, `worked_solution`, etc.), **B2C + B2B multi-tenant + Family/Parent**, separate **Mastery (spaced repetition)** vs **Gamification (XP, Hearts, Streaks, Quests)**, and **School Counseling (BK)**.
+  - v2.1 target PRD & Journeys (`docs v2/product/PRD.md`, `USER_JOURNEYS.md`, `CURRENT_PRODUCT_CAPABILITY_BASELINE.md`): broad multi-curriculum institutional LMS adding **Attendance, Promotion, Graduation, Assignment/Submission lifecycle, Gradebook weighting/appeals, Formal CBT scheduling/proctoring (`J-07..09`), Multiscript/Arabic/Regional Scripts, and Multi-Religion source governance**.
+- **Evidence:** `SOURCE_OBSERVED` in `docs v2/product/CURRENT_PRODUCT_CAPABILITY_BASELINE.md` (currently all 16 candidate existing capabilities marked `UNKNOWN`) vs `docs/FEATURE-WORKFLOW-SPECIFICATION.md` & `packages/domain/src/`.
+- **Recommended Resolution:** Preserve existing Phase 1–4 capabilities in `CURRENT_PRODUCT_CAPABILITY_BASELINE.md` via code/test inspection in `DOC-MIG-04`; escalate scope additions (attendance, gradebook, proctoring, madrasah/religious corpus, multiscript) as explicit Owner scope decisions rather than flattening Journey/Math-Physics/B2C/Family distinctions into a generic LMS.
+
+### `CONF-05`
+- **Category:** Previously approved ADRs, assumptions & colliding open-question IDs
+- **Priority:** `P1`
+- **Owner Decision Needed:** **YES**
+- **Target Resolution Task:** `DOC-MIG-03` / `DOC-MIG-04`
+- **Conflicting Sources:**
+  - Legacy `docs/ARCHITECTURE-DECISIONS.md` (`ADR-001`..`ADR-010`, marked `Accepted`), `docs/assumptions-and-open-decisions.md` (`ASM-DEC-01`..`10` + `OPEN-01`..`OPEN-05` conservative resolutions), `docs/PHASE-2-APPROVAL-PACKAGE.md` (`"oke lanjut phase 2 sampai phase4 selesai"`), `docs/phase-gates.md`.
+  - v2.1 `docs v2/product/DECISIONS_AND_OPEN_QUESTIONS.md` (`ADR-PROD-001`..`005` marked `PROPOSED`, `OPEN-001`..`OPEN-012` unassigned; mentions only 4 code facts in §4 and omits `ADR-001..010`, `ASM-DEC-01..10`, and `OPEN-01..05`).
+  - **ID Collision:** Legacy `OPEN-01..05` (Replay XP, Exam result release `release_at`, AI budget cap `$1.00` & Family 4-child limit, Minor privacy masking, Mobile math keypad) vs v2.1 `OPEN-001..012` (Institution types, Curriculum frameworks, RBAC, Exam policies, Question types, File types, AI provider, Scripts, Parent portal, Tenancy, Grade scales, Branding).
+- **Evidence:** `SOURCE_OBSERVED` in `docs/ARCHITECTURE-DECISIONS.md`, `docs/assumptions-and-open-decisions.md`, `docs/PHASE-2-APPROVAL-PACKAGE.md`, and `docs v2/product/DECISIONS_AND_OPEN_QUESTIONS.md`.
+- **Recommended Resolution:** Under Precedence Rule #1 & §1.3, do not discard legacy approved decisions. Rename legacy `OPEN-01..05` -> `LEG-OPEN-01..05` (with status `PROVISIONAL_APPLIED_PHASE_2_4`), import `ADR-001..010` and `ASM-DEC-01..10`, and ask the Owner to re-confirm or override them alongside `OPEN-001..012` in `DOC-MIG-03`/`04`.
+
+### `CONF-06`
+- **Category:** RBAC roles, permissions & object-level ownership
+- **Priority:** `P0`
+- **Owner Decision Needed:** **YES**
+- **Target Resolution Task:** `DOC-MIG-04` / `DOC-MIG-06`
+- **Conflicting Sources:**
+  - Current repository (`docs/AUTH-RBAC-TENANCY-MATRIX.md`, `packages/domain/src/enums.js`, `README.md`): `14` concrete roles (`student`, `parent`, `teacher`, `homeroom_teacher`, `counselor`, `content_author`, `reviewer`, `publisher`, `school_academic_admin`, `vice_principal`, `principal`, `school_owner`, `platform_curriculum_admin`, `platform_super_admin`) and `32` permissions, plus custom school roles UI.
+  - v2.1 (`docs v2/product/PRD.md §3`, `OPEN-003`, `VF-08`, `VF-09`): proposes `Curriculum Manager`, `Examiner/Reviewer`, `Proctor/Invigilator`, `Principal/Academic Manager`, and flags unverified object-level ownership on AI runs/items and assessment start paths.
+- **Evidence:** `SOURCE_OBSERVED` in both specs; `CODE_OBSERVED` role definitions in `packages/domain/src/enums.js`.
+- **Recommended Resolution:** Preserve the `14` implemented role IDs as the code baseline; map v2.1 role aliases (e.g., `Curriculum Manager` vs `platform_curriculum_admin`, `Examiner` vs `reviewer`) and ask Owner whether `proctor` / tenant `curriculum_manager` are new roles to add (`OPEN-003`).
+
+### `CONF-07`
+- **Category:** Security & production fail-closed defaults (`VF-01`, `VF-02`)
+- **Priority:** `P0`
+- **Owner Decision Needed:** NO (requires documentation correction & future engineering task)
+- **Target Resolution Task:** `DOC-MIG-06`
+- **Conflicting Sources:**
+  - `README.md:328-343` & `docs/DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md:20-23` instruct operators to set `ALLOW_DEMO_PERSONA_LOGIN=false` and a strong `JWT_SECRET` in production.
+  - `CODE_OBSERVED` at `48394156c20c6eee9fa0082a7247515541bf93ce`:
+    - `apps/api/src/services/auth-service.js:12`: `allowDemoPersonaLogin = process.env.ALLOW_DEMO_PERSONA_LOGIN !== 'false'` (opt-out rather than fail-closed when `NODE_ENV=production` or env var omitted).
+    - `apps/api/src/security/tokens.js:4`: `const DEFAULT_SECRET = process.env.JWT_SECRET || 'edumotion-local-dev-signing-secret-replace-in-prod';` (hardcoded fallback if `JWT_SECRET` is unset).
+- **Evidence:** `CODE_OBSERVED` (`apps/api/src/services/auth-service.js:12`, `apps/api/src/security/tokens.js:4`), `SOURCE_OBSERVED` (`docs v2/research/SECURITY_FINDINGS_REGISTER.md` `VF-01`, `VF-02`). **Not yet `REPRODUCED` via production-startup test.**
+- **Recommended Resolution:** Document accurately as `CODE_OBSERVED` under `VF-01` and `VF-02` in `DOC-MIG-06`, add fail-closed startup validation requirements to `SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md`, and log future engineering remediation task without editing runtime code in this migration.
+
+### `CONF-08`
+- **Category:** Missing container build artifact (`VF-03`)
+- **Priority:** `P1`
+- **Owner Decision Needed:** NO
+- **Target Resolution Task:** `DOC-MIG-06`
+- **Conflicting Sources:**
+  - `docker-compose.yml:30-32` defines service `api` with `build: context: .`, while `docs/PHASE-4-INTEGRATION-COMPLETION-REPORT.md` declares `RELEASE READY`.
+  - `CODE_OBSERVED`: no `Dockerfile` exists at repository root (or anywhere in repo). `README.md:363` parenthetically acknowledges *"pastikan menambahkan `Dockerfile` Node 20 bila mem-build image `api` dari `docker-compose.yml`"*, whereas `docs/DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md:33-38` only runs `docker compose up -d postgres redis` and `npm run dev:api`.
+- **Evidence:** `CODE_OBSERVED` (`docker-compose.yml:30-32`, root directory listing).
+- **Recommended Resolution:** Record `VF-03` as `CODE_OBSERVED` in `DOC-MIG-06`; update runbook/readiness docs to reflect container build gap and create future engineering task.
+
+### `CONF-09`
+- **Category:** Unused Redis infrastructure claim vs ADR policy (`VF-06`)
+- **Priority:** `P2`
+- **Owner Decision Needed:** **YES** (via ADR in `DOC-MIG-06`)
+- **Target Resolution Task:** `DOC-MIG-06`
+- **Conflicting Sources:**
+  - `README.md:76` lists `Redis 7 + Transactional Outbox PostgreSQL` under Cache/Antrean; `docker-compose.yml:19-28,41,51-52` starts `redis:7-alpine` and injects `REDIS_URL`.
+  - `CODE_OBSERVED`: zero occurrences of `redis` in `apps/` or `packages/`, and `apps/api/package.json` has no Redis client dependency. Queueing uses PostgreSQL `outbox_events` + `apps/api/src/services/outbox-worker.js`.
+  - v2.1 `docs v2/architecture/TECHNICAL_DESIGN_BASELINE.md §12.4` states *"Redis is a decision, not an assumption"* and requires an ADR comparing PostgreSQL/outbox vs Redis/BullMQ.
+- **Evidence:** `CODE_OBSERVED` across `apps/`, `packages/`, `apps/api/package.json`, `docker-compose.yml`.
+- **Recommended Resolution:** Correct `README.md` / `DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md` so they do not imply Redis is actively wired in runtime code today, and schedule an ADR in `DOC-MIG-06`.
+
+### `CONF-10`
+- **Category:** Internal legacy documentation count drift (13 vs 17 personas)
+- **Priority:** `P2`
+- **Owner Decision Needed:** NO (update against current source)
+- **Target Resolution Task:** `DOC-MIG-03`
+- **Conflicting Sources:**
+  - `README.md:112,126-146`, `apps/api/src/db/seed.js`, and `packages/services/src/fixtures/v1/personas-users-tenants.json` (updated in commit `48394156` on `2026-11-25`) define **`17` persona accounts across `14` canonical roles**.
+  - Legacy `docs/implementation-status.md:31`, `docs/MOCK-DATA-CATALOG.md:4`, `docs/PHASE-2-APPROVAL-PACKAGE.md:17`, and `docs/PHASE-3-BE-DB-COMPLETION-REPORT.md` still state **`13` personas/users** (written in commit `52c6d626` on `2026-11-24`).
+- **Evidence:** `CODE_OBSERVED` in `personas-users-tenants.json` (`17` entries in `personas`) and `git show 48394156 --stat`.
+- **Recommended Resolution:** Archive Phase 3 report in `DOC-MIG-02` and update active catalog/status docs to `17` personas across `14` roles in `DOC-MIG-03`.
+
+### `CONF-11`
+- **Category:** Multilingual, Arabic RTL/Harakat, Regional Scripts & Multi-Religion corpus requirements (`VF-05`, `VF-07`)
+- **Priority:** `P1`
+- **Owner Decision Needed:** **YES**
+- **Target Resolution Task:** `DOC-MIG-04` / `DOC-MIG-06`
+- **Conflicting Sources:**
+  - Legacy `docs/` and Phase 1–4 implementation target Bahasa Indonesia Math/Physics (`SD`, `SMP`, `SMA`, `UNIVERSITY`), with no multiscript font bundle, virtual Arabic keyboard, or regional-script rules documented in `docs/`.
+  - v2.1 (`docs v2/architecture/MULTISCRIPT_TEXT_AND_GRADING_POLICY.md`, `design/UX_UI_SPECIFICATION.md §6-9`, `OPEN-008`) requires raw-text preservation (`raw_value`), `strict_harakat` vs `ignore_harakat` Arabic grading modes, self-hosted OFL fonts for Arabic/Javanese/Sundanese/Balinese/Batak/Buginese, BiDi isolation, and institution-approved primary religious corpus metadata.
+- **Evidence:** `SOURCE_OBSERVED` in `docs v2/` vs `docs/`.
+- **Recommended Resolution:** Preserve non-destructive Unicode policy as the v2.1 technical standard (`DOC-MIG-06`), and escalate exact release priority (`OPEN-008`, Madrasah `OPEN-001`, religious corpus scope) for Owner decision in `DOC-MIG-04`.
+
+### `CONF-12`
+- **Category:** Assessment snapshot immutability, autosave concurrency & AI object ownership (`VF-04`, `VF-08..11`)
+- **Priority:** `P0`
+- **Owner Decision Needed:** NO (source-path audit & test design in `DOC-MIG-06`)
+- **Target Resolution Task:** `DOC-MIG-06`
+- **Conflicting Sources:**
+  - `docs/API-CONTRACT-PLAN.md`, `docs/PHASE-4-INTEGRATION-COMPLETION-REPORT.md`, and `docs/QA-ACCEPTANCE-TEST-PLAN.md` assert immutable exam snapshots, `Idempotency-Key` deduplication, server-authoritative timers, and deterministic AI verification.
+  - `docs v2/research/SECURITY_FINDINGS_REGISTER.md` flags `VF-04` and `VF-08..11` as `REPORTED` (AI run/item tenant/owner isolation, assessment eligibility/start checks, question version pinning at publish vs runtime latest lookup, autosave stale-write/submit-expiry race).
+- **Evidence:** `SOURCE_OBSERVED`. Neither side has a complete pinned line-by-line reproduction audit report yet.
+- **Recommended Resolution:** Keep `VF-04`, `VF-08..11` honestly labeled `REPORTED` until `DOC-MIG-06` inspects `apps/api/src/services/ai-service.js`, `assessment-service.js`, `question-service.js`, and `001_canonical_schema.sql` at pinned HEAD SHA and defines negative/race tests in the hardening plan.
+
+### `CONF-13`
+- **Category:** Non-portable hardcoded Windows `file:///` links inside repository docs
+- **Priority:** `P2`
+- **Owner Decision Needed:** NO
+- **Target Resolution Task:** `DOC-MIG-02` / `DOC-MIG-03`
+- **Conflicting Sources:**
+  - **47 hardcoded `file:///d:/Experimen/edumotion-comprehensive-review/...` URIs** exist across 11 files in `docs/` (`API-CONTRACT-PLAN.md` [4], `API-MOBILE-COMPATIBILITY.md` [4], `AUTH-RBAC-TENANCY-MATRIX.md` [2], `DATABASE-IMPLEMENTATION-PLAN.md` [1], `DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md` [3], `FRONTEND-ARCHITECTURE.md` [3], `PHASE-1-FE-COMPLETION-REPORT.md` [3], `PHASE-2-APPROVAL-PACKAGE.md` [15], `PHASE-3-BE-DB-COMPLETION-REPORT.md` [8], `PHASE-4-INTEGRATION-COMPLETION-REPORT.md` [1], `implementation-status.md` [3]).
+  - Migration safety rule #11 requires portable relative links within repository Markdown files.
+- **Evidence:** `SOURCE_OBSERVED` via Python regex link scan across all `docs/*.md` files.
+- **Recommended Resolution:** Convert `file:///` URIs to relative links when updating active docs in `DOC-MIG-02`/`DOC-MIG-03`/`DOC-MIG-08` (while keeping archived snapshots historically faithful or updating only active targets per cleanup rules).
+
+### `CONF-14`
+- **Category:** Missing repository governance/license files & unpinned external reference repo URLs
+- **Priority:** `P1`
+- **Owner Decision Needed:** **YES** (repository license & third-party reuse policy)
+- **Target Resolution Task:** `DOC-MIG-04` / `DOC-MIG-09`
+- **Conflicting Sources:**
+  - Root repository lacks `LICENSE`, `NOTICE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `docs/README.md`, and agent instruction files (`AGENTS.md`/`CLAUDE.md`/`GEMINI.md`/`CODEX.md`).
+  - `docs v2/SOURCES_AND_VERIFICATION.md` and `research/REPOSITORY_CATALOG.md` cite branch head URLs (`main`/`master`) for external repos (Moodle, Chamilo, Open edX, ILIAS, Canvas, Frappe LMS, GarudaCBT, QST, etc.) rather than immutable commit SHAs and file-level license/dependency audits.
+- **Evidence:** `SOURCE_OBSERVED` in `docs v2/SOURCES_AND_VERIFICATION.md §v2.1 evidence limitations`.
+- **Recommended Resolution:** Keep all external repository capabilities labeled `PUBLICLY_DOCUMENTED` / `NOT_INSPECTED` until pinned-commit audits occur (`DOC-MIG-04`); request Owner decision on repository license and agent instruction filename conventions.
