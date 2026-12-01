@@ -25,12 +25,14 @@
 | [`CONF-07`](#conf-07) | Auth demo-login opt-out & hardcoded `JWT_SECRET` fallback (`VF-01`, `VF-02`) | P0 | **`OPEN`** | NO (code/config audit + Owner prod gate) | `DOC-MIG-06` |
 | [`CONF-08`](#conf-08) | `docker-compose.yml` references missing root `Dockerfile` (`VF-03`) | P1 | **`OPEN`** | NO (document gap & future engineering task) | `DOC-MIG-06` |
 | [`CONF-09`](#conf-09) | Unused `Redis 7` claim in `README.md` & `docker-compose.yml` vs v2.1 ADR rule (`VF-06`) | P2 | **`OPEN`** | **YES** (via ADR in `DOC-MIG-06`) | `DOC-MIG-06` |
-| [`CONF-10`](#conf-10) | Stale `13` persona/user count in legacy docs vs `17` across `14` roles in commit `48394156` | P2 | **`OPEN`** | NO (reconcile against current code) | `DOC-MIG-03` |
+| [`CONF-10`](#conf-10) | Stale `13` persona/user count in legacy docs vs `17` across `14` roles in commit `48394156` | P2 | **`RESOLVED`** | **NO** | `DOC-MIG-03` |
 | [`CONF-11`](#conf-11) | Arabic RTL/Harakat, regional scripts, and multi-religion primary corpus governance (`VF-05`, `VF-07`) | P1 | **`OPEN`** | **YES** | `DOC-MIG-04` / `DOC-MIG-06` |
 | [`CONF-12`](#conf-12) | Assessment immutability, autosave concurrency/race, & AI job ownership (`VF-04`, `VF-08..11`) | P0 | **`OPEN`** | NO (evidence audit + future engineering tasks) | `DOC-MIG-06` |
-| [`CONF-13`](#conf-13) | 47 hardcoded Windows `file:///d:/Experimen/edumotion-comprehensive-review/...` URIs across 11 `docs/` files | P2 | **`OPEN`** | NO (replace with relative links) | `DOC-MIG-02` / `DOC-MIG-03` |
+| [`CONF-13`](#conf-13) | 47 hardcoded Windows `file:///d:/Experimen/edumotion-comprehensive-review/...` URIs across 11 `docs/` files | P2 | **`RESOLVED`** | **NO** | `DOC-MIG-02` / `DOC-MIG-03` |
 | [`CONF-14`](#conf-14) | Missing repo governance/license files & unpinned external reference repo branch URLs | P1 | **`OPEN`** | **YES** (license/governance) | `DOC-MIG-04` / `DOC-MIG-09` |
-| [`CONF-15`](#conf-15) | Retention / disposal / Git-tracking policy for untracked v2.1 input artifacts (`.zip`, `docs v2/`, root prompt) | P1 | **`OPEN`** | **YES** | `DOC-MIG-02` (Tier B) |
+| [`CONF-15`](#conf-15) | Retention / disposal / Git-tracking policy for untracked v2.1 input artifacts (`.zip`, `docs v2/`, root prompt) | P1 | **`OPEN`** | **YES** | `DOC-MIG-03` (Phase B gate) |
+| [`CONF-16`](#conf-16) | v2.1 `REPOSITORY_CATALOG.md §8` "Live-Audited" claims lack commit SHAs/test logs & missing rows in `LICENSE_AND_REUSE_GUARDRAILS.md` | P1 | **`OPEN`** | **NO** (downgrade labels & add license rows) | `DOC-MIG-04` |
+| [`CONF-17`](#conf-17) | ID namespace mismatch (`FEAT-*` / `JRN-*` / `QST-*` / `AIQ-*` / `ASM-*` / `PRG-*` vs `EM-*`) & v2.1 section numbering skips | P1 | **`OPEN`** | **NO** (RTM cross-map & editorial fix) | `DOC-MIG-04` / `DOC-MIG-07` / `DOC-MIG-08` |
 
 ---
 
@@ -147,13 +149,14 @@
 ### `CONF-10`
 - **Category:** Internal legacy documentation count drift (13 vs 17 personas)
 - **Priority:** `P2`
-- **Owner Decision Needed:** NO (update against current source)
+- **Status:** **`RESOLVED`** *(reconciled in `DOC-MIG-03`, `2026-12-01`)*
+- **Owner Decision Needed:** NO (reconciled against pinned commit `48394156`)
 - **Target Resolution Task:** `DOC-MIG-03`
 - **Conflicting Sources:**
   - `README.md:112,126-146`, `apps/api/src/db/seed.js`, and `packages/services/src/fixtures/v1/personas-users-tenants.json` (updated in commit `48394156` on `2026-11-25`) define **`17` persona accounts across `14` canonical roles**.
-  - Legacy `docs/implementation-status.md:31`, `docs/MOCK-DATA-CATALOG.md:4`, `docs/PHASE-2-APPROVAL-PACKAGE.md:17`, and `docs/PHASE-3-BE-DB-COMPLETION-REPORT.md` still state **`13` personas/users** (written in commit `52c6d626` on `2026-11-24`).
+  - Legacy `docs/implementation-status.md:31`, `docs/MOCK-DATA-CATALOG.md`, `docs/PHASE-2-APPROVAL-PACKAGE.md:17`, `docs/phase-gates.md:13`, and archived `PHASE-3-BE-DB-COMPLETION-REPORT.md` previously stated **`13` personas/users**.
 - **Evidence:** `CODE_OBSERVED` in `personas-users-tenants.json` (`17` entries in `personas`) and `git show 48394156 --stat`.
-- **Recommended Resolution:** Archive Phase 3 report in `DOC-MIG-02` and update active catalog/status docs to `17` personas across `14` roles in `DOC-MIG-03`.
+- **Resolution:** Updated `docs/MOCK-DATA-CATALOG.md` to list all `17` seeded personas across `14` canonical roles (`usr_homeroom_a`, `usr_academic_admin_a`, `usr_principal_a`, `usr_school_owner_a` appended), and annotated `docs/implementation-status.md:31`, `docs/PHASE-2-APPROVAL-PACKAGE.md:17`, and `docs/phase-gates.md:13` with historical `13` -> `17` (`48394156`) notes without erasing Phase 1–3 milestone context.
 
 ### `CONF-11`
 - **Category:** Multilingual, Arabic RTL/Harakat, Regional Scripts & Multi-Religion corpus requirements (`VF-05`, `VF-07`)
@@ -180,14 +183,14 @@
 ### `CONF-13`
 - **Category:** Non-portable hardcoded Windows `file:///` links inside repository docs
 - **Priority:** `P2`
+- **Status:** **`RESOLVED`** *(`DOC-MIG-03`, `2026-12-01` — `47/47` converted, `0` remaining)*
 - **Owner Decision Needed:** NO
 - **Target Resolution Task:** `DOC-MIG-02` / `DOC-MIG-03`
 - **Conflicting Sources:**
-  - **47 hardcoded `file:///d:/Experimen/edumotion-comprehensive-review/...` URIs** exist across 11 files in `docs/` (`API-CONTRACT-PLAN.md` [4], `API-MOBILE-COMPATIBILITY.md` [4], `AUTH-RBAC-TENANCY-MATRIX.md` [2], `DATABASE-IMPLEMENTATION-PLAN.md` [1], `DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md` [3], `FRONTEND-ARCHITECTURE.md` [3], `PHASE-1-FE-COMPLETION-REPORT.md` [3], `PHASE-2-APPROVAL-PACKAGE.md` [15], `PHASE-3-BE-DB-COMPLETION-REPORT.md` [8], `PHASE-4-INTEGRATION-COMPLETION-REPORT.md` [1], `implementation-status.md` [3]).
+  - **47 hardcoded `file:///d:/Experimen/edumotion-comprehensive-review/...` URIs** originally existed across `11` files in `docs/`.
   - Migration safety rule #11 requires portable relative links within repository Markdown files.
-- **Evidence:** `SOURCE_OBSERVED` via Python regex link scan across all `docs/*.md` files.
-- **Recommended Resolution:** Convert `file:///` URIs to relative links when updating active docs in `DOC-MIG-02`/`DOC-MIG-03`/`DOC-MIG-08` (while keeping archived snapshots historically faithful or updating only active targets per cleanup rules).
-- **Progress (`DOC-MIG-02`, 2026-12-01):** Reduced hardcoded `file:///` URIs from `47` to `35` (`12` converted to relative paths: `3` in archived `PHASE-1-FE-COMPLETION-REPORT.md`, `8` in archived `PHASE-3-BE-DB-COMPLETION-REPORT.md`, `1` in `PHASE-2-APPROVAL-PACKAGE.md:13`). Remaining `35` across `9` active `docs/*.md` files are scheduled for `DOC-MIG-03`.
+- **Evidence:** `SOURCE_OBSERVED` via Python regex scan across `README.md` and `docs/**/*.md` (`0` remaining).
+- **Resolution:** `12` URIs were converted in `DOC-MIG-02` (`3` in archived `PHASE-1-FE-COMPLETION-REPORT.md`, `8` in archived `PHASE-3-BE-DB-COMPLETION-REPORT.md`, `1` in `PHASE-2-APPROVAL-PACKAGE.md:13`), and all remaining `35` URIs across `9` active `docs/*.md` files (`API-CONTRACT-PLAN.md` [4], `API-MOBILE-COMPATIBILITY.md` [4], `AUTH-RBAC-TENANCY-MATRIX.md` [2], `DATABASE-IMPLEMENTATION-PLAN.md` [1], `DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md` [3], `FRONTEND-ARCHITECTURE.md` [3], `PHASE-2-APPROVAL-PACKAGE.md` [14], `PHASE-4-INTEGRATION-COMPLETION-REPORT.md` [1], `implementation-status.md` [3]) were converted to verified relative links in `DOC-MIG-03`.
 
 ### `CONF-14`
 - **Category:** Missing repository governance/license files & unpinned external reference repo URLs
@@ -205,7 +208,7 @@
 - **Priority:** `P1`
 - **Status:** **`OPEN`** *(split cleanly from `CONF-01` after ZIP revalidation resolved package integrity)*
 - **Owner Decision Needed:** **YES**
-- **Target Resolution Task:** `DOC-MIG-02` (Tier B gate alongside `CONF-02`)
+- **Target Resolution Task:** `DOC-MIG-03` (Phase B gate alongside `CONF-02`)
 - **Conflicting / Unresolved Question:**
   - Three untracked v2.1 source inputs currently sit in the repository working tree:
     1. `EduMotion_Specification_Baseline_Pack_v2.1.zip` (`93,340` B, `??` untracked)
@@ -214,3 +217,29 @@
   - Under Git safety and non-destructive cleanup rules, agents must not commit, move, or delete untracked user files without explicit Product Owner instruction.
 - **Evidence (`SOURCE_OBSERVED`):** `git status --short` on `docs/edumotion-v2.1-migration` and SHA-256 verification in [`DOC_MIG_01_V21_PACKAGE_VALIDATION.md`](DOC_MIG_01_V21_PACKAGE_VALIDATION.md).
 - **Recommended Resolution:** Keep `EduMotion_Specification_Baseline_Pack_v2.1.zip`, `docs v2/`, and `EduMotion_v2_1_Focused_Agent_Prompts.md` untouched and unstaged until the Owner explicitly confirms: (a) whether to keep `EduMotion_Specification_Baseline_Pack_v2.1.zip` untracked/ignored, archive it, or remove it locally after copying into `docs/specification-baseline/`; (b) whether original `docs v2/` stays untracked or may be removed once working copies exist in `docs/specification-baseline/` (contingent on `CONF-02`); and (c) whether the duplicate `EduMotion_v2_1_Focused_Agent_Prompts.md` may be deleted.
+
+### `CONF-16`
+- **Category:** Reference repository overclaim & incomplete license coverage in v2.1 `research/`
+- **Priority:** `P1`
+- **Status:** **`OPEN`** *(surfaced during `DOC-MIG-03` reconciliation)*
+- **Owner Decision Needed:** NO (harmonize to honest evidence labels in `DOC-MIG-04`)
+- **Target Resolution Task:** `DOC-MIG-04`
+- **Conflicting Sources:**
+  - `docs v2/research/REPOSITORY_CATALOG.md §8` (`Pembaruan v2.0`) labels 7 additional repos (`frappe/lms`, `garudacbt/cbt`, `bobb34/QST`, `robyn-collie/quizweaver`, `mk-knight23/MK-QuizFlow`, `cgrevisse/moodle-qbank_genai`, `vosslab/qti_package_maker`) as `"Terverifikasi (Live-Audited 1 Desember 2026)"` / `"2.261 pytest passing"` / `"Pola yang Diadopsi ke EduMotion"`, with zero pinned commit SHAs, zero inspected file/line paths, and zero local test logs.
+  - `docs v2/SOURCES_AND_VERIFICATION.md` & `research/SOURCE_CODE_AUDIT_PROTOCOL.md` & `README_FIRST.md` forbid claiming `CODE_VERIFIED` or test passing without pinned commit SHAs, inspected paths, and run evidence.
+  - `docs v2/research/LICENSE_AND_REUSE_GUARDRAILS.md §2` omits all 7 §8 repositories (`frappe/lms`, `garudacbt/cbt`, `bobb34/QST`, `quizweaver`, `MK-QuizFlow`, `moodle-qbank_genai`, `qti_package_maker`).
+- **Evidence (`SOURCE_OBSERVED`):** Direct inspection of `docs v2/research/REPOSITORY_CATALOG.md:89-101` and `docs v2/research/LICENSE_AND_REUSE_GUARDRAILS.md:9-20`.
+- **Recommended Resolution:** During `DOC-MIG-04`, downgrade §8 entries to `PUBLICLY_DOCUMENTED` / `NOT_INSPECTED` until pinned-commit audits occur, change `"Pola yang Diadopsi"` to candidate patterns pending audit, and add all 7 repos (noting GPL-2.0/GPL-3.0/AGPL-3.0/LGPL-3.0/MIT signals) to `LICENSE_AND_REUSE_GUARDRAILS.md`.
+
+### `CONF-17`
+- **Category:** Legacy-vs-v2.1 requirement/test ID namespace gap & v2.1 editorial section-numbering skips
+- **Priority:** `P1`
+- **Status:** **`OPEN`** *(surfaced during `DOC-MIG-03` reconciliation)*
+- **Owner Decision Needed:** NO (explicit cross-mapping & editorial fix in `DOC-MIG-04`/`07`/`08`)
+- **Target Resolution Task:** `DOC-MIG-04` / `DOC-MIG-07` / `DOC-MIG-08`
+- **Conflicting Sources:**
+  - Executable tests in `tests/unit/qa-acceptance-domain.test.js` and legacy specs use IDs `FEAT-*`, `JRN-001..015`, `QST-001..010`, `AIQ-001..010`, `ASM-001..008`, `PRG-001..007` (`docs/QA-ACCEPTANCE-TEST-PLAN.md`, `docs/FE-TO-API-TRACEABILITY.md`, `docs/feature-workflow-inventory.md`).
+  - v2.1 RTM and Task Registry (`docs v2/product/REQUIREMENTS_TRACEABILITY.md`, `implementation/ROADMAP_AND_TASK_REGISTRY.md`) introduce new `EM-SEC-*`, `EM-CUR-*`, `EM-ACA-*`, `EM-LRN-*`, `EM-QB-*`, `EM-ASM-*`, `EM-AI-*`, `EM-I18N-*`, `EM-OPS-*`, `EM-QA-*` and `EM-000..021` IDs without mapping to existing `FEAT-*`/`JRN-*`/`QST-*`/`AIQ-*`/`ASM-*`/`PRG-*` IDs.
+  - Additionally, v2.1 overlay files skip section numbers (`PRD.md` jumps from `## 9.` to `## 12.`; `REQUIREMENTS_TRACEABILITY.md` jumps from `## 3.` to `## 8.`).
+- **Evidence (`SOURCE_OBSERVED`):** Direct inspection of `docs v2/product/PRD.md:137-142`, `docs v2/product/REQUIREMENTS_TRACEABILITY.md:97-102`, and `tests/unit/qa-acceptance-domain.test.js`.
+- **Recommended Resolution:** Preserve both ID schemes without renaming implemented test IDs; build an explicit RTM cross-map in `DOC-MIG-04`/`DOC-MIG-07` and renumber skipped section headings cleanly in `DOC-MIG-04`/`DOC-MIG-08`.

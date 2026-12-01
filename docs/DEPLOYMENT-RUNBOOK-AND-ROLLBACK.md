@@ -9,7 +9,7 @@
 
 ## 1. Variabel Environment & Konfigurasi (`Single Config Switch`)
 
-Rujukan templat: [.env.example](file:///d:/Experimen/edumotion-comprehensive-review/.env.example)
+Rujukan templat: [.env.example](../.env.example)
 
 | Variabel | Aplikasi | Nilai Dev Lokal | Nilai Staging / Produksi Wajib |
 |---|---|---|---|
@@ -72,9 +72,9 @@ npm run dev:mobile
 ## 4. Prosedur Backup, Restore, Migrasi Aman, Rollback & Rotasi Secret
 
 1. **Backup Sebelum Migrasi:**
-   Jalankan `exportDatabaseBackup(db)` ([backup-restore.js](file:///d:/Experimen/edumotion-comprehensive-review/apps/api/src/db/backup-restore.js)) atau `pg_dump` sebelum menerapkan skrip migrasi `00N_*.sql` baru di staging/produksi. Simpan hasil beserta `checksumSha256`.
+   Jalankan `exportDatabaseBackup(db)` ([backup-restore.js](../apps/api/src/db/backup-restore.js)) atau `pg_dump` sebelum menerapkan skrip migrasi `00N_*.sql` baru di staging/produksi. Simpan hasil beserta `checksumSha256`.
 2. **Aturan Migrasi Aditif & Forward-Fix:**
-   Skrip migrasi di [apps/api/migrations/](file:///d:/Experimen/edumotion-comprehensive-review/apps/api/migrations/001_canonical_schema.sql) dicatat dengan checksum SHA-256 pada tabel `schema_migrations`. Jangan mengubah isi skrip yang sudah diterapkan; perbaikan skema memakai file baru (`003_...sql`) dalam transaksi.
+   Skrip migrasi di [apps/api/migrations/](../apps/api/migrations/001_canonical_schema.sql) dicatat dengan checksum SHA-256 pada tabel `schema_migrations`. Jangan mengubah isi skrip yang sudah diterapkan; perbaikan skema memakai file baru (`003_...sql`) dalam transaksi.
 3. **Rollback Aplikasi & Data:**
    - **Rollback API/FE:** Kembalikan container image / build tag sebelumnya; kontrak `/api/v1` aditif menjamin klien lama tetap kompatibel.
    - **Rollback Skema:** Gunakan backup snapshot terverifikasi melalui `restoreDatabaseBackup(db, backupPayload)` (untuk dev/staging) atau `pg_restore` snapshot sebelum migrasi.

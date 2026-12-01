@@ -1,7 +1,7 @@
 # Rencana Implementasi Database EduMotion (PostgreSQL)
 
 **Target Lokasi Migrasi (Phase 3):** `apps/api/migrations/` (`001_canonical_schema.sql`, `002_indexes_and_guards.sql`)  
-**Model Acuan:** [CANONICAL-DATA-MODEL.md](file:///d:/Experimen/edumotion-comprehensive-review/docs/CANONICAL-DATA-MODEL.md)
+**Model Acuan:** [CANONICAL-DATA-MODEL.md](CANONICAL-DATA-MODEL.md)
 
 ---
 

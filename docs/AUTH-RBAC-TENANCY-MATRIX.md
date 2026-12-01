@@ -1,6 +1,6 @@
 # Matriks Auth, RBAC, Tenancy Scope & Entitlement (Phase 2–4)
 
-**Sumber Kebenaran Kode:** [enums.js](file:///d:/Experimen/edumotion-comprehensive-review/packages/domain/src/enums.js) & [rbac-engine.js](file:///d:/Experimen/edumotion-comprehensive-review/packages/domain/src/rbac-engine.js)  
+**Sumber Kebenaran Kode:** [enums.js](../packages/domain/src/enums.js) & [rbac-engine.js](../packages/domain/src/rbac-engine.js)  
 **Penegakan Otoritatif:** Ditegakkan pada lapisan service backend (`apps/api/src/services/*`) berdasarkan token Bearer terverifikasi server, bukan hanya guard UI.
 
 ---
