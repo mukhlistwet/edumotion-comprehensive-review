@@ -2,8 +2,8 @@
 
 **Current Task Status:** `DOC-MIG-03` — Reconcile Old Documentation with v2.1 (`PARTIAL` — Phase A reconciliation matrix, `CONF-10`, & `CONF-13` complete; Phase B physical instantiation of `docs/specification-baseline/` + `docs/README.md` blocked on Owner approval of `CONF-02` & `CONF-15`)  
 **Next Eligible Task:** Complete **`DOC-MIG-03` (Phase B: Physical Baseline Instantiation & Final Merge Check)** *(so `DOC-MIG-04` can then harmonize `docs/specification-baseline/research/` and `product/`)*  
-**Migration Branch:** `docs/edumotion-v2.1-migration`  
-**Pre-Migration Baseline SHA:** `48394156c20c6eee9fa0082a7247515541bf93ce` (commits on branch: `DOC-MIG-01` `a6eac2c3...`, revalidation `7baa2d04...`, `DOC-MIG-02` `dfe476d5...`, `DOC-MIG-03` Phase A recorded on branch log)
+**Current Merged Baseline on `main`:** `DOC-MIG-01` (`a6eac2c3...`), archive revalidation (`7baa2d04...`), `DOC-MIG-02` (`dfe476d5...`), and `DOC-MIG-03` Phase A (`5d49234f...`) merged into `main` (pre-migration `main` was `48394156c20c6eee9fa0082a7247515541bf93ce`)  
+**Active Migration Branch:** `docs/edumotion-v2.1-migration` (synced with `main`)
 
 ---
 
@@ -29,7 +29,7 @@ Before the next agent creates `docs/specification-baseline/` and `docs/README.md
 ```text
 EduMotion — Documentation Cleanup, Reconciliation & v2.1 Migration (Session 4: Complete DOC-MIG-03 Phase B ONLY)
 MODE: DOCUMENTATION-ONLY MIGRATION
-Branch: docs/edumotion-v2.1-migration
+Target migration branch: docs/edumotion-v2.1-migration (synced from main)
 Execution policy: Execute ONLY DOC-MIG-03 Phase B in this session to finalize DOC-MIG-03 -> COMPLETE. Do NOT run DOC-MIG-04 or later tasks, and do not modify any runtime source code, database schema, migrations, tests, dependencies, or UI.
 
 1. Read the current migration state first:
@@ -39,7 +39,10 @@ Execution policy: Execute ONLY DOC-MIG-03 Phase B in this session to finalize DO
    - docs/migration/reports/DOC_MIG_01_V21_PACKAGE_VALIDATION.md
    - docs/migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-03.md
 
-2. Record Git baseline (repo root, branch, starting HEAD SHA, git status --short, remote). Ensure you are on docs/edumotion-v2.1-migration with zero dirty tracked changes.
+2. Record Git baseline & ensure branch hygiene (NEVER commit directly to main during migration work):
+   - Record repo root, current branch, starting HEAD SHA, `git status --short`, and `git remote -v`.
+   - Confirm zero dirty tracked changes. If currently on `main`, fast-forward/sync and switch to the migration branch (`git checkout -B docs/edumotion-v2.1-migration main`, or `git checkout docs/edumotion-v2.1-migration` if already ahead/synced with `main`).
+   - Preserve untouched & unstaged `EduMotion_Specification_Baseline_Pack_v2.1.zip`, `docs v2/`, and `EduMotion_v2_1_Focused_Agent_Prompts.md` unless explicitly authorized under CONF-15.
 
 3. Enforce Owner Gates (CONF-02 & CONF-15) — FAIL CLOSED if CONF-02 is still unapproved:
    - If the Product Owner explicitly approves CONF-02 in the prompt:
