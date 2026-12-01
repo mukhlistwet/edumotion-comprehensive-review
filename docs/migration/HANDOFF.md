@@ -1,82 +1,87 @@
 # Documentation Migration Handoff
 
-**Current Task Status:** `DOC-MIG-04` — Product and research baseline harmonization (**`COMPLETE`** + Post-`DOC-MIG-04` Safe Cleanup & [`CONF-15`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-15) **`RESOLVED`** — [`CONF-16`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-16) **`RESOLVED`**; all `18` capabilities grounded with `0` `UNKNOWN` at pinned SHA `48394156c20c6eee9fa0082a7247515541bf93ce` + live Vitest `44/44` PASS; `6` `DOC-MIG-04`-absorbed legacy docs archived to `docs/migration/archive/phase-1-4/` leaving `19` active `docs/*.md` for `DOC-MIG-05..07`; redundant untracked `docs v2/` & `EduMotion_v2_1_Focused_Agent_Prompts.md` removed while keeping `EduMotion_Specification_Baseline_Pack_v2.1.zip` locally untracked `??`)  
-**Next Eligible Task:** **`DOC-MIG-05` — Design and screen specification harmonization** ONLY  
-**Current Merged Baseline on `main`:** `DOC-MIG-01`, archive revalidation, `DOC-MIG-02`, `DOC-MIG-03` Phase A & Phase B, and `DOC-MIG-04` merged into `main` (pre-migration `main` was `48394156c20c6eee9fa0082a7247515541bf93ce`)  
+**Current Task Status:** `DOC-MIG-05` — Design and screen specification harmonization (**`COMPLETE`** — `74` unique `SCR-*` rows mapped in [`SCREEN_COVERAGE_REGISTER.md`](../specification-baseline/design/SCREEN_COVERAGE_REGISTER.md): `57` explicit Web routes + `*` fallback = `58` Web rows, `8` Mobile screens, `8` `PROPOSED / NOT_IMPLEMENTED` screens; `21/21` existing `tests/artifacts/**/*.png` indexed with `ASM-DEC-02` `react-native-web` caveat; `63` remaining uncaptured rows marked `NOT_VISUALLY_VERIFIED`; `0` `TBD`; `0` `PENDING_DOC_MIG_05` pointers in `REQUIREMENTS_TRACEABILITY.md`; `UX_UI_SPECIFICATION.md` & `SCREEN_SPECIFICATION_TEMPLATE.md` harmonized; [`OPEN-012`](../specification-baseline/product/DECISIONS_AND_OPEN_QUESTIONS.md#6-v21-open-product--migration-decisions-open-001open-012--conf-0306-conf-11-conf-14-conf-15) visual approval `Pending`, [`CONF-11`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-11) `OPEN`)  
+**Next Eligible Task:** **`DOC-MIG-06` — Architecture, security & assessment specification harmonization** ONLY  
+**Current Merged Baseline on `main`:** `DOC-MIG-01`..`DOC-MIG-05` + `CONF-15` cleanup merged into `main` (pre-migration runtime baseline pinned at `48394156c20c6eee9fa0082a7247515541bf93ce`)  
 **Active Migration Branch:** `docs/edumotion-v2.1-migration` (synced with `main`)
 
 ---
 
-## 1. Pre-Flight Owner Decisions Relevant to `DOC-MIG-05` (Fail-Closed If Unanswered)
+## 1. Pre-Flight Owner Decisions Relevant to `DOC-MIG-06` (Fail-Closed If Unanswered)
 
-If the Product Owner has not explicitly answered any of the `OPEN` items below before `DOC-MIG-05` begins, **do NOT guess or silently choose** — keep existing Phase 1–4 visual facts grounded (`CODE_OBSERVED` / `SOURCE_OBSERVED` Phase 4 PNGs / `NOT_VISUALLY_VERIFIED`) and mark v2.1 design additions cleanly as `PROPOSAL` / `OPEN_QUESTION`:
+If the Product Owner has not explicitly resolved any of the `OPEN` conflicts below before `DOC-MIG-06` begins, **do NOT guess or edit runtime code/schema/tests** — document `CODE_OBSERVED` facts accurately at pinned SHA `48394156c20c6eee9fa0082a7247515541bf93ce` (never fabricate `REPRODUCED` unless a test or reproduction check was actually run), and keep unapproved architectural expansions marked `PROPOSAL` / `OPEN_QUESTION`:
 
-1. **`OPEN-012` (`P1`, `OPEN_QUESTION`) — Visual Direction & Screen Approval Gate:** Screen specifications in `design/SCREEN_COVERAGE_REGISTER.md` remain `Pending` Owner approval until reviewed against real Phase 4 screenshots (`tests/artifacts/viewports/` [15] + `tests/artifacts/integration/` [6]), `source-artifacts/` historical prototypes, and responsive/accessibility requirements. Do not mark any screen `VERIFIED` or `APPROVED` without explicit evidence.
-2. **`CONF-11` / `OPEN-008` (`P1`, `OPEN`) — Arabic RTL, BiDi & Indonesian Regional Script Scope:** Current UI (`apps/web/index.html`, `theme.css`, `AppShells.jsx`) uses LTR Indonesian Latin (`Nunito` / `Nunito Sans`) + KaTeX (`ASM-DEC-06`, `VF-07`) with zero RTL layout or self-hosted OFL Arabic/Nusantara fonts (`SCR-STU-RTL-001` is `PROPOSAL`). Document RTL/multiscript UI rules as target `PROPOSAL` requirements without claiming implemented support.
-3. **`CONF-04` (`P0`, `OPEN`) — Target LMS / CBT Screens vs Implemented Phase 1–4 Screens:** Keep all `57` explicit (`+ *`) Web routes (`AppRouter.jsx`) and `8` Mobile screens (`MobileScreens.jsx`, `App.jsx`) intact; mark proposed screens lacking routes (e.g., Assignment/Submission, CBT Proctor Console, Weighted Gradebook, Arabic/Regional RTL Preview `SCR-STU-RTL-001`) honestly as `PROPOSED / NOT_IMPLEMENTED`.
-4. **`CONF-06` (`P0`, `OPEN`) — Role Guards on Routes (`RoleScopeGuard.jsx`):** Map routes strictly to the `14` implemented roles / `32` permissions in `packages/domain/src/enums.js` and `docs/route-and-role-matrix.md`, noting proposed `Proctor` / tenant `Curriculum Manager` mappings (`OPEN-003`) as `OPEN_QUESTION`.
-5. **`CONF-15` (`RESOLVED`):** Redundant `docs v2/` and `EduMotion_v2_1_Focused_Agent_Prompts.md` were removed; preserve ONLY `EduMotion_Specification_Baseline_Pack_v2.1.zip` untouched & unstaged (`??`) in `D:/Experimen/edumotion-comprehensive-review`.
+1. **`CONF-07` (`P0`, `OPEN`) — Fail-Closed Production Defaults (`VF-01`, `VF-02`):** Inspect `apps/api/src/services/auth-service.js:L12` (`ALLOW_DEMO_PERSONA_LOGIN !== 'false'`) and `apps/api/src/security/tokens.js:L4` (`JWT_SECRET` hardcoded fallback) at pinned SHA `48394156`, record exact `CODE_OBSERVED` findings in `SECURITY_FINDINGS_REGISTER.md`, and specify fail-closed remediation requirements in `SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md` without editing runtime code.
+2. **`CONF-08` (`P1`, `OPEN`) — Missing Root `Dockerfile` (`VF-03`):** Document `docker-compose.yml:L30-32` (`build: context: .`) vs missing `Dockerfile` accurately in `TECHNICAL_DESIGN_BASELINE.md`, `SECURITY_FINDINGS_REGISTER.md`, and active runbook [`DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md`](../DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md).
+3. **`CONF-09` (`P2`, `OPEN`) — Unused `Redis 7` ADR Policy (`VF-06`):** Confirm `0` runtime Redis dependencies (`outbox_events` + PostgreSQL + in-memory `rate-limiter.js`) and record a clear ADR comparison (PostgreSQL Outbox vs Redis/BullMQ, `OPEN_QUESTION` / `PROPOSAL` awaiting Owner selection) in `TECHNICAL_DESIGN_BASELINE.md`.
+4. **`CONF-06` & `CONF-12` (`P0`, `OPEN`) — RBAC Call-Path Ownership & Assessment Concurrency (`VF-04`, `VF-08..11`):** Inspect `apps/api/src/services/ai-service.js`, `assessment-service.js`, `question-service.js`, `authz-helpers.js`, `outbox-worker.js`, `sql-repositories.js`, `packages/domain/src/question-engine.js`, and `001_canonical_schema.sql` / `002_indexes_and_guards.sql` line-by-line to classify `VF-04..11` strictly with observed evidence (`CODE_OBSERVED`, `REPORTED`, or `TEST_VERIFIED` — never fabricate `REPRODUCED`), and specify remediation/negative-race tests in `SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md`.
+5. **`CONF-11` (`P1`, `OPEN`) — Multiscript Text & Religious Corpus Policy (`VF-05`, `VF-07`, `OPEN-001`, `OPEN-008`):** Harmonize `architecture/MULTISCRIPT_TEXT_AND_GRADING_POLICY.md` with `question-engine.js:L666-755` (`VF-05` normalization risk) and `UX_UI_SPECIFICATION.md §§6, 7, 9`, preserving `raw_value`, grading profile flags, and primary religious corpus metadata as `PROPOSAL` / `OPEN_QUESTION`.
+6. **`CONF-15` (`RESOLVED`):** Preserve `EduMotion_Specification_Baseline_Pack_v2.1.zip` untouched and unstaged (`??`) in `D:/Experimen/edumotion-comprehensive-review` and keep `docs/specification-baseline/MANIFEST.json` untouched.
 
 ---
 
-## 2. Copy-Ready Prompt for Next Session (`DOC-MIG-05` ONLY)
+## 2. Copy-Ready Prompt for Next Session (`DOC-MIG-06` ONLY)
 
 ```text
-EduMotion — Documentation Cleanup, Reconciliation & v2.1 Migration (Session 6: DOC-MIG-05 ONLY)
+EduMotion — Documentation Cleanup, Reconciliation & v2.1 Migration (Session 7: DOC-MIG-06 ONLY)
 MODE: DOCUMENTATION-ONLY MIGRATION
 Target migration branch: docs/edumotion-v2.1-migration
-Execution policy: Execute ONLY DOC-MIG-05 (Design and screen specification harmonization) in this session. Do NOT run DOC-MIG-06 or later tasks, and do not modify any runtime source code, database schema, migrations, tests, dependencies, or UI.
+Execution policy: Execute ONLY DOC-MIG-06 (Architecture, security & assessment specification harmonization) in this session. Do NOT run DOC-MIG-07 or later tasks, and do not modify any runtime source code, database schema, migrations, tests, dependencies, or UI.
 
 1. Read the current migration state first:
    - docs/README.md
    - docs/migration/DOCUMENTATION_MIGRATION_TASKS.md
    - docs/migration/mappings/LEGACY_TO_V21_MAPPING.md
-   - docs/migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md (CONF-04, CONF-06, CONF-11, CONF-17)
-   - docs/migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-04.md
-   - docs/migration/reports/CLEANUP_CHANGELOG.md (§5 Post-DOC-MIG-04 archive & CONF-15 closure)
-   - Design sources to reconcile:
-     * docs/specification-baseline/design/UX_UI_SPECIFICATION.md
-     * docs/specification-baseline/design/SCREEN_SPECIFICATION_TEMPLATE.md
-     * docs/specification-baseline/design/SCREEN_COVERAGE_REGISTER.md
-     * docs/route-and-role-matrix.md
-     * docs/UX-AND-RESPONSIVE-AUDIT.md
-     * docs/MOCK-DATA-CATALOG.md
-     * docs/FRONTEND-ARCHITECTURE.md (design-token/Tailwind UI rules only — leave architecture/ for DOC-MIG-06)
-     * docs/specification-baseline/product/REQUIREMENTS_TRACEABILITY.md & USER_JOURNEYS.md (for SCR-* ID alignment)
-     * Code/assets to inspect (read-only): apps/web/src/app/AppRouter.jsx, apps/web/src/app/AppShells.jsx, apps/web/src/app/RoleScopeGuard.jsx, apps/web/src/styles/theme.css, apps/web/index.html, packages/design-tokens/, apps/mobile/App.jsx, apps/mobile/src/screens/MobileScreens.jsx, tests/artifacts/viewports/ (15 PNGs), tests/artifacts/integration/ (6 PNGs), and source-artifacts/* historical visual specs.
+   - docs/migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md (CONF-04, CONF-06..09, CONF-11, CONF-12, CONF-17)
+   - docs/migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-05.md
+   - Target v2.1 documents to reconcile:
+     * docs/specification-baseline/architecture/TECHNICAL_DESIGN_BASELINE.md
+     * docs/specification-baseline/architecture/MULTISCRIPT_TEXT_AND_GRADING_POLICY.md
+     * docs/specification-baseline/research/SECURITY_FINDINGS_REGISTER.md (VF-01..11 pinned code verification)
+     * docs/specification-baseline/implementation/SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md
+     * docs/specification-baseline/product/REQUIREMENTS_TRACEABILITY.md (ONLY to resolve PENDING_DOC_MIG_06 pointers — do not alter EM-* definitions or design/*)
+   - Active legacy architecture/security/ops docs to absorb & reconcile (keep files in place unless explicitly instructed to archive in DOC-MIG-07):
+     * docs/CANONICAL-DATA-MODEL.md, docs/ERD.md, docs/DATABASE-IMPLEMENTATION-PLAN.md
+     * docs/BACKEND-IMPLEMENTATION-PLAN.md, docs/API-AND-EVENT-CONTRACTS.md, docs/API-CONTRACT-PLAN.md, docs/API-MOBILE-COMPATIBILITY.md
+     * docs/AUTH-RBAC-TENANCY-MATRIX.md, docs/FRONTEND-ARCHITECTURE.md, docs/DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md, docs/QA-ACCEPTANCE-TEST-PLAN.md, docs/ARCHITECTURE-DECISIONS.md
+   - Code & contracts to inspect (read-only at pinned SHA 48394156c20c6eee9fa0082a7247515541bf93ce):
+     * contracts/openapi-v1.yaml (86 paths), contracts/*.schema.json, contracts/journey-template-catalog.json
+     * apps/api/migrations/001_canonical_schema.sql, 002_indexes_and_guards.sql
+     * apps/api/src/loopback-app.js, express-alt-app.js, server.js, http/api-v1-router.js, http/middlewares.js, repositories/sql-repositories.js
+     * apps/api/src/security/* (tokens.js, password.js, media-validator.js, rate-limiter.js, logger.js, errors.js)
+     * apps/api/src/services/* (auth-service.js, authz-helpers.js, ai-service.js, assessment-service.js, question-service.js, journey-service.js, learning-service.js, gamification-service.js, school-admin-service.js, outbox-worker.js)
+     * apps/api/src/db/migrate.js, seed.js, backup-restore.js, pool.js
+     * packages/domain/src/* (question-engine.js, assessment-engine.js, journey-engine.js, mastery-engine.js, gamification-engine.js, ai-pipeline.js, rbac-engine.js, state-machines.js)
+     * packages/services/src/* (http-client, token manager, mock/http adapters) & docker-compose.yml
 
 2. Record Git baseline & verify branch hygiene (NEVER commit directly to main during migration work):
    - Record repo root, current branch, starting HEAD SHA, `git status --short`, and `git remote -v`.
-   - Confirm you are on `docs/edumotion-v2.1-migration` with zero dirty tracked changes (if a sibling worktree holds the branch cleanly or you are on main/detached, switch cleanly to `docs/edumotion-v2.1-migration`).
-   - Preserve untouched and unstaged `EduMotion_Specification_Baseline_Pack_v2.1.zip` (`CONF-15` `RESOLVED` local backup in primary worktree).
-   - Preserve `docs/specification-baseline/MANIFEST.json` untouched as the original v2.1 pack checksum record (do NOT edit or overwrite it).
+   - Confirm you are on `docs/edumotion-v2.1-migration` with zero dirty tracked changes (detach any sibling worktree cleanly if needed).
+   - Preserve untouched and unstaged `EduMotion_Specification_Baseline_Pack_v2.1.zip` (`CONF-15` `RESOLVED`) in `D:/Experimen/edumotion-comprehensive-review`.
+   - Preserve `docs/specification-baseline/MANIFEST.json` untouched as the original v2.1 pack checksum record.
 
-3. Harmonize `docs/specification-baseline/design/SCREEN_COVERAGE_REGISTER.md`:
-   - Replace the 8 placeholder `TBD` rows with an exhaustive, exact source-verified route and screen inventory (`CODE_OBSERVED` at pinned codebase SHA `48394156c20c6eee9fa0082a7247515541bf93ce`):
-     * All `57` explicit Web routes + `*` fallback from `apps/web/src/app/AppRouter.jsx` (`8` Public/Auth, `20` Student, `6` Studio, `12` School, `11` Platform Admin, `1` `*` 404).
-     * All `8` Mobile screens from `apps/mobile/src/screens/MobileScreens.jsx` & `apps/mobile/App.jsx` (`MobileAuthScreen`, `MobileHomeScreen`, `MobileJourneyScreen`, `MobilePracticeExamScreen`, `MobileMasteryScreen`, `MobileLeaderboardScreen`, `MobileParentScreen`, `MobileProfileScreen`).
-     * Proposed unimplemented v2.1 screens (such as `SCR-STU-RTL-001` Arabic/regional-script preview, proposed Assignment/Submission, Weighted Gradebook, CBT Proctor console) clearly labeled `PROPOSED / NOT_IMPLEMENTED` (`CONF-04`, `CONF-11`).
-   - Assign stable, unique `SCR-*` IDs and map every row cleanly to:
-     `Screen ID | Screen Name | Platform & Route/Tab | Allowed Role(s) & Guard (14 canonical roles + OPEN-003 alias notes) | Journey ID(s) (`J-01..14`) | Requirement ID(s) (`EM-*` & `FEAT-*`) | Component(s) & Domain/API Dependencies | Fixture & Interactive States (`normal`, `loading`, `empty`, `error`, `401`, `403`, `locked`) | Visual Reference (`tests/artifacts/...` exact relative path OR `NOT_VISUALLY_VERIFIED`; optional `source-artifacts/` historical ref) | Responsive / RTL / A11y Status | Approval (`Pending` / `OPEN-012`) & Implementation Status`
-   - Never invent or extrapolate screenshots: cite ONLY the exact 21 PNG files verified on disk in `tests/artifacts/viewports/` (15) and `tests/artifacts/integration/` (6) (preserving `ASM-DEC-02` `react-native-web` `390x844` simulation caveat), and mark all remaining routes/screens honestly as `NOT_VISUALLY_VERIFIED`.
+3. Audit `VF-01..11` in `docs/specification-baseline/research/SECURITY_FINDINGS_REGISTER.md` & `SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md`:
+   - Inspect every exact line/call path for `VF-01` through `VF-11` at pinned SHA `48394156c20c6eee9fa0082a7247515541bf93ce`.
+   - Record honest evidence labels (`CODE_OBSERVED`, `TEST_VERIFIED`, `REPORTED`, or `MITIGATED_IN_CODE` ONLY if actually verified in source — NEVER label `REPRODUCED` unless a live reproduction command was actually run and observed!).
+   - Define concrete remediation specs, negative authorization tests, concurrency/monotonic-revision/submit-expiry race tests, fail-closed startup gates, and `VF-08..11` verification cases in `SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md`.
 
-4. Harmonize `docs/specification-baseline/design/UX_UI_SPECIFICATION.md` and `SCREEN_SPECIFICATION_TEMPLATE.md`:
-   - Reconcile `UX_UI_SPECIFICATION.md` with implemented `@edumotion/design-tokens`, Tailwind CSS v4 (`ADR-010`), `theme.css` (`reducedMotion`, `highContrast`, `textScale`, `min-h-11` / `>=44px` touch targets), `AppShells.jsx` (Desktop Sidebar, Tablet Drawer, Mobile Bottom Nav), `6` Journey visual renderers (`JourneyRenderers.jsx`), `14` Question renderers + keyboard/touch alternatives (`QuestionRenderer.jsx`, `MobileQuestionCard.jsx`, `MathInput.jsx`, `FormulaBlock.jsx`), `8` deterministic JSON fixtures / `17` personas (`MOCK-DATA-CATALOG.md`), and `UX-AND-RESPONSIVE-AUDIT.md` (`320px`, `375px`, `768px`, `1024px`, `1440px`, `1920px` + `390x844`).
-   - Document `CONF-11` / `VF-07` gap honestly: current `apps/web/index.html` loads `Nunito` / `Nunito Sans` + KaTeX only (`0` RTL CSS, `0` self-hosted OFL Arabic/Javanese/Sundanese/Balinese fonts); keep Arabic RTL, `<bdi>` mixed-direction isolation, and regional-script rendering rules clearly marked `PROPOSAL` / `OPEN_QUESTION` (`OPEN-008`).
-   - Reference historical visual prototypes under `source-artifacts/` (`edumotion_design/`, `edumotion_quiz_templates/`, `edumotion-interactive-gallery/`, `edumotion-question-builder/`, `edumotion-ai-question-generator/`, `edumotion-journey-engine/`, and `ADR-001`-superseded `edumotion-achievement-path/` & `edumotion-achievement-adventure/`) explicitly as non-authoritative historical visual references (`KEEP_HISTORICAL_REFERENCE`).
-   - Update `SCREEN_SPECIFICATION_TEMPLATE.md` to support both implemented Web/Mobile specs (`SCR-*`, `EM-*`, `FEAT-*`, `J-*`, Tailwind tokens, 6 breakpoints + `390x844`, `tests/artifacts/` visual sign-off) and target `CONF-11` RTL/BiDi checks without breaking existing fields, and add concise completed example/anchored screen specs for critical flows inside `design/` or `SCREEN_COVERAGE_REGISTER.md` as appropriate.
-   - Update `Screen ID` references (`PENDING_DOC_MIG_05: ...`) in `docs/specification-baseline/product/REQUIREMENTS_TRACEABILITY.md` ONLY if strictly resolving the `SCR-*` pointers created in `DOC-MIG-04` (do not alter `EM-*` definitions or `research/`).
+4. Harmonize `docs/specification-baseline/architecture/TECHNICAL_DESIGN_BASELINE.md` & `MULTISCRIPT_TEXT_AND_GRADING_POLICY.md`:
+   - Reconcile `TECHNICAL_DESIGN_BASELINE.md` with the implemented Phase 1–4 stack: LoopBack 4 + Express alt portability (`ASM-DEC-08`), PostgreSQL 16 + PGlite dual-driver (`ASM-DEC-09`), `58` SQL tables + append-only triggers (`001`/`002` migrations, `xp_ledger`, `audit_logs`), `86`-path `openapi-v1.yaml` + `ErrorEnvelope` + `Idempotency-Key` + `14` outbox events (`outbox_events` / `processed_events`), `SecureStore` Bearer + single-flight refresh (`API-MOBILE-COMPATIBILITY.md`), frontend/domain layer boundaries (`FRONTEND-ARCHITECTURE.md`), and `14` roles / `32` permissions (`AUTH-RBAC-TENANCY-MATRIX.md`, keeping `CONF-06` `OPEN`).
+   - Include concrete Mermaid ERD / state-machine alignment and explicitly separate implemented architecture (`CODE_OBSERVED`) from proposed additive v2.1 schema/endpoints (Curriculum crosswalks, Courses/Assignments, Weighted Gradebook, CBT Proctor, Redis ADR comparison per `CONF-09`, `CONF-08` missing `Dockerfile` gap, `CONF-07` fail-closed startup).
+   - Also align `docs/DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md` & `README.md` ONLY if correcting inaccurate runtime Redis/Dockerfile/fail-closed claims (`CONF-07`, `CONF-08`, `CONF-09`) — keep all other legacy docs intact for `DOC-MIG-07` archival.
+   - Reconcile `MULTISCRIPT_TEXT_AND_GRADING_POLICY.md` with `question-engine.js` (`VF-05` normalization, safe recursive math parser `ASM-DEC-06`) and `UX_UI_SPECIFICATION.md §§6, 7, 9`, keeping multiscript storage/grading/religious-corpus expansion marked `PROPOSAL` / `OPEN_QUESTION` (`CONF-11`, `OPEN-001`, `OPEN-008`).
+   - Surgically resolve all `PENDING_DOC_MIG_06` / `REQUIRED_IN_DOC_MIG_06` pointers in `docs/specification-baseline/product/REQUIREMENTS_TRACEABILITY.md` without altering `EM-*` definitions or `design/*`.
 
 5. Update Migration Control Artifacts:
-   - Update `docs/README.md` (`design/` status -> `COMPLETE`).
-   - Update `docs/migration/DOCUMENTATION_MIGRATION_TASKS.md` (mark `DOC-MIG-05` `COMPLETE`, add `MIGRATION_SESSION_REPORT_DOC-MIG-05.md` row).
-   - Update `docs/migration/mappings/LEGACY_TO_V21_MAPPING.md` for `DOC-MIG-05` rows (`UX-AND-RESPONSIVE-AUDIT.md`, `route-and-role-matrix.md`, `MOCK-DATA-CATALOG.md` design refs, `source-artifacts/*`, `design/*`).
-   - Update `docs/migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md` if `CONF-11` or `CONF-17` design notes change (keep `CONF-03..09`, `CONF-11`, `CONF-12`, `CONF-14`, `CONF-15`, `CONF-17` fail-closed until their owning waves/Owner decisions).
-   - Create `docs/migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-05.md`.
-   - Update `docs/migration/HANDOFF.md` with ONE copy-ready prompt for `DOC-MIG-06` ONLY (Architecture, security & assessment specification harmonization).
+   - Update `docs/README.md` (`architecture/` & `VF-01..11` status -> `COMPLETE`).
+   - Update `docs/migration/DOCUMENTATION_MIGRATION_TASKS.md` (mark `DOC-MIG-06` `COMPLETE`, add `MIGRATION_SESSION_REPORT_DOC-MIG-06.md` row).
+   - Update `docs/migration/mappings/LEGACY_TO_V21_MAPPING.md` for all `DOC-MIG-06` rows.
+   - Update `docs/migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md` with `DOC-MIG-06` `CODE_OBSERVED` findings on `CONF-06..09`, `CONF-11`, `CONF-12`, `CONF-17` (keep Owner-gated conflicts `OPEN` unless explicitly decided).
+   - Create `docs/migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-06.md`.
+   - Update `docs/migration/HANDOFF.md` with ONE copy-ready prompt for `DOC-MIG-07` ONLY (Roadmap, task registry & agent prompt alignment).
 
 6. Validate, Commit, Push & Fast-Forward Merge to `main`:
-   - Verify UTF-8 decoding, balanced Markdown code fences, zero broken relative links/anchors across `README.md` and `docs/**`, zero `file:///` URIs across the repository, exact `57` explicit (`+ *`) Web routes + `8` Mobile screens covered in `SCREEN_COVERAGE_REGISTER.md`, all `21` existing `tests/artifacts/**/*.png` paths resolved and zero fabricated screenshot paths, `docs/specification-baseline/MANIFEST.json` untouched, and zero changes to runtime code, `contracts/*`, `source-artifacts/*`, `architecture/*`, `implementation/*`, or `prompts/*`.
+   - Verify UTF-8 decoding, balanced Markdown code fences, zero broken relative links/anchors across `README.md` and `docs/**`, zero `file:///` URIs across the repository, zero remaining `PENDING_DOC_MIG_06` / `REQUIRED_IN_DOC_MIG_06` placeholders in `REQUIREMENTS_TRACEABILITY.md`, `0` blank RTM cells, `docs/specification-baseline/MANIFEST.json` untouched, and zero changes to runtime code, `contracts/*`, `source-artifacts/*`, `design/*`, or `prompts/*`.
    - Stage only approved documentation changes (never run `git add .`), review `git diff --cached`, commit on `docs/edumotion-v2.1-migration`, push `origin docs/edumotion-v2.1-migration` without force-push, then fast-forward merge `docs/edumotion-v2.1-migration` into `main` in `D:/Experimen/edumotion-comprehensive-review` and push `origin main` without force-push.
-   - Ensure `docs/migration/HANDOFF.md` is updated with ONE copy-ready prompt for `DOC-MIG-06` ONLY, and output both the Section 12 session report AND the copy-ready prompt for the next session directly in your final response.
+   - Ensure `docs/migration/HANDOFF.md` is updated with ONE copy-ready prompt for `DOC-MIG-07` ONLY, and output both the Section 12 session report AND the copy-ready prompt for the next session directly in your final response.
 ```
