@@ -1,12 +1,12 @@
 # EduMotion Documentation Conflict & Open-Decision Register (`DOC-MIG-01`)
 
-**Pinned Baseline Commit:** `48394156c20c6eee9fa0082a7247515541bf93ce` (branch `docs/edumotion-v2.1-migration`)  
-**Captured At:** 2026-12-01  
+**Pinned Baseline Commit:** `48394156c20c6eee9fa0082a7247515541bf93ce` (branch `docs/edumotion-v2.1-migration`, revalidated `2026-12-01`)  
+**Captured At:** 2026-12-01 (updated after ZIP revalidation)  
 **Authority & Precedence Rules Applied:**
 1. Explicit latest Product Owner decisions / clearly approved ADRs
 2. Current repository source code & tests at pinned commit SHA (implementation truth only)
 3. Current approved contracts (`contracts/openapi-v1.yaml`, `contracts/*.schema.json`)
-4. `docs v2/` specification baseline pack (`2.1.0-hardening-overlay`)
+4. `EduMotion_Specification_Baseline_Pack_v2.1.zip` / `docs v2/` specification baseline pack (`2.1.0-hardening-overlay`)
 5. Legacy `docs/` and `source-artifacts/`
 6. Unapproved drafts, old prompts, notes, assumptions
 
@@ -14,22 +14,23 @@
 
 ## Summary Table
 
-| Conflict ID | Category | Priority | Owner Decision Needed? | Target Resolution Task |
-|---|---|---|---|---|
-| [`CONF-01`](#conf-01) | Package availability & ZIP CRC gap | P0 | **YES** | `DOC-MIG-02` (pre-flight) |
-| [`CONF-02`](#conf-02) | Canonical documentation root layout | P1 | **YES** | `DOC-MIG-02` / `DOC-MIG-03` |
-| [`CONF-03`](#conf-03) | `RELEASE READY` vs `SPECIFICATION HARDENING / NO-GO` | P0 | **YES** | `DOC-MIG-04` |
-| [`CONF-04`](#conf-04) | Product scope identity (Journey/Math-Physics/Gamification vs generic/multi-curriculum LMS/CBT/Proctor) | P0 | **YES** | `DOC-MIG-04` |
-| [`CONF-05`](#conf-05) | Legacy owner approvals (`ADR-001..010`, `ASM-DEC-01..10`, `OPEN-01..05`) vs v2.1 `OPEN-001..012` | P1 | **YES** | `DOC-MIG-03` / `DOC-MIG-04` |
-| [`CONF-06`](#conf-06) | RBAC & role model mismatch (14 concrete roles / 32 perms vs v2.1 roles & object-level ownership) | P0 | **YES** | `DOC-MIG-04` / `DOC-MIG-06` |
-| [`CONF-07`](#conf-07) | Auth demo-login opt-out & hardcoded `JWT_SECRET` fallback (`VF-01`, `VF-02`) | P0 | NO (code/config audit + Owner prod gate) | `DOC-MIG-06` |
-| [`CONF-08`](#conf-08) | `docker-compose.yml` references missing root `Dockerfile` (`VF-03`) | P1 | NO (document gap & future engineering task) | `DOC-MIG-06` |
-| [`CONF-09`](#conf-09) | Unused `Redis 7` claim in `README.md` & `docker-compose.yml` vs v2.1 ADR rule (`VF-06`) | P2 | **YES** (via ADR in `DOC-MIG-06`) | `DOC-MIG-06` |
-| [`CONF-10`](#conf-10) | Stale `13` persona/user count in legacy docs vs `17` across `14` roles in commit `48394156` | P2 | NO (reconcile against current code) | `DOC-MIG-03` |
-| [`CONF-11`](#conf-11) | Arabic RTL/Harakat, regional scripts, and multi-religion primary corpus governance (`VF-05`, `VF-07`) | P1 | **YES** | `DOC-MIG-04` / `DOC-MIG-06` |
-| [`CONF-12`](#conf-12) | Assessment immutability, autosave concurrency/race, & AI job ownership (`VF-04`, `VF-08..11`) | P0 | NO (evidence audit + future engineering tasks) | `DOC-MIG-06` |
-| [`CONF-13`](#conf-13) | 47 hardcoded Windows `file:///d:/Experimen/edumotion-comprehensive-review/...` URIs across 11 `docs/` files | P2 | NO (replace with relative links) | `DOC-MIG-02` / `DOC-MIG-03` |
-| [`CONF-14`](#conf-14) | Missing repo governance/license files & unpinned external reference repo branch URLs | P1 | **YES** (license/governance) | `DOC-MIG-04` / `DOC-MIG-09` |
+| Conflict ID | Category | Priority | Status | Owner Decision Needed? | Target Resolution Task |
+|---|---|---|---|---|---|
+| [`CONF-01`](#conf-01) | v2.1 ZIP archive availability, CRC & equivalence with `docs v2/` | P0 | **`RESOLVED`** | **NO** | `DOC-MIG-01` (Revalidation) |
+| [`CONF-02`](#conf-02) | Canonical documentation root layout | P1 | **`OPEN`** | **YES** | `DOC-MIG-02` / `DOC-MIG-03` |
+| [`CONF-03`](#conf-03) | `RELEASE READY` vs `SPECIFICATION HARDENING / NO-GO` | P0 | **`OPEN`** | **YES** | `DOC-MIG-04` |
+| [`CONF-04`](#conf-04) | Product scope identity (Journey/Math-Physics/Gamification vs generic/multi-curriculum LMS/CBT/Proctor) | P0 | **`OPEN`** | **YES** | `DOC-MIG-04` |
+| [`CONF-05`](#conf-05) | Legacy owner approvals (`ADR-001..010`, `ASM-DEC-01..10`, `OPEN-01..05`) vs v2.1 `OPEN-001..012` | P1 | **`OPEN`** | **YES** | `DOC-MIG-03` / `DOC-MIG-04` |
+| [`CONF-06`](#conf-06) | RBAC & role model mismatch (14 concrete roles / 32 perms vs v2.1 roles & object-level ownership) | P0 | **`OPEN`** | **YES** | `DOC-MIG-04` / `DOC-MIG-06` |
+| [`CONF-07`](#conf-07) | Auth demo-login opt-out & hardcoded `JWT_SECRET` fallback (`VF-01`, `VF-02`) | P0 | **`OPEN`** | NO (code/config audit + Owner prod gate) | `DOC-MIG-06` |
+| [`CONF-08`](#conf-08) | `docker-compose.yml` references missing root `Dockerfile` (`VF-03`) | P1 | **`OPEN`** | NO (document gap & future engineering task) | `DOC-MIG-06` |
+| [`CONF-09`](#conf-09) | Unused `Redis 7` claim in `README.md` & `docker-compose.yml` vs v2.1 ADR rule (`VF-06`) | P2 | **`OPEN`** | **YES** (via ADR in `DOC-MIG-06`) | `DOC-MIG-06` |
+| [`CONF-10`](#conf-10) | Stale `13` persona/user count in legacy docs vs `17` across `14` roles in commit `48394156` | P2 | **`OPEN`** | NO (reconcile against current code) | `DOC-MIG-03` |
+| [`CONF-11`](#conf-11) | Arabic RTL/Harakat, regional scripts, and multi-religion primary corpus governance (`VF-05`, `VF-07`) | P1 | **`OPEN`** | **YES** | `DOC-MIG-04` / `DOC-MIG-06` |
+| [`CONF-12`](#conf-12) | Assessment immutability, autosave concurrency/race, & AI job ownership (`VF-04`, `VF-08..11`) | P0 | **`OPEN`** | NO (evidence audit + future engineering tasks) | `DOC-MIG-06` |
+| [`CONF-13`](#conf-13) | 47 hardcoded Windows `file:///d:/Experimen/edumotion-comprehensive-review/...` URIs across 11 `docs/` files | P2 | **`OPEN`** | NO (replace with relative links) | `DOC-MIG-02` / `DOC-MIG-03` |
+| [`CONF-14`](#conf-14) | Missing repo governance/license files & unpinned external reference repo branch URLs | P1 | **`OPEN`** | **YES** (license/governance) | `DOC-MIG-04` / `DOC-MIG-09` |
+| [`CONF-15`](#conf-15) | Retention / disposal / Git-tracking policy for untracked v2.1 input artifacts (`.zip`, `docs v2/`, root prompt) | P1 | **`OPEN`** | **YES** | `DOC-MIG-02` (Tier B) |
 
 ---
 
@@ -38,16 +39,18 @@
 ### `CONF-01`
 - **Category:** Source package integrity & substitution gate
 - **Priority:** `P0`
-- **Owner Decision Needed:** **YES**
-- **Target Resolution Task:** `DOC-MIG-02` (before Tier B actions)
-- **Conflicting Sources:**
-  - Migration prompt §1.1 & §5 require locating and validating `EduMotion_Specification_Baseline_Pack_v2.1.zip` (including ZIP CRC and ZIP path-traversal checks).
-  - Workspace reality (`SOURCE_OBSERVED`): zero `.zip` files exist anywhere in `D:/Experimen/edumotion-comprehensive-review`. Instead, untracked directory `docs v2/` (`37` files: `MANIFEST.json` + `36` Markdown files) and untracked root file `EduMotion_v2_1_Focused_Agent_Prompts.md` are present.
-- **Evidence:**
-  - `docs v2/MANIFEST.json` SHA-256 and byte-count verification passed **`36/36`** (`0` mismatches, `0` missing, `0` extra files, `0` UTF-8 or code-fence errors, `0` symlinks, `0` unsafe paths — see [`DOC_MIG_01_V21_PACKAGE_VALIDATION.md`](DOC_MIG_01_V21_PACKAGE_VALIDATION.md)).
-  - `EduMotion_v2_1_Focused_Agent_Prompts.md` is byte-identical (SHA-256 `f90d7d30b3db48faeb309d35ed58c802e45be4a2a5a4bde5e181f4a4c54bf64d`) to `docs v2/prompts/ALL_AGENT_PROMPTS.md`.
-  - ZIP CRC-32 and ZIP entry traversal check status: **`NOT_RUN (ARCHIVE_ABSENT)`**.
-- **Recommended Resolution:** Request explicit Product Owner confirmation that pre-extracted `docs v2/` is the authorized v2.1 source baseline (and whether `EduMotion_v2_1_Focused_Agent_Prompts.md` may be removed after copying `docs v2/` into `docs/specification-baseline/`). Do not execute Tier B actions on `docs v2/` or `EduMotion_v2_1_Focused_Agent_Prompts.md` until confirmed.
+- **Status:** **`RESOLVED`** *(revalidated `2026-12-01`)*
+- **Owner Decision Needed:** **`NO`** *(re-evaluated: the official `.zip` archive was located and passed CRC-32, path-safety, manifest SHA-256, and 37/37 byte-for-byte comparison with `docs v2/`, eliminating the previous archive-substitution uncertainty)*
+- **Target Resolution Task:** `DOC-MIG-01` (Revalidation Complete)
+- **Previous Gap & Current Resolution:**
+  - Initially, `EduMotion_Specification_Baseline_Pack_v2.1.zip` was absent and only pre-extracted `docs v2/` was present (`ZIP CRC NOT_RUN`).
+  - Revalidation located `EduMotion_Specification_Baseline_Pack_v2.1.zip` (`93,340` bytes, SHA-256 `be05b487da2566581e3b8ca2b44369ba7eea32ab2c72f2437dc8c1284d100128`, Git status `??` untracked).
+- **Evidence (`SOURCE_OBSERVED`):**
+  - `zipfile.ZipFile.testzip()` CRC-32 check returned `None` (**`PASS`**, `37/37` entries).
+  - Path-safety check confirmed `0` duplicate entries, `0` absolute paths, `0` `..` traversal segments, `0` backslashes, `0` symlinks, and single clean prefix `EduMotion_Specification_Baseline_Pack_v2.1/`.
+  - Temporary extraction decoded `37/37` UTF-8 files cleanly, verified `36/36` Markdown balanced code fences, `0` broken relative links, `0` unexpected files, and `36/36` exact byte/SHA-256 matches against internal `MANIFEST.json`.
+  - Comparison against `docs v2/` confirmed **`37/37` exact match** (relative paths, byte sizes, SHA-256 hashes, `0` missing, `0` extra, `0` differences; `MANIFEST.json` SHA-256 `e39b6f6ace21c560988da947c3b1d98f232b791ec2f34a5676db64e2c7cae8e5` identical in both).
+- **Outcome:** `EduMotion_Specification_Baseline_Pack_v2.1.zip` and `docs v2/` are proven identical and verified; **no Owner decision is needed for `CONF-01`**. Handling of the untracked files (`CONF-15`) and canonical directory layout (`CONF-02`) remain tracked separately as `OPEN` Owner decisions.
 
 ### `CONF-02`
 - **Category:** Canonical documentation directory structure
@@ -195,3 +198,18 @@
   - `docs v2/SOURCES_AND_VERIFICATION.md` and `research/REPOSITORY_CATALOG.md` cite branch head URLs (`main`/`master`) for external repos (Moodle, Chamilo, Open edX, ILIAS, Canvas, Frappe LMS, GarudaCBT, QST, etc.) rather than immutable commit SHAs and file-level license/dependency audits.
 - **Evidence:** `SOURCE_OBSERVED` in `docs v2/SOURCES_AND_VERIFICATION.md §v2.1 evidence limitations`.
 - **Recommended Resolution:** Keep all external repository capabilities labeled `PUBLICLY_DOCUMENTED` / `NOT_INSPECTED` until pinned-commit audits occur (`DOC-MIG-04`); request Owner decision on repository license and agent instruction filename conventions.
+
+### `CONF-15`
+- **Category:** Retention, disposal & Git-tracking policy for untracked v2.1 input artifacts
+- **Priority:** `P1`
+- **Status:** **`OPEN`** *(split cleanly from `CONF-01` after ZIP revalidation resolved package integrity)*
+- **Owner Decision Needed:** **YES**
+- **Target Resolution Task:** `DOC-MIG-02` (Tier B gate alongside `CONF-02`)
+- **Conflicting / Unresolved Question:**
+  - Three untracked v2.1 source inputs currently sit in the repository working tree:
+    1. `EduMotion_Specification_Baseline_Pack_v2.1.zip` (`93,340` B, `??` untracked)
+    2. `docs v2/` (`37` files, `??` untracked, `37/37` identical to the ZIP)
+    3. `EduMotion_v2_1_Focused_Agent_Prompts.md` (`17,076` B, `??` untracked, byte-identical to `docs v2/prompts/ALL_AGENT_PROMPTS.md`)
+  - Under Git safety and non-destructive cleanup rules, agents must not commit, move, or delete untracked user files without explicit Product Owner instruction.
+- **Evidence (`SOURCE_OBSERVED`):** `git status --short` on `docs/edumotion-v2.1-migration` and SHA-256 verification in [`DOC_MIG_01_V21_PACKAGE_VALIDATION.md`](DOC_MIG_01_V21_PACKAGE_VALIDATION.md).
+- **Recommended Resolution:** Keep `EduMotion_Specification_Baseline_Pack_v2.1.zip`, `docs v2/`, and `EduMotion_v2_1_Focused_Agent_Prompts.md` untouched and unstaged until the Owner explicitly confirms: (a) whether to keep `EduMotion_Specification_Baseline_Pack_v2.1.zip` untracked/ignored, archive it, or remove it locally after copying into `docs/specification-baseline/`; (b) whether original `docs v2/` stays untracked or may be removed once working copies exist in `docs/specification-baseline/` (contingent on `CONF-02`); and (c) whether the duplicate `EduMotion_v2_1_Focused_Agent_Prompts.md` may be deleted.

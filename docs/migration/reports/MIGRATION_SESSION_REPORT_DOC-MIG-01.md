@@ -1,9 +1,9 @@
 # Migration Session Report — `DOC-MIG-01`
 
 ## 1. Task
-- **Task ID:** `DOC-MIG-01` — Repository Inventory and Package Validation
-- **Objective:** Establish Git baseline on a dedicated migration branch, inventory all existing repository documentation and legacy/untracked packs, validate the v2.1 specification baseline (`docs v2/`), identify material conflicts and missing evidence, and produce the bounded cleanup list for `DOC-MIG-02` without deleting, renaming, moving, or overwriting any existing document.
-- **Status:** **`COMPLETE`** *(Note: `EduMotion_Specification_Baseline_Pack_v2.1.zip` is absent; pre-extracted `docs v2/` passed `36/36` SHA-256/byte manifest verification, while ZIP CRC was `NOT_RUN (ARCHIVE_ABSENT)`. Owner confirmation under [`CONF-01`](DOC_MIG_01_CONFLICT_REGISTER.md#conf-01) is required before Tier B moves/removals in `DOC-MIG-02`.)*
+- **Task ID:** `DOC-MIG-01` — Repository Inventory and Package Validation (including Archive Revalidation on `2026-12-01`)
+- **Objective:** Establish Git baseline on a dedicated migration branch, inventory all existing repository documentation and legacy/untracked packs, locate and validate `EduMotion_Specification_Baseline_Pack_v2.1.zip` (and compare against `docs v2/`), identify material conflicts and missing evidence, and produce the bounded cleanup list for `DOC-MIG-02` without deleting, renaming, moving, or overwriting any existing document.
+- **Status:** **`COMPLETE`** *(All `DOC-MIG-01` acceptance criteria satisfied after `2026-12-01T21:26+07:00` ZIP revalidation: `EduMotion_Specification_Baseline_Pack_v2.1.zip` passed CRC-32, path-safety, manifest SHA-256 `36/36`, and `37/37` exact comparison with `docs v2/`. [`CONF-01`](DOC_MIG_01_CONFLICT_REGISTER.md#conf-01) is **`RESOLVED`**. Owner decisions [`CONF-02`](DOC_MIG_01_CONFLICT_REGISTER.md#conf-02) & [`CONF-15`](DOC_MIG_01_CONFLICT_REGISTER.md#conf-15) remain `OPEN` gates for Tier B in `DOC-MIG-02`.)*
 
 ---
 
@@ -11,33 +11,38 @@
 - **Repository Root:** `D:/Experimen/edumotion-comprehensive-review`
 - **Remote (`origin`):** `git@github.com:mukhlistwet/edumotion-comprehensive-review.git`
 - **Starting Branch -> Migration Branch:** `main` -> `docs/edumotion-v2.1-migration`
-- **Starting `HEAD` SHA:** `48394156c20c6eee9fa0082a7247515541bf93ce` (2 commits total in repository: `52c6d626...` on `2026-11-24`, `48394156...` on `2026-11-25`)
-- **Initial Working-Tree Status (`git status --short`):**
-  - `?? EduMotion_v2_1_Focused_Agent_Prompts.md` (untracked, preserved untouched)
-  - `?? "docs v2/"` (untracked directory of 37 files, preserved untouched)
-  - `0` tracked modifications (`git diff --stat` empty)
-- **Tracked Source/Code Changes:** `0` (strictly documentation-only; only `docs/migration/` files created).
+- **Pre-Migration Baseline `HEAD` SHA:** `48394156c20c6eee9fa0082a7247515541bf93ce` (initial commit `DOC-MIG-01`: `a6eac2c39960ae2b2853350dd88d0600c45f097b`)
+- **Working-Tree Untracked Inputs (`git status --short`, preserved untouched & unstaged):**
+  - `?? EduMotion_Specification_Baseline_Pack_v2.1.zip` (`93,340` B, SHA-256 `be05b487da2566581e3b8ca2b44369ba7eea32ab2c72f2437dc8c1284d100128`)
+  - `?? EduMotion_v2_1_Focused_Agent_Prompts.md` (`17,076` B, byte-identical to `ALL_AGENT_PROMPTS.md`)
+  - `?? "docs v2/"` (`37` files, `37/37` identical to the ZIP archive)
+  - `0` tracked runtime/code/contract modifications (`git diff --stat` outside `docs/migration/` empty)
+- **Tracked Source/Code Changes:** `0` (strictly documentation-only; only `docs/migration/` files created/updated).
 
 ---
 
 ## 3. Documents Created / Changed
-- **Created (`7` files inside `docs/migration/`):**
+- **Created / Updated (`7` files inside `docs/migration/`):**
   1. [`../DOCUMENTATION_MIGRATION_TASKS.md`](../DOCUMENTATION_MIGRATION_TASKS.md) — Task register `DOC-MIG-01..09`, canonical artifact path mapping, and proposed `docs/specification-baseline/` layout decision (`CONF-02`).
-  2. [`DOC_MIG_01_DOCUMENT_INVENTORY.md`](DOC_MIG_01_DOCUMENT_INVENTORY.md) — Complete 99-file inventory with all 12 required metadata fields, absent governance file checklist, and Tier A / Tier B / Tier C cleanup list for `DOC-MIG-02`.
-  3. [`DOC_MIG_01_SOURCE_MATRIX.csv`](DOC_MIG_01_SOURCE_MATRIX.csv) — RFC-4180 CSV source matrix covering all 99 inventoried files.
-  4. [`DOC_MIG_01_V21_PACKAGE_VALIDATION.md`](DOC_MIG_01_V21_PACKAGE_VALIDATION.md) — v2.1 package validation report separating ZIP CRC (`NOT_RUN`) from SHA-256 manifest verification (`36/36 PASS`).
-  5. [`DOC_MIG_01_CONFLICT_REGISTER.md`](DOC_MIG_01_CONFLICT_REGISTER.md) — 14 evidence-backed conflicts and open-decision items (`CONF-01..14`).
+  2. [`DOC_MIG_01_DOCUMENT_INVENTORY.md`](DOC_MIG_01_DOCUMENT_INVENTORY.md) — Complete `100`-file inventory (`99` original + `DOC-ARC-01`) with all 12 required metadata fields, absent governance file checklist, and Tier A / Tier B / Tier C cleanup list for `DOC-MIG-02`.
+  3. [`DOC_MIG_01_SOURCE_MATRIX.csv`](DOC_MIG_01_SOURCE_MATRIX.csv) — RFC-4180 CSV source matrix covering all `100` inventoried artifacts.
+  4. [`DOC_MIG_01_V21_PACKAGE_VALIDATION.md`](DOC_MIG_01_V21_PACKAGE_VALIDATION.md) — v2.1 ZIP + `docs v2/` validation and comparison report (ZIP CRC `PASS`, path-safety `PASS`, `36/36` manifest SHA-256 `PASS`, `37/37` exact ZIP-vs-`docs v2/` match).
+  5. [`DOC_MIG_01_CONFLICT_REGISTER.md`](DOC_MIG_01_CONFLICT_REGISTER.md) — `15` evidence-backed conflicts and open-decision items (`CONF-01` `RESOLVED`, `CONF-02..15` `OPEN`).
   6. `docs/migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-01.md` (this file).
-  7. [`../HANDOFF.md`](../HANDOFF.md) — Session handoff containing exact pre-flight questions and one copy-ready prompt for `DOC-MIG-02`.
-- **Merged / Renamed / Moved / Removed:** `0` files (per `DOC-MIG-01` read-only inventory policy).
+  7. [`../HANDOFF.md`](../HANDOFF.md) — Updated session handoff removing resolved `CONF-01`, retaining `CONF-02` & `CONF-15` Owner gates, and providing one copy-ready prompt for `DOC-MIG-02`.
+- **Merged / Renamed / Moved / Removed:** `0` files (per `DOC-MIG-01` read-only inventory policy; `DOC-MIG-02` was not executed).
 - **Owner Decisions Preserved:**
   - `docs/ARCHITECTURE-DECISIONS.md` (`ADR-001..010`), `docs/assumptions-and-open-decisions.md` (`ASM-DEC-01..10`, `OPEN-01..05`), `docs/PHASE-2-APPROVAL-PACKAGE.md`, `docs/phase-gates.md`, and `docs/IMPLEMENTATION-STRATEGY-FE-FIRST-AND-PORTABLE-API.md` are explicitly flagged `OWNER_APPROVED` and protected in Tier C until `DOC-MIG-03`.
-- **Owner Decisions Requested:** `CONF-01` (pre-extracted `docs v2/` substitution & root prompt duplicate removal), `CONF-02` (canonical `docs/` layout), `CONF-03` (`RELEASE READY` vs `NO-GO`), `CONF-04` (Journey/Math-Physics/B2C/Family preservation vs LMS expansion), `CONF-05` (re-confirming legacy `ADR-001..010` / `OPEN-01..05` vs `OPEN-001..012`), `CONF-06` (RBAC roles), `CONF-09` (Redis ADR), `CONF-11` (Multiscript & religious corpus scope), `CONF-14` (repository `LICENSE`/governance).
+- **Owner Decisions Requested:** `CONF-02` (canonical `docs/` layout), `CONF-15` (retention/disposal/Git-tracking policy for untracked `.zip`, `docs v2/`, and root prompt duplicate), `CONF-03` (`RELEASE READY` vs `NO-GO`), `CONF-04` (Journey/Math-Physics/B2C/Family preservation vs LMS expansion), `CONF-05` (re-confirming legacy `ADR-001..010` / `OPEN-01..05` vs `OPEN-001..012`), `CONF-06` (RBAC roles), `CONF-09` (Redis ADR), `CONF-11` (Multiscript & religious corpus scope), `CONF-14` (repository `LICENSE`/governance). *(Note: `CONF-01` is `RESOLVED` and no longer requires Owner approval.)*
 
 ---
 
-## 4. Evidence-Based Findings
-1. **v2.1 Baseline Integrity (`SOURCE_OBSERVED`):** `EduMotion_Specification_Baseline_Pack_v2.1.zip` is absent from the workspace; pre-extracted `docs v2/` (`EduMotion_Specification_Baseline_Pack` `2.1.0-hardening-overlay`, `36` Markdown docs + `MANIFEST.json`) passed `36/36` exact byte-count and SHA-256 verification, `36/36` UTF-8 decode, `36/36` balanced code fences, `0` symlinks, `0` unsafe paths, and `0` broken relative links.
+## 4. Evidence-Based Findings & Archive Revalidation Addendum (`2026-12-01T21:26+07:00`)
+1. **Official v2.1 ZIP Archive Validated (`SOURCE_OBSERVED`):** Full repository scan found `1` `.zip` file at `EduMotion_Specification_Baseline_Pack_v2.1.zip` (`93,340` bytes, SHA-256 `be05b487da2566581e3b8ca2b44369ba7eea32ab2c72f2437dc8c1284d100128`, Git status `??`).
+   - `ZipFile.testzip()` CRC-32 returned `None` (`PASS` across `37/37` file entries).
+   - Path-safety checks passed (`0` duplicate entries, `0` absolute paths, `0` `..` traversal segments, `0` backslashes, `0` symlinks; single prefix `EduMotion_Specification_Baseline_Pack_v2.1/`).
+   - Extracted to temporary directory outside repo: `37/37` readable/UTF-8, `36/36` balanced Markdown fences, `0` broken relative links, `0` unexpected extra files, `36/36` manifest SHA-256/byte match.
+   - Prefix-normalized comparison against `docs v2/` passed **`37/37` exact match** (`0` missing, `0` extra, `0` diffs; `MANIFEST.json` SHA-256 `e39b6f6ace21c560988da947c3b1d98f232b791ec2f34a5676db64e2c7cae8e5` identical). `docs v2/` and the `.zip` remain completely unmodified.
 2. **Exact Byte-Identical Duplicates Discovered (`SOURCE_OBSERVED`):**
    - `EduMotion_v2_1_Focused_Agent_Prompts.md` == `docs v2/prompts/ALL_AGENT_PROMPTS.md` (`17,076` B, SHA-256 `f90d7d30b3db48faeb309d35ed58c802e45be4a2a5a4bde5e181f4a4c54bf64d`).
    - `prototypes/journey-experience-engine.html` == `source-artifacts/edumotion-journey-engine/journey-experience-engine.html` (`21,281` B, SHA-256 `6d0f5fc15b96907ca10400810612104c82c09b2781e70c67e6eeffacd55591a1`).
@@ -57,23 +62,22 @@
   3. `MOVE_TO_ARCHIVE` `docs/PHASE-1-FE-COMPLETION-REPORT.md` -> `docs/migration/archive/phase-1-4/PHASE-1-FE-COMPLETION-REPORT.md`.
   4. `MOVE_TO_ARCHIVE` `docs/PHASE-3-BE-DB-COMPLETION-REPORT.md` -> `docs/migration/archive/phase-1-4/PHASE-3-BE-DB-COMPLETION-REPORT.md`.
   5. `MOVE_TO_ARCHIVE` `docs/IMPLEMENTATION-ROADMAP.md` -> `docs/migration/archive/legacy-plans/IMPLEMENTATION-ROADMAP.md`.
-- **Tier B (Gated on Owner confirmation of `CONF-01` & `CONF-02`):**
-  1. Copy `docs v2/*` working set into `docs/specification-baseline/` (preserving original `docs v2/` untouched unless Owner directs removal).
-  2. `REMOVE` `EduMotion_v2_1_Focused_Agent_Prompts.md` after `CONF-01` approval and installation of `docs/specification-baseline/prompts/ALL_AGENT_PROMPTS.md`.
+- **Tier B (Gated on Owner confirmation of `CONF-02` & `CONF-15`):**
+  1. Copy working set from verified `EduMotion_Specification_Baseline_Pack_v2.1.zip` / `docs v2/*` into `docs/specification-baseline/` and create `docs/README.md` (`CONF-02`).
+  2. Apply Owner's `CONF-15` instruction regarding untracked `EduMotion_Specification_Baseline_Pack_v2.1.zip`, `docs v2/`, and `EduMotion_v2_1_Focused_Agent_Prompts.md` (do not delete, move, or commit them without explicit approval).
 - **Tier C (Deferred to `DOC-MIG-03..07`):** All `OWNER_APPROVED` docs, `CONFLICTING` active docs, `edumotion-master-implementation-prompt.md`, `contracts/*`, and `source-artifacts/*`.
 
 ---
 
 ## 6. Validation Commands & Results
 
-*Validation outputs below are verified against the final generated deliverables prior to staging/commit:*
+*Validation outputs below are verified against the final revalidated deliverables prior to staging/commit:*
 
 | Check | Command | Exit Code | Result |
 |---|---|---|---|
-| Git baseline & branch creation | `git checkout -b docs/edumotion-v2.1-migration; git rev-parse HEAD` | `0` | Branch `docs/edumotion-v2.1-migration` created cleanly at `48394156c20c6eee9fa0082a7247515541bf93ce`. |
-| ZIP CRC & traversal check | `os.listdir('.')` for `*.zip` | `0` | `NOT_RUN (ARCHIVE_ABSENT)` — `Root .zip files: []`. |
-| `docs v2/` manifest SHA-256 & syntax | Python verification against `docs v2/MANIFEST.json` | `0` | `36/36` SHA-256 & byte-count PASS; `36/36` UTF-8 & code-fence PASS; `0` symlinks; `0` missing/extra; `0` broken relative links. |
-| Deliverable validation (`docs/migration/`) | Python verification of all 7 deliverables (`validate_doc_mig_01.py`) | `0` | `7/7` UTF-8 & fence PASS; `0` broken relative links; `0` `file:///` URIs; CSV `99` rows, `99` unique `doc_id`s, all paths exist on disk, `git diff --name-only` empty. |
+| Git baseline & branch verification | `git branch --show-current; git rev-parse HEAD; git status --short` | `0` | On `docs/edumotion-v2.1-migration`; base `a6eac2c39960ae2b2853350dd88d0600c45f097b`; 3 untracked inputs preserved. |
+| v2.1 ZIP archive validation & comparison | `python "<scratch>/revalidate_v21_zip.py"` | `0` | `ZIP=EduMotion_Specification_Baseline_Pack_v2.1.zip` (`93,340` B, SHA-256 `be05b487...`, `??`); CRC `PASS` (`None`); `37/37` exact match vs `docs v2/`; `36/36` manifest SHA-256 PASS; `0` safety/UTF-8/fence/link errors. |
+| Deliverable validation (`docs/migration/`) | `python "<scratch>/validate_doc_mig_01.py"` | `0` | `7/7` UTF-8 & fence PASS; `0` broken relative links; `0` `file:///` URIs; CSV `100` rows, `100` unique `doc_id`s, all paths exist on disk, `git diff --name-only` outside `docs/migration/` empty. |
 
 ---
 
