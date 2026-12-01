@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (Post-`DOC-MIG-04` Cleanup, 2026-12-01):** Moved from `docs/FE-TO-API-TRACEABILITY.md` after harmonization into `docs/specification-baseline/`. Preserved verbatim for audit provenance (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)).
+
 # Matriks Traceability: Requirement → FE → Domain → Mock → API → Backend Module → DB Entity → Test Case
 
 | Feature ID | Halaman / Screen | Domain Rule (`@edumotion/domain`) | Service & Mock | API Operation (`/api/v1`) | Backend Service & Repository | Entitas PostgreSQL Utama | Test Case Pembuktian |

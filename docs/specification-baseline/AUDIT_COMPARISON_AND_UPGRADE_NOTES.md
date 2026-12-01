@@ -4,7 +4,7 @@
 
 ## 1. Purpose
 
-This file records how the specification pack changed over time. It is a change history and harmonization status note, not an independent audit report and not proof that every source-code observation has been reproduced. The pre-Phase-1 design audit baseline is preserved at [`../COMPREHENSIVE-AUDIT-AND-REVIEW.md`](../COMPREHENSIVE-AUDIT-AND-REVIEW.md) (whose Journey consolidation recommendations became `OWNER_DECISION` [`ADR-001`](product/DECISIONS_AND_OPEN_QUESTIONS.md#1-preserved-legacy-approved-architecture-decisions-adr-001adr-010)).
+This file records how the specification pack changed over time. It is a change history and harmonization status note, not an independent audit report and not proof that every source-code observation has been reproduced. The pre-Phase-1 design audit baseline is archived at [`../migration/archive/phase-1-4/COMPREHENSIVE-AUDIT-AND-REVIEW.md`](../migration/archive/phase-1-4/COMPREHENSIVE-AUDIT-AND-REVIEW.md) *(whose Journey consolidation recommendations became `OWNER_DECISION` [`ADR-001`](product/DECISIONS_AND_OPEN_QUESTIONS.md#1-preserved-legacy-approved-architecture-decisions-adr-001adr-010))*.
 
 ## 2. v2.0 changes inherited into v2.1
 
@@ -41,5 +41,5 @@ The v2.0 pack expanded the reference catalog, added source-path observations for
 
 ## 5. Combined readiness position (`CONF-03`)
 
-- **Historical Phase 1–4 Baseline:** Phase 1–4 Gate sign-offs ([`../PHASE-2-APPROVAL-PACKAGE.md`](../PHASE-2-APPROVAL-PACKAGE.md), [`../phase-gates.md`](../phase-gates.md)) and Phase 4 integration test records ([`../PHASE-4-INTEGRATION-COMPLETION-REPORT.md`](../PHASE-4-INTEGRATION-COMPLETION-REPORT.md)) are preserved as historical records of the existing codebase (`48394156c20c6eee9fa0082a7247515541bf93ce`), alongside open technical hardening items `CONF-07..12` deferred to `DOC-MIG-06`.
+- **Historical Phase 1–4 Baseline:** Phase 1–4 Gate sign-offs ([`../migration/archive/phase-1-4/PHASE-2-APPROVAL-PACKAGE.md`](../migration/archive/phase-1-4/PHASE-2-APPROVAL-PACKAGE.md) *(archived)*, [`../phase-gates.md`](../phase-gates.md)) and Phase 4 integration test records ([`../PHASE-4-INTEGRATION-COMPLETION-REPORT.md`](../PHASE-4-INTEGRATION-COMPLETION-REPORT.md)) are preserved as historical records of the existing codebase (`48394156c20c6eee9fa0082a7247515541bf93ce`), alongside open technical hardening items `CONF-07..12` deferred to `DOC-MIG-06`.
 - **v2.1 Target Hardening & Scope Expansion:** Planning and documentation harmonization work may proceed (`DOC-MIG-05..09`). New v2.1 runtime feature implementation remains **NO-GO / `NOT_AUTHORIZED`** until the owner-approved gates in [`README_FIRST.md`](README_FIRST.md#4-no-go-conditions-before-new-target-implementation) are satisfied or an explicit Owner risk/exception decision resolves `CONF-03`.

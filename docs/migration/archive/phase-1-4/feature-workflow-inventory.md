@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (Post-`DOC-MIG-04` Cleanup, 2026-12-01):** Moved from `docs/feature-workflow-inventory.md` after harmonization into `docs/specification-baseline/`. Preserved verbatim for audit provenance (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)).
+
 # Inventaris Fitur & Workflow EduMotion (Final Phase 1–4)
 
 Dokumen ini memetakan seluruh fitur, layar, dan workflow wajib dari `edumotion-master-implementation-prompt.md`, dokumen kanonis `docs/`, kontrak `contracts/`, dan `source-artifacts/`.  

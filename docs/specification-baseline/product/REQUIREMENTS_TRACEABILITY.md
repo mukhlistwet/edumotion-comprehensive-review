@@ -9,7 +9,7 @@
 ## 1. Requirement Catalog & Full 16-Field RTM (`50` Rows: `41` v2.1 + `9` Preserved Phase 1–4 Capabilities)
 
 > [!NOTE]
-> All `41` original v2.1 `EM-*` IDs are preserved untouched, supplemented by `9` preserved Phase 1–4 differentiator rows (`EM-JRN-001..003`, `EM-PRG-001..003`, `EM-SCH-001..002`, `EM-B2C-001`) so no implemented feature in [`../../FE-TO-API-TRACEABILITY.md`](../../FE-TO-API-TRACEABILITY.md) or [`../../QA-ACCEPTANCE-TEST-PLAN.md`](../../QA-ACCEPTANCE-TEST-PLAN.md) is orphaned. Section headings are numbered sequentially (`## 1.`..`## 5.`), resolving the `DOC-MIG-01` (`CONF-17`) `## 3.` -> `## 8.` heading skip.
+> All `41` original v2.1 `EM-*` IDs are preserved untouched, supplemented by `9` preserved Phase 1–4 differentiator rows (`EM-JRN-001..003`, `EM-PRG-001..003`, `EM-SCH-001..002`, `EM-B2C-001`) so no implemented feature in [`../../migration/archive/phase-1-4/FE-TO-API-TRACEABILITY.md`](../../migration/archive/phase-1-4/FE-TO-API-TRACEABILITY.md) *(archived)* or [`../../QA-ACCEPTANCE-TEST-PLAN.md`](../../QA-ACCEPTANCE-TEST-PLAN.md) is orphaned. Section headings are numbered sequentially (`## 1.`..`## 5.`), resolving the `DOC-MIG-01` (`CONF-17`) `## 3.` -> `## 8.` heading skip.
 
 ### 1.1 Identity, Tenancy and Administration (`EM-SEC-001..005`)
 

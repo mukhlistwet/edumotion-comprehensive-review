@@ -26,7 +26,7 @@ Imported verbatim in meaning from [`../../ARCHITECTURE-DECISIONS.md`](../../ARCH
 
 ## 2. Preserved Legacy Active Technical Assumptions (`ASM-DEC-01`..`ASM-DEC-10`)
 
-Imported from [`../../assumptions-and-open-decisions.md`](../../assumptions-and-open-decisions.md) (`OWNER_DECISION` / Phase 1–4 active assumptions):
+Imported from [`../../migration/archive/phase-1-4/assumptions-and-open-decisions.md`](../../migration/archive/phase-1-4/assumptions-and-open-decisions.md) *(archived)* (`OWNER_DECISION` / Phase 1–4 active assumptions):
 
 | ID | Topic | Decision / Assumption | Operational & Verification Caveat (`DOC-MIG-04`) | Status |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ Imported from [`../../assumptions-and-open-decisions.md`](../../assumptions-and-
 ## 3. Historical Phase 1–4 Owner Gate Approvals & Readiness Reconciliation (`CONF-03` `OPEN_QUESTION`)
 
 - **Preserved Historical Approvals (`OWNER_DECISION`, `SOURCE_OBSERVED`):**
-  - On `2026-11-24`, the Product Owner explicitly approved continuing Phase 2 through Phase 4 (`"oke lanjut phase 2 sampai phase4 selesai"`, [`../../PHASE-2-APPROVAL-PACKAGE.md`](../../PHASE-2-APPROVAL-PACKAGE.md)) with Phase 1–4 Gate sign-offs recorded in [`../../phase-gates.md`](../../phase-gates.md) and [`../../PHASE-4-INTEGRATION-COMPLETION-REPORT.md`](../../PHASE-4-INTEGRATION-COMPLETION-REPORT.md).
+  - On `2026-11-24`, the Product Owner explicitly approved continuing Phase 2 through Phase 4 (`"oke lanjut phase 2 sampai phase4 selesai"`, [`../../migration/archive/phase-1-4/PHASE-2-APPROVAL-PACKAGE.md`](../../migration/archive/phase-1-4/PHASE-2-APPROVAL-PACKAGE.md) *(archived)*) with Phase 1–4 Gate sign-offs recorded in [`../../phase-gates.md`](../../phase-gates.md) and [`../../PHASE-4-INTEGRATION-COMPLETION-REPORT.md`](../../PHASE-4-INTEGRATION-COMPLETION-REPORT.md).
 - **v2.1 Readiness Conflict (`CONF-03` — `OPEN_QUESTION` Requiring Owner Confirmation):**
   - Historical Phase 1–4 docs marked the existing codebase `RELEASE READY`, while v2.1 flags target specification expansion and unresolved security/hardening items (`VF-01..11`, `CONF-07..12`) as `NOT_AUTHORIZED` / `NO-GO`.
   - **Fail-Closed Harmonized Position (`DOC-MIG-04`):** Historical Phase 1–4 approvals are preserved for the Phase 1–4 baseline (`48394156c20c6eee9fa0082a7247515541bf93ce`, `44/44` Vitest passing `2026-12-01`), while **v2.1 target feature implementation remains `NOT_AUTHORIZED`** pending completion of `DOC-MIG-05..09` and Owner sign-off on `CONF-03..06`, `CONF-07..12`, `CONF-14`, and `OPEN-001..012`.
@@ -55,7 +55,7 @@ Imported from [`../../assumptions-and-open-decisions.md`](../../assumptions-and-
 
 ## 4. Legacy Provisional Decisions — Collision-Free IDs (`LEG-OPEN-01`..`LEG-OPEN-05`, `CONF-05`)
 
-Legacy `OPEN-01`..`OPEN-05` from [`../../assumptions-and-open-decisions.md §2`](../../assumptions-and-open-decisions.md#2-resolusi-keputusan-terbuka-open-01-sd-open-05) are renamed **`LEG-OPEN-01`..`LEG-OPEN-05`** to eliminate ID collision with v2.1 `OPEN-001`..`OPEN-012` and retain status **`PROVISIONAL_APPLIED_PHASE_2_4`** pending explicit Owner confirmation or override (`CONF-05`):
+Legacy `OPEN-01`..`OPEN-05` from [`../../migration/archive/phase-1-4/assumptions-and-open-decisions.md §2`](../../migration/archive/phase-1-4/assumptions-and-open-decisions.md#2-resolusi-keputusan-terbuka-open-01-sd-open-05) *(archived)* are renamed **`LEG-OPEN-01`..`LEG-OPEN-05`** to eliminate ID collision with v2.1 `OPEN-001`..`OPEN-012` and retain status **`PROVISIONAL_APPLIED_PHASE_2_4`** pending explicit Owner confirmation or override (`CONF-05`):
 
 | ID (Legacy Alias) | Decision Summary (Applied in Phase 2–4 Code) | Current Code Evidence (`48394156`) | Owner Confirmation Needed (`CONF-05`) |
 |---|---|---|---|

@@ -91,3 +91,10 @@
 
 ## 7. Next Session
 - Proceed to **`DOC-MIG-05` — Design and screen specification harmonization** ONLY using the copy-ready prompt in [`../HANDOFF.md`](../HANDOFF.md).
+
+---
+
+## 8. Post-`DOC-MIG-04` Cleanup & `CONF-15` Closure Addendum (`2026-12-01`)
+- **Archived `6` `DOC-MIG-04`-Absorbed Legacy Docs (`git mv` -> `docs/migration/archive/phase-1-4/`):** `COMPREHENSIVE-AUDIT-AND-REVIEW.md`, `FEATURE-WORKFLOW-SPECIFICATION.md`, `feature-workflow-inventory.md`, `FE-TO-API-TRACEABILITY.md`, `assumptions-and-open-decisions.md`, and `PHASE-2-APPROVAL-PACKAGE.md` (`19` active `docs/*.md` files retained for `DOC-MIG-05..07`; `10` total archived files).
+- **Resolved `CONF-15`:** Removed redundant untracked duplicates `docs v2/` and `EduMotion_v2_1_Focused_Agent_Prompts.md` from `D:/Experimen/edumotion-comprehensive-review` while preserving `EduMotion_Specification_Baseline_Pack_v2.1.zip` locally untracked (`??`), and updated all incoming/internal relative links across `README.md`, `docs/README.md`, `docs/specification-baseline/`, and `docs/migration/` (`CLEANUP_CHANGELOG.md §5`).
+

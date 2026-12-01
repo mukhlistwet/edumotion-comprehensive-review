@@ -39,24 +39,18 @@ Working copy extracted verbatim from verified `EduMotion_Specification_Baseline_
 
 ---
 
-## 2. Active Phase 1–4 Documentation (`docs/*.md` — Pending Harmonization)
+## 2. Active Phase 1–4 Documentation (`19` Active `docs/*.md` Files — Pending `DOC-MIG-05`–`07`)
 
-These `25` active legacy files remain in place until their unique Owner decisions, test IDs, data/API facts, or runbooks are harmonized into `docs/specification-baseline/` during `DOC-MIG-04`–`DOC-MIG-07` (see [`LEGACY_TO_V21_MAPPING.md`](migration/mappings/LEGACY_TO_V21_MAPPING.md)):
+These `19` active legacy files remain in place until their design, architecture/API/DB/security, or roadmap/runbook details are harmonized into `docs/specification-baseline/` during `DOC-MIG-05`–`DOC-MIG-07` (`6` legacy docs absorbed in `DOC-MIG-04` were safely moved to `docs/migration/archive/phase-1-4/`, see [`LEGACY_TO_V21_MAPPING.md`](migration/mappings/LEGACY_TO_V21_MAPPING.md)):
 
 | Group / Wave | Active Document | Authority / Reconciliation Note |
 |---|---|---|
-| **Owner Decisions & Status (`DOC-MIG-04` / `DOC-MIG-07`)** | [`ARCHITECTURE-DECISIONS.md`](ARCHITECTURE-DECISIONS.md) | `OWNER_APPROVED` (`ADR-001..010` — preserve in `DECISIONS_AND_OPEN_QUESTIONS.md`) |
-| | [`assumptions-and-open-decisions.md`](assumptions-and-open-decisions.md) | `OWNER_APPROVED` (`ASM-DEC-01..10`, `OPEN-01..05` -> `LEG-OPEN-01..05` per `CONF-05`) |
-| | [`PHASE-2-APPROVAL-PACKAGE.md`](PHASE-2-APPROVAL-PACKAGE.md) | `OWNER_APPROVED` Phase 2->4 approval (`CONF-03`, `CONF-05`) |
-| | [`phase-gates.md`](phase-gates.md) | `OWNER_APPROVED` Phase 1–4 gate records (`CONF-03`, `CONF-10` annotated) |
+| **Owner Decisions & Status (`DOC-MIG-06` / `DOC-MIG-07`)** | [`ARCHITECTURE-DECISIONS.md`](ARCHITECTURE-DECISIONS.md) | `OWNER_APPROVED` (`ADR-001..010` imported in `DECISIONS_AND_OPEN_QUESTIONS.md`; technical architecture merge in `DOC-MIG-06`) |
+| | [`phase-gates.md`](phase-gates.md) | `OWNER_APPROVED` Phase 1–4 gate records (`CONF-03`, `CONF-10` annotated; archive after `DOC-MIG-07`) |
 | | [`IMPLEMENTATION-STRATEGY-FE-FIRST-AND-PORTABLE-API.md`](IMPLEMENTATION-STRATEGY-FE-FIRST-AND-PORTABLE-API.md) | `OWNER_APPROVED` FE-first & portable facade strategy (`DOC-MIG-07`) |
-| | [`implementation-status.md`](implementation-status.md) | `CONFLICTING` (`CONF-03`: Phase 1–4 `RELEASE READY` vs v2.1 hardening `NO-GO`) |
-| | [`PHASE-4-INTEGRATION-COMPLETION-REPORT.md`](PHASE-4-INTEGRATION-COMPLETION-REPORT.md) | Phase 4 test evidence & `RELEASE READY` claim (`CONF-03`, `CONF-12`) |
-| **Product, Research & Traceability (`DOC-MIG-04`)** | [`FEATURE-WORKFLOW-SPECIFICATION.md`](FEATURE-WORKFLOW-SPECIFICATION.md) | Canonical `37` Phase 2 feature groups (`FEAT-*`) |
-| | [`feature-workflow-inventory.md`](feature-workflow-inventory.md) | `37`-row `FEAT-*` status inventory (`CONF-03`, `CONF-04`, `CONF-17`) |
-| | [`FE-TO-API-TRACEABILITY.md`](FE-TO-API-TRACEABILITY.md) | End-to-end `FEAT-*` -> UI -> domain -> API -> DB -> test mapping (`CONF-17`) |
-| | [`QA-ACCEPTANCE-TEST-PLAN.md`](QA-ACCEPTANCE-TEST-PLAN.md) | Executable scenario IDs (`JRN-*`, `QST-*`, `AIQ-*`, `ASM-*`, `PRG-*`) |
-| | [`COMPREHENSIVE-AUDIT-AND-REVIEW.md`](COMPREHENSIVE-AUDIT-AND-REVIEW.md) | Pre-Phase-1 consolidated design audit (`CONF-03`, `CONF-04`) |
+| | [`implementation-status.md`](implementation-status.md) | `CONFLICTING` (`CONF-03`: Phase 1–4 `RELEASE READY` vs v2.1 hardening `NO-GO`; reconcile in `DOC-MIG-07`) |
+| | [`PHASE-4-INTEGRATION-COMPLETION-REPORT.md`](PHASE-4-INTEGRATION-COMPLETION-REPORT.md) | Phase 4 test evidence & `RELEASE READY` claim (`CONF-03`, `CONF-12`; archive after `DOC-MIG-07`) |
+| **QA Acceptance (`DOC-MIG-06`)** | [`QA-ACCEPTANCE-TEST-PLAN.md`](QA-ACCEPTANCE-TEST-PLAN.md) | `50` QA IDs cross-mapped in `REQUIREMENTS_TRACEABILITY.md`; RBAC & non-functional hardening in `DOC-MIG-06` |
 | **Design & Screens (`DOC-MIG-05`)** | [`UX-AND-RESPONSIVE-AUDIT.md`](UX-AND-RESPONSIVE-AUDIT.md) | Viewport (`320px`–`1920px`, `390x844`) & `tests/artifacts/` audit (`CONF-11`) |
 | | [`route-and-role-matrix.md`](route-and-role-matrix.md) | `57` Web routes + `8` Mobile screens mapped to `14` roles (`CONF-06`) |
 | | [`MOCK-DATA-CATALOG.md`](MOCK-DATA-CATALOG.md) | `8` JSON fixtures & `17` personas across `14` roles (`CONF-10` `RESOLVED`) |
@@ -105,7 +99,8 @@ Pre-Phase-1 design notes and standalone HTML visual prototypes retained as histo
 - **Merge Matrix (`DOC-MIG-03`):** [`migration/mappings/LEGACY_TO_V21_MAPPING.md`](migration/mappings/LEGACY_TO_V21_MAPPING.md)
 - **Conflict Register & Baseline Audits:** [`migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md`](migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md) · [`DOC_MIG_01_DOCUMENT_INVENTORY.md`](migration/reports/DOC_MIG_01_DOCUMENT_INVENTORY.md) · [`DOC_MIG_01_SOURCE_MATRIX.csv`](migration/reports/DOC_MIG_01_SOURCE_MATRIX.csv) · [`DOC_MIG_01_V21_PACKAGE_VALIDATION.md`](migration/reports/DOC_MIG_01_V21_PACKAGE_VALIDATION.md) · [`CLEANUP_CHANGELOG.md`](migration/reports/CLEANUP_CHANGELOG.md)
 - **Session Reports:** [`MIGRATION_SESSION_REPORT_DOC-MIG-01.md`](migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-01.md) · [`MIGRATION_SESSION_REPORT_DOC-MIG-02.md`](migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-02.md) · [`MIGRATION_SESSION_REPORT_DOC-MIG-03.md`](migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-03.md) · [`MIGRATION_SESSION_REPORT_DOC-MIG-03-PHASE-B.md`](migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-03-PHASE-B.md) · [`MIGRATION_SESSION_REPORT_DOC-MIG-04.md`](migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-04.md)
-- **Archived Phase 1–4 & Legacy Milestones (`4` files):** [`FE-FINAL-REVIEW.md`](migration/archive/phase-1-4/FE-FINAL-REVIEW.md) · [`PHASE-1-FE-COMPLETION-REPORT.md`](migration/archive/phase-1-4/PHASE-1-FE-COMPLETION-REPORT.md) · [`PHASE-3-BE-DB-COMPLETION-REPORT.md`](migration/archive/phase-1-4/PHASE-3-BE-DB-COMPLETION-REPORT.md) · [`IMPLEMENTATION-ROADMAP.md`](migration/archive/legacy-plans/IMPLEMENTATION-ROADMAP.md)
+- **Archived Phase 1–4 & Legacy Milestones (`10` files):** [`FE-FINAL-REVIEW.md`](migration/archive/phase-1-4/FE-FINAL-REVIEW.md) · [`PHASE-1-FE-COMPLETION-REPORT.md`](migration/archive/phase-1-4/PHASE-1-FE-COMPLETION-REPORT.md) · [`PHASE-2-APPROVAL-PACKAGE.md`](migration/archive/phase-1-4/PHASE-2-APPROVAL-PACKAGE.md) · [`PHASE-3-BE-DB-COMPLETION-REPORT.md`](migration/archive/phase-1-4/PHASE-3-BE-DB-COMPLETION-REPORT.md) · [`COMPREHENSIVE-AUDIT-AND-REVIEW.md`](migration/archive/phase-1-4/COMPREHENSIVE-AUDIT-AND-REVIEW.md) · [`FEATURE-WORKFLOW-SPECIFICATION.md`](migration/archive/phase-1-4/FEATURE-WORKFLOW-SPECIFICATION.md) · [`feature-workflow-inventory.md`](migration/archive/phase-1-4/feature-workflow-inventory.md) · [`FE-TO-API-TRACEABILITY.md`](migration/archive/phase-1-4/FE-TO-API-TRACEABILITY.md) · [`assumptions-and-open-decisions.md`](migration/archive/phase-1-4/assumptions-and-open-decisions.md) · [`IMPLEMENTATION-ROADMAP.md`](migration/archive/legacy-plans/IMPLEMENTATION-ROADMAP.md)
+- **Root Untracked Pack Policy (`CONF-15` `RESOLVED`):** Redundant `docs v2/` and `EduMotion_v2_1_Focused_Agent_Prompts.md` removed from primary worktree; `EduMotion_Specification_Baseline_Pack_v2.1.zip` retained locally untracked (`??`).
 
 ---
 

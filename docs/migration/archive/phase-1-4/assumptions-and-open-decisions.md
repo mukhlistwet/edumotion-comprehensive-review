@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (Post-`DOC-MIG-04` Cleanup, 2026-12-01):** Moved from `docs/assumptions-and-open-decisions.md` after harmonization into `docs/specification-baseline/`. Preserved verbatim for audit provenance (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)).
+
 # Asumsi Teknis & Keputusan Terbuka EduMotion
 
 Dokumen ini mencatat seluruh asumsi yang diambil selama Phase 1, keputusan teknis Phase 2–4, serta resolusi default atas item terbuka (`OPEN-01` s.d. `OPEN-05`) berdasarkan arahan kelanjutan Pemilik Produk untuk menyelesaikan Phase 2 hingga Phase 4.

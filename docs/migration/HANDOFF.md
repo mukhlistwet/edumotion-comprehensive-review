@@ -1,6 +1,6 @@
 # Documentation Migration Handoff
 
-**Current Task Status:** `DOC-MIG-04` — Product and research baseline harmonization (**`COMPLETE`** — [`CONF-16`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-16) **`RESOLVED`**; all `18` capabilities grounded with `0` `UNKNOWN` at pinned SHA `48394156c20c6eee9fa0082a7247515541bf93ce` + live Vitest `44/44` PASS; legacy `ADR-001..010`, `ASM-DEC-01..10`, Phase 2–4 gate approvals, and `LEG-OPEN-01..05` absorbed into `DECISIONS_AND_OPEN_QUESTIONS.md`; all `14` roles preserved; `50` `EM-*` RTM rows + `37` `FEAT-*` + `50` QA IDs mapped with `0` blank cells; unanswered Owner gates kept fail-closed `OPEN_QUESTION`)  
+**Current Task Status:** `DOC-MIG-04` — Product and research baseline harmonization (**`COMPLETE`** + Post-`DOC-MIG-04` Safe Cleanup & [`CONF-15`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-15) **`RESOLVED`** — [`CONF-16`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-16) **`RESOLVED`**; all `18` capabilities grounded with `0` `UNKNOWN` at pinned SHA `48394156c20c6eee9fa0082a7247515541bf93ce` + live Vitest `44/44` PASS; `6` `DOC-MIG-04`-absorbed legacy docs archived to `docs/migration/archive/phase-1-4/` leaving `19` active `docs/*.md` for `DOC-MIG-05..07`; redundant untracked `docs v2/` & `EduMotion_v2_1_Focused_Agent_Prompts.md` removed while keeping `EduMotion_Specification_Baseline_Pack_v2.1.zip` locally untracked `??`)  
 **Next Eligible Task:** **`DOC-MIG-05` — Design and screen specification harmonization** ONLY  
 **Current Merged Baseline on `main`:** `DOC-MIG-01`, archive revalidation, `DOC-MIG-02`, `DOC-MIG-03` Phase A & Phase B, and `DOC-MIG-04` merged into `main` (pre-migration `main` was `48394156c20c6eee9fa0082a7247515541bf93ce`)  
 **Active Migration Branch:** `docs/edumotion-v2.1-migration` (synced with `main`)
@@ -15,7 +15,7 @@ If the Product Owner has not explicitly answered any of the `OPEN` items below b
 2. **`CONF-11` / `OPEN-008` (`P1`, `OPEN`) — Arabic RTL, BiDi & Indonesian Regional Script Scope:** Current UI (`apps/web/index.html`, `theme.css`, `AppShells.jsx`) uses LTR Indonesian Latin (`Nunito` / `Nunito Sans`) + KaTeX (`ASM-DEC-06`, `VF-07`) with zero RTL layout or self-hosted OFL Arabic/Nusantara fonts (`SCR-STU-RTL-001` is `PROPOSAL`). Document RTL/multiscript UI rules as target `PROPOSAL` requirements without claiming implemented support.
 3. **`CONF-04` (`P0`, `OPEN`) — Target LMS / CBT Screens vs Implemented Phase 1–4 Screens:** Keep all `57` explicit (`+ *`) Web routes (`AppRouter.jsx`) and `8` Mobile screens (`MobileScreens.jsx`, `App.jsx`) intact; mark proposed screens lacking routes (e.g., Assignment/Submission, CBT Proctor Console, Weighted Gradebook, Arabic/Regional RTL Preview `SCR-STU-RTL-001`) honestly as `PROPOSED / NOT_IMPLEMENTED`.
 4. **`CONF-06` (`P0`, `OPEN`) — Role Guards on Routes (`RoleScopeGuard.jsx`):** Map routes strictly to the `14` implemented roles / `32` permissions in `packages/domain/src/enums.js` and `docs/route-and-role-matrix.md`, noting proposed `Proctor` / tenant `Curriculum Manager` mappings (`OPEN-003`) as `OPEN_QUESTION`.
-5. **`CONF-15` (`P1`, `OPEN`) — Untracked Root Inputs:** Preserve `EduMotion_Specification_Baseline_Pack_v2.1.zip`, `docs v2/`, and `EduMotion_v2_1_Focused_Agent_Prompts.md` untouched & unstaged (`??`) unless explicitly instructed otherwise.
+5. **`CONF-15` (`RESOLVED`):** Redundant `docs v2/` and `EduMotion_v2_1_Focused_Agent_Prompts.md` were removed; preserve ONLY `EduMotion_Specification_Baseline_Pack_v2.1.zip` untouched & unstaged (`??`) in `D:/Experimen/edumotion-comprehensive-review`.
 
 ---
 
@@ -31,8 +31,9 @@ Execution policy: Execute ONLY DOC-MIG-05 (Design and screen specification harmo
    - docs/README.md
    - docs/migration/DOCUMENTATION_MIGRATION_TASKS.md
    - docs/migration/mappings/LEGACY_TO_V21_MAPPING.md
-   - docs/migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md (CONF-04, CONF-06, CONF-11, CONF-15, CONF-17)
+   - docs/migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md (CONF-04, CONF-06, CONF-11, CONF-17)
    - docs/migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-04.md
+   - docs/migration/reports/CLEANUP_CHANGELOG.md (§5 Post-DOC-MIG-04 archive & CONF-15 closure)
    - Design sources to reconcile:
      * docs/specification-baseline/design/UX_UI_SPECIFICATION.md
      * docs/specification-baseline/design/SCREEN_SPECIFICATION_TEMPLATE.md
@@ -47,7 +48,7 @@ Execution policy: Execute ONLY DOC-MIG-05 (Design and screen specification harmo
 2. Record Git baseline & verify branch hygiene (NEVER commit directly to main during migration work):
    - Record repo root, current branch, starting HEAD SHA, `git status --short`, and `git remote -v`.
    - Confirm you are on `docs/edumotion-v2.1-migration` with zero dirty tracked changes (if a sibling worktree holds the branch cleanly or you are on main/detached, switch cleanly to `docs/edumotion-v2.1-migration`).
-   - Preserve untouched and unstaged `EduMotion_Specification_Baseline_Pack_v2.1.zip`, `docs v2/`, and `EduMotion_v2_1_Focused_Agent_Prompts.md` (CONF-15).
+   - Preserve untouched and unstaged `EduMotion_Specification_Baseline_Pack_v2.1.zip` (`CONF-15` `RESOLVED` local backup in primary worktree).
    - Preserve `docs/specification-baseline/MANIFEST.json` untouched as the original v2.1 pack checksum record (do NOT edit or overwrite it).
 
 3. Harmonize `docs/specification-baseline/design/SCREEN_COVERAGE_REGISTER.md`:

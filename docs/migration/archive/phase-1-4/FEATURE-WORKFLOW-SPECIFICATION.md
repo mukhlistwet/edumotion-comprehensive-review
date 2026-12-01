@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (Post-`DOC-MIG-04` Cleanup, 2026-12-01):** Moved from `docs/FEATURE-WORKFLOW-SPECIFICATION.md` after harmonization into `docs/specification-baseline/`. Preserved verbatim for audit provenance (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)).
+
 # Spesifikasi Fitur & Workflow Final EduMotion (Baseline Kontrak Phase 2)
 
 Dokumen ini mengunci perilaku fungsional frontend final untuk seluruh kelompok fitur (`FEAT-ACC-01` s.d. `FEAT-ADM-03`) sebagai dasar penurunan API Contract, Backend Plan, dan Database Plan.

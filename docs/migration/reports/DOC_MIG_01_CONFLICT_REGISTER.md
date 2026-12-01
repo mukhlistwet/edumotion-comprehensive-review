@@ -30,7 +30,7 @@
 | [`CONF-12`](#conf-12) | Assessment immutability, autosave concurrency/race, & AI job ownership (`VF-04`, `VF-08..11`) | P0 | **`OPEN`** | NO (evidence audit + future engineering tasks) | `DOC-MIG-06` |
 | [`CONF-13`](#conf-13) | 47 hardcoded Windows `file:///d:/Experimen/edumotion-comprehensive-review/...` URIs across 11 `docs/` files | P2 | **`RESOLVED`** | **NO** | `DOC-MIG-02` / `DOC-MIG-03` |
 | [`CONF-14`](#conf-14) | Missing repo governance/license files & unpinned external reference repo branch URLs | P1 | **`OPEN`** *(gap & unpinned URLs documented in `DOC-MIG-04`; awaiting repo `LICENSE`/notices)* | **YES** (license/governance) | `DOC-MIG-04` / `DOC-MIG-09` |
-| [`CONF-15`](#conf-15) | Retention / disposal / Git-tracking policy for untracked v2.1 input artifacts (`.zip`, `docs v2/`, root prompt) | P1 | **`OPEN`** | **YES** | `DOC-MIG-03` Phase B (deferred; untouched `??`) |
+| [`CONF-15`](#conf-15) | Retention / disposal / Git-tracking policy for untracked v2.1 input artifacts (`.zip`, `docs v2/`, root prompt) | P1 | **`RESOLVED`** *(post-`DOC-MIG-04` Owner instruction, `2026-12-01`)* | **NO** | `DOC-MIG-03` Phase B -> Closed Post-`DOC-MIG-04` |
 | [`CONF-16`](#conf-16) | v2.1 `REPOSITORY_CATALOG.md §8` "Live-Audited" claims lack commit SHAs/test logs & missing rows in `LICENSE_AND_REUSE_GUARDRAILS.md` | P1 | **`RESOLVED`** *(reconciled in `DOC-MIG-04`, `2026-12-01`)* | **NO** (downgrade labels & add license rows) | `DOC-MIG-04` (Complete) |
 | [`CONF-17`](#conf-17) | ID namespace mismatch (`FEAT-*` / `JRN-*` / `QST-*` / `AIQ-*` / `ASM-*` / `PRG-*` vs `EM-*`) & v2.1 section numbering skips | P1 | **`OPEN`** *(`PARTIAL_RESOLVED_IN_DOC_MIG_04`: RTM cross-map & PRD/RTM numbering fixed; task alignment `DOC-MIG-07`)* | **NO** (RTM cross-map & editorial fix) | `DOC-MIG-04` / `DOC-MIG-07` / `DOC-MIG-08` |
 
@@ -211,17 +211,16 @@
 ### `CONF-15`
 - **Category:** Retention, disposal & Git-tracking policy for untracked v2.1 input artifacts
 - **Priority:** `P1`
-- **Status:** **`OPEN`** *(split cleanly from `CONF-01` after ZIP revalidation resolved package integrity)*
-- **Owner Decision Needed:** **YES**
-- **Target Resolution Task:** `DOC-MIG-03` (Phase B gate alongside `CONF-02`)
+- **Status:** **`RESOLVED`** *(`2026-12-01` — Owner approved removing redundant duplicates `docs v2/` and `EduMotion_v2_1_Focused_Agent_Prompts.md` while keeping `EduMotion_Specification_Baseline_Pack_v2.1.zip` locally untracked `??`)*
+- **Owner Decision Needed:** **NO** *(resolved by explicit Owner instruction after `DOC-MIG-04`)*
+- **Target Resolution Task:** `DOC-MIG-03` Phase B -> Closed Post-`DOC-MIG-04` (`2026-12-01`)
 - **Conflicting / Unresolved Question:**
-  - Three untracked v2.1 source inputs currently sit in the repository working tree:
-    1. `EduMotion_Specification_Baseline_Pack_v2.1.zip` (`93,340` B, `??` untracked)
-    2. `docs v2/` (`37` files, `??` untracked, `37/37` identical to the ZIP)
-    3. `EduMotion_v2_1_Focused_Agent_Prompts.md` (`17,076` B, `??` untracked, byte-identical to `docs v2/prompts/ALL_AGENT_PROMPTS.md`)
-  - Under Git safety and non-destructive cleanup rules, agents must not commit, move, or delete untracked user files without explicit Product Owner instruction.
-- **Evidence (`SOURCE_OBSERVED`):** `git status --short` on `docs/edumotion-v2.1-migration` and SHA-256 verification in [`DOC_MIG_01_V21_PACKAGE_VALIDATION.md`](DOC_MIG_01_V21_PACKAGE_VALIDATION.md).
-- **Recommended Resolution & `DOC-MIG-03` Phase B Decision (`OWNER_DECISION`):** In `DOC-MIG-03` Phase B (`2026-12-01`), the Product Owner instructed leaving all three untracked inputs (`EduMotion_Specification_Baseline_Pack_v2.1.zip`, `docs v2/`, and `EduMotion_v2_1_Focused_Agent_Prompts.md`) untouched and unstaged (`??`) in `D:/Experimen/edumotion-comprehensive-review` and keeping `CONF-15` **`OPEN`** until a later explicit disposal/tracking decision is made (`a`: keep `.zip` untracked/ignored, archive, or remove locally; `b`: keep or remove `docs v2/`; `c`: keep or delete duplicate `EduMotion_v2_1_Focused_Agent_Prompts.md`).
+  - Three untracked v2.1 source inputs originally sat in `D:/Experimen/edumotion-comprehensive-review`:
+    1. `EduMotion_Specification_Baseline_Pack_v2.1.zip` (`93,340` B, SHA-256 `be05b487da2566581e3b8ca2b44369ba7eea32ab2c72f2437dc8c1284d100128`)
+    2. `docs v2/` (`37` files, `37/37` identical to the ZIP and committed in `docs/specification-baseline/`)
+    3. `EduMotion_v2_1_Focused_Agent_Prompts.md` (`17,076` B, SHA-256 `f90d7d30b3db48faeb309d35ed58c802e45be4a2a5a4bde5e181f4a4c54bf64d`, byte-identical to `docs/specification-baseline/prompts/ALL_AGENT_PROMPTS.md`)
+- **Evidence (`SOURCE_OBSERVED`):** SHA-256 verification in [`DOC_MIG_01_V21_PACKAGE_VALIDATION.md`](DOC_MIG_01_V21_PACKAGE_VALIDATION.md), [`CLEANUP_CHANGELOG.md §5`](CLEANUP_CHANGELOG.md#5-post-doc-mig-04-safe-archival--conf-15-duplicate-cleanup-2026-12-01), and `git -C "D:/Experimen/edumotion-comprehensive-review" status --short`.
+- **Outcome (`OWNER_DECISION`, `2026-12-01`):** Removed `docs v2/` and `EduMotion_v2_1_Focused_Agent_Prompts.md` from `D:/Experimen/edumotion-comprehensive-review`, and preserved `EduMotion_Specification_Baseline_Pack_v2.1.zip` untouched & unstaged (`??`) locally as backup.
 
 ### `CONF-16`
 - **Category:** Reference repository overclaim & incomplete license coverage in v2.1 `research/`

@@ -33,7 +33,7 @@
 
 ### Surgically Updated Referrers (`4` active docs)
 - [`README.md`](../../../README.md) (L66 & L403: pointed `prototypes/` reference to `source-artifacts/` and linked archived Phase 1 & Phase 3 reports with `*(arsip)*`)
-- [`docs/PHASE-2-APPROVAL-PACKAGE.md`](../../PHASE-2-APPROVAL-PACKAGE.md) (L13: converted `FE-FINAL-REVIEW.md` `file:///` link to relative archive link; owner approval preserved verbatim)
+- [`docs/PHASE-2-APPROVAL-PACKAGE.md` *(archived)*](../archive/phase-1-4/PHASE-2-APPROVAL-PACKAGE.md) (L13: converted `FE-FINAL-REVIEW.md` `file:///` link to relative archive link; owner approval preserved verbatim)
 - [`docs/implementation-status.md`](../../implementation-status.md) (L24, L27, L32: linked archived Phase 1/2/3 filenames to `migration/archive/phase-1-4/...`; status text preserved verbatim for `DOC-MIG-03`/`04`)
 - [`docs/phase-gates.md`](../../phase-gates.md) (L23, L29, L43: updated moved Phase 1/2/3 paths to `migration/archive/phase-1-4/...`; gate approval text preserved verbatim)
 

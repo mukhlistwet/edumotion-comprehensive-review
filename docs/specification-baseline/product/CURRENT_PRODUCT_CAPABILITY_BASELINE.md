@@ -16,7 +16,7 @@
 
 ## 2. Grounded Capability Inventory (`18` Capabilities — `0` `UNKNOWN`)
 
-All `16` original v2.1 candidate rows plus `2` additional Phase 1–4 core capabilities (`School Counseling (BK)` and `Formal Assessment Engine`) are grounded against pinned commit `48394156c20c6eee9fa0082a7247515541bf93ce`, [`../../feature-workflow-inventory.md`](../../feature-workflow-inventory.md), and [`../../FEATURE-WORKFLOW-SPECIFICATION.md`](../../FEATURE-WORKFLOW-SPECIFICATION.md):
+All `16` original v2.1 candidate rows plus `2` additional Phase 1–4 core capabilities (`School Counseling (BK)` and `Formal Assessment Engine`) are grounded against pinned commit `48394156c20c6eee9fa0082a7247515541bf93ce`, [`../../migration/archive/phase-1-4/feature-workflow-inventory.md`](../../migration/archive/phase-1-4/feature-workflow-inventory.md) *(archived)*, and [`../../migration/archive/phase-1-4/FEATURE-WORKFLOW-SPECIFICATION.md`](../../migration/archive/phase-1-4/FEATURE-WORKFLOW-SPECIFICATION.md) *(archived)*:
 
 | # | Capability | Grounded Source, Schema, Route, API & Test Evidence (`CODE_OBSERVED` / `TEST_VERIFIED` at `48394156`) | Classification | Visual Reference Status | Owner Decision Status | Notes & Preserved Constraints |
 |---|---|---|---|---|---|---|

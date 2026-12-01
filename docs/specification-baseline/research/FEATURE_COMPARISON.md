@@ -1,6 +1,6 @@
 # Feature Comparison and Adoption Matrix
 
-**Reconciled in `DOC-MIG-04`:** `2026-12-01` (against pinned codebase SHA `48394156c20c6eee9fa0082a7247515541bf93ce`, [`../../FEATURE-WORKFLOW-SPECIFICATION.md`](../../FEATURE-WORKFLOW-SPECIFICATION.md), and [`../../feature-workflow-inventory.md`](../../feature-workflow-inventory.md))  
+**Reconciled in `DOC-MIG-04`:** `2026-12-01` (against pinned codebase SHA `48394156c20c6eee9fa0082a7247515541bf93ce`, [`../../migration/archive/phase-1-4/FEATURE-WORKFLOW-SPECIFICATION.md`](../../migration/archive/phase-1-4/FEATURE-WORKFLOW-SPECIFICATION.md) *(archived)*, and [`../../migration/archive/phase-1-4/feature-workflow-inventory.md`](../../migration/archive/phase-1-4/feature-workflow-inventory.md) *(archived)*)  
 **Purpose:** capability-level comparison separating **(a) EduMotion's currently implemented Phase 1–4 capabilities (`CODE_OBSERVED` / `TEST_VERIFIED`)**, **(b) unimplemented v2.1 target proposals (`PROPOSAL` / `OPEN_QUESTION`)**, and **(c) external reference claims (`PUBLICLY_DOCUMENTED` / `NOT_INSPECTED`)**. Do not promote any `PUBLICLY_DOCUMENTED` reference feature or `PROPOSAL` row to implemented without source and test evidence.
 
 ## 1. EduMotion Implemented Differentiators (Preserve — `CODE_OBSERVED` / `TEST_VERIFIED`, `CONF-04`)

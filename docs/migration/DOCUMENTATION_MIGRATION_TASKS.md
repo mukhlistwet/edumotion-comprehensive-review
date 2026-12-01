@@ -9,7 +9,7 @@
 
 ## 1. Canonical Documentation Structure Decision
 
-- **Status:** **`APPROVED`** ([`CONF-02`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-02) `RESOLVED` in `DOC-MIG-03` Phase B on `2026-12-01`; [`CONF-15`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-15) remains `OPEN`)
+- **Status:** **`APPROVED`** ([`CONF-02`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-02) `RESOLVED` in `DOC-MIG-03` Phase B; [`CONF-15`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-15) `RESOLVED` post-`DOC-MIG-04` on `2026-12-01`)
 - **Approved Layout:**
   ```text
   docs/
@@ -33,7 +33,7 @@
 - **Code-Coupled & Reference Folders Kept Outside `docs/`:**
   - `contracts/` — **KEEP IN PLACE** (`apps/api/src/loopback-app.js`, `packages/domain/src/question-engine.js`, and `tests/contracts/*` read files directly from `contracts/`).
   - `source-artifacts/` — **KEEP AS HISTORICAL VISUAL/PROTOTYPE REFERENCE ARCHIVE** unless explicitly consolidated after `DOC-MIG-05` screen specification harmonization.
-  - Original untracked `EduMotion_Specification_Baseline_Pack_v2.1.zip`, `docs v2/`, & `EduMotion_v2_1_Focused_Agent_Prompts.md` — **PRESERVED UNTOUCHED & UNSTAGED (`??`)** per explicit Owner [`CONF-15`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-15) decision (`CONF-15` remains `OPEN`); `docs/specification-baseline/` holds the verified working copy extracted in binary mode (`36/36` `MANIFEST.json` SHA-256 verified).
+  - Untracked `EduMotion_Specification_Baseline_Pack_v2.1.zip` — **PRESERVED UNTOUCHED & UNSTAGED (`??`)** locally as backup per explicit Owner [`CONF-15`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-15) decision (`CONF-15` **`RESOLVED`** on `2026-12-01`: redundant `docs v2/` and `EduMotion_v2_1_Focused_Agent_Prompts.md` removed; `docs/specification-baseline/` holds the tracked baseline with original `MANIFEST.json` untouched).
 
 ---
 
@@ -49,7 +49,7 @@ Reconciles artifact filenames between Section 4 and Section 9 of the migration p
 | v2.1 Package Integrity Validation Report | [`docs/migration/reports/DOC_MIG_01_V21_PACKAGE_VALIDATION.md`](reports/DOC_MIG_01_V21_PACKAGE_VALIDATION.md) | `DOC-MIG-01` | `COMPLETE` |
 | Conflict & Open-Decision Register | [`docs/migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md`](reports/DOC_MIG_01_CONFLICT_REGISTER.md) | `DOC-MIG-01` | `COMPLETE` |
 | Session Report (`DOC-MIG-01`) | [`docs/migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-01.md`](reports/MIGRATION_SESSION_REPORT_DOC-MIG-01.md) | `DOC-MIG-01` | `COMPLETE` |
-| Cleanup Changelog | [`docs/migration/reports/CLEANUP_CHANGELOG.md`](reports/CLEANUP_CHANGELOG.md) | `DOC-MIG-02` | `COMPLETE` (Tier A) |
+| Cleanup Changelog | [`docs/migration/reports/CLEANUP_CHANGELOG.md`](reports/CLEANUP_CHANGELOG.md) | `DOC-MIG-02` + Post-`DOC-MIG-04` | `COMPLETE` (Tier A + `6` archived + `CONF-15`) |
 | Session Report (`DOC-MIG-02`) | [`docs/migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-02.md`](reports/MIGRATION_SESSION_REPORT_DOC-MIG-02.md) | `DOC-MIG-02` | `COMPLETE` |
 | Next-Session Handoff | [`docs/migration/HANDOFF.md`](HANDOFF.md) | Every session | `ACTIVE` |
 | Legacy-to-v2.1 Merge Matrix | [`docs/migration/mappings/LEGACY_TO_V21_MAPPING.md`](mappings/LEGACY_TO_V21_MAPPING.md) | `DOC-MIG-03` | `COMPLETE` |

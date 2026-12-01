@@ -121,7 +121,7 @@ Seluruh pengujian dijalankan bersih pada `2026-11-24` setelah edit kode terakhir
    - Pada inspeksi `web-manual-builder-1280.png`, label tab ke-5 (`5. Delivery & Governance`) terpotong sebagian ketika simulator panel sedang terbuka di sebelah kanan; daftar tab dapat digulir horizontal dan tidak menghalangi fungsi, namun layak disederhanakan labelnya pada review UX Phase 2.
    - Pada `mobile-preview-home-390x844.png`, container preview browser `react-native-web` tidak merentangkan bottom tab hingga tepat di dasar viewport desktop simulator.
 3. **Warning Ukuran Bundle Build (`Severity: Low`):** `vite build` mencatat chunk JS utama Web (`942.29 kB`) dan Mobile preview (`519.83 kB`) di atas batas default `500 kB`. Disarankan menambah `React.lazy` route-level code splitting saat masuk Phase 2 FE Refinement.
-4. **Keputusan Produk Terbuka:** `OPEN-01` s.d. `OPEN-05` pada [assumptions-and-open-decisions.md](../../../assumptions-and-open-decisions.md) siap dibahas bersama Pemilik Produk pada awal Phase 2 sebelum kontrak OpenAPI final dibekukan.
+4. **Keputusan Produk Terbuka:** `OPEN-01` s.d. `OPEN-05` pada [assumptions-and-open-decisions.md](assumptions-and-open-decisions.md) *(arsip)* siap dibahas bersama Pemilik Produk pada awal Phase 2 sebelum kontrak OpenAPI final dibekukan.
 
 ---
 

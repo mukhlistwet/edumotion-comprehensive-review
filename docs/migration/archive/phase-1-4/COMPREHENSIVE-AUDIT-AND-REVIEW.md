@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (Post-`DOC-MIG-04` Cleanup, 2026-12-01):** Moved from `docs/COMPREHENSIVE-AUDIT-AND-REVIEW.md` after harmonization into `docs/specification-baseline/`. Preserved verbatim for audit provenance (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)).
+
 # EduMotion — Comprehensive Product & Technical Audit
 ## Review, consistency assessment, decisions, and remediation plan
 
