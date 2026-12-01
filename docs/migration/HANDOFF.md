@@ -2,7 +2,8 @@
 
 **Current Task Status:** `DOC-MIG-03` — Reconcile Old Documentation with v2.1 (**`COMPLETE`** — Phase A & Phase B finalized; [`CONF-02`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-02), [`CONF-10`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-10), & [`CONF-13`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-13) `RESOLVED`; `docs/specification-baseline/` `36/36` manifest verified; [`docs/README.md`](../README.md) live; [`CONF-15`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-15) kept `OPEN` with untracked inputs untouched `??`)  
 **Next Eligible Task:** **`DOC-MIG-04` — Product and research baseline harmonization** ONLY  
-**Active Migration Branch:** `docs/edumotion-v2.1-migration` (commit history includes `DOC-MIG-01`, ZIP revalidation, `DOC-MIG-02`, `DOC-MIG-03` Phase A, and `DOC-MIG-03` Phase B; pre-migration `main` was `48394156c20c6eee9fa0082a7247515541bf93ce`)
+**Current Merged Baseline on `main`:** `DOC-MIG-01` (`a6eac2c3...`), archive revalidation (`7baa2d04...`), `DOC-MIG-02` (`dfe476d5...`), `DOC-MIG-03` Phase A (`5d49234f...`), and `DOC-MIG-03` Phase B (`35e7086...`) merged into `main` (pre-migration `main` was `48394156c20c6eee9fa0082a7247515541bf93ce`)  
+**Active Migration Branch:** `docs/edumotion-v2.1-migration` (synced with `main`)
 
 ---
 
@@ -61,7 +62,8 @@ Execution policy: Execute ONLY DOC-MIG-04 (Product and research baseline harmoni
    - Create `docs/migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-04.md`.
    - Update `docs/migration/HANDOFF.md` with ONE copy-ready prompt for `DOC-MIG-05` ONLY (Design and screen specification harmonization).
 
-6. Validate & Commit:
+6. Validate, Commit, Push & Fast-Forward Merge to `main`:
    - Verify UTF-8 decoding, balanced Markdown code fences, zero broken relative links across `README.md` and `docs/**`, zero `file:///` URIs across the repository, ID/RTM consistency across `product/` and `research/`, `docs/specification-baseline/MANIFEST.json` untouched as original pack checksum record, and zero changes to runtime code or `contracts/*`.
-   - Stage only approved documentation changes (never run `git add .`), review `git diff --cached`, commit on `docs/edumotion-v2.1-migration`, push without force-push, and output the Section 12 session report.
+   - Stage only approved documentation changes (never run `git add .`), review `git diff --cached`, commit on `docs/edumotion-v2.1-migration`, push `origin docs/edumotion-v2.1-migration` without force-push, then fast-forward merge `docs/edumotion-v2.1-migration` into `main` and push `origin main` without force-push.
+   - Ensure `docs/migration/HANDOFF.md` is updated with ONE copy-ready prompt for `DOC-MIG-05` ONLY, and output both the Section 12 session report AND the copy-ready prompt for the next session directly in your final response.
 ```
