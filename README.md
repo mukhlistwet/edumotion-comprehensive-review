@@ -63,7 +63,7 @@ flowchart TB
 - `apps/api/`: Server **LoopBack 4** (`@loopback/rest` + `@loopback/core`) pada `/api/v1` sesuai `contracts/openapi-v1.yaml` (`86` path), host alternatif plain `express` (`apps/api/src/express-alt-app.js`), migrasi SQL berversi, seed deterministik, serta backup/restore checksum SHA-256.
 - `contracts/`: JSON Schema kanonis (`question-authoring-v1`, `question-student-delivery-v1`, `journey-view-v1`, `journey-template-catalog`) dan kontrak OpenAPI `3.0.3` (`contracts/openapi-v1.yaml`).
 - `docs/`: Dokumen arsitektur, model data, ERD, matriks RBAC/tenancy, rencana implementasi, laporan Phase 1–4, dan runbook rilis/rollback.
-- `prototypes/` & `source-artifacts/`: Arsip HTML referensi dan prototype awal Journey Experience Engine.
+- `source-artifacts/`: Arsip HTML referensi dan prototype awal (termasuk Journey Experience Engine).
 
 ### Teknologi Baseline
 
@@ -400,4 +400,4 @@ npm run build
 - `docs/AUTH-RBAC-TENANCY-MATRIX.md` & `docs/FE-TO-API-TRACEABILITY.md` — matriks 14 role, 32 izin, isolasi tenant, & ketertelusuran FE ke API.
 - `docs/QA-ACCEPTANCE-TEST-PLAN.md` — skenario penerimaan QA kanonis.
 - `docs/DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md` — panduan deploy produksi, health check, rotasi secret, backup/restore, & rollback.
-- `docs/PHASE-1-FE-COMPLETION-REPORT.md`, `docs/PHASE-2-APPROVAL-PACKAGE.md`, `docs/PHASE-3-BE-DB-COMPLETION-REPORT.md`, & `docs/PHASE-4-INTEGRATION-COMPLETION-REPORT.md` — laporan pencapaian dan gerbang fase Phase 1–4.
+- [PHASE-1-FE-COMPLETION-REPORT.md](docs/migration/archive/phase-1-4/PHASE-1-FE-COMPLETION-REPORT.md) *(arsip)*, [PHASE-2-APPROVAL-PACKAGE.md](docs/PHASE-2-APPROVAL-PACKAGE.md), [PHASE-3-BE-DB-COMPLETION-REPORT.md](docs/migration/archive/phase-1-4/PHASE-3-BE-DB-COMPLETION-REPORT.md) *(arsip)*, & [PHASE-4-INTEGRATION-COMPLETION-REPORT.md](docs/PHASE-4-INTEGRATION-COMPLETION-REPORT.md) — laporan pencapaian dan gerbang fase Phase 1–4.

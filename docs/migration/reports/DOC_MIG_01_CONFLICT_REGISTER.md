@@ -187,6 +187,7 @@
   - Migration safety rule #11 requires portable relative links within repository Markdown files.
 - **Evidence:** `SOURCE_OBSERVED` via Python regex link scan across all `docs/*.md` files.
 - **Recommended Resolution:** Convert `file:///` URIs to relative links when updating active docs in `DOC-MIG-02`/`DOC-MIG-03`/`DOC-MIG-08` (while keeping archived snapshots historically faithful or updating only active targets per cleanup rules).
+- **Progress (`DOC-MIG-02`, 2026-12-01):** Reduced hardcoded `file:///` URIs from `47` to `35` (`12` converted to relative paths: `3` in archived `PHASE-1-FE-COMPLETION-REPORT.md`, `8` in archived `PHASE-3-BE-DB-COMPLETION-REPORT.md`, `1` in `PHASE-2-APPROVAL-PACKAGE.md:13`). Remaining `35` across `9` active `docs/*.md` files are scheduled for `DOC-MIG-03`.
 
 ### `CONF-14`
 - **Category:** Missing repository governance/license files & unpinned external reference repo URLs

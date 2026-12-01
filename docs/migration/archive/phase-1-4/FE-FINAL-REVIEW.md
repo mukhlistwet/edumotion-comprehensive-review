@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-02`, 2026-12-01):** Moved from `docs/FE-FINAL-REVIEW.md`. Preserved unchanged for Phase 2 refinement audit provenance (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)).
+
 # Review Akhir Frontend EduMotion (Phase 2 — FE Final Review)
 
 **Tanggal:** 2026-11-24  

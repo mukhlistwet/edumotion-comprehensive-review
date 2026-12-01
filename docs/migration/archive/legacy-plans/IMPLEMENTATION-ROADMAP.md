@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-02`, 2026-12-01):** Moved from `docs/IMPLEMENTATION-ROADMAP.md`. Superseded pre-Phase-1 outline whose durable strategy rules live in `docs/IMPLEMENTATION-STRATEGY-FE-FIRST-AND-PORTABLE-API.md` and `docs/ARCHITECTURE-DECISIONS.md` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)).
+
 # Implementation Roadmap — Frontend First
 
 > Mandatory sequence: FE complete with JSON mock data → FE review/refinement and API/BE/DB plan alignment → Backend & Database → FE/BE integration. See `IMPLEMENTATION-STRATEGY-FE-FIRST-AND-PORTABLE-API.md` for requirements and phase gates.

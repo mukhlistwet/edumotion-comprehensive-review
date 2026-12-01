@@ -10,7 +10,7 @@
 
 | Artefak | Lokasi File | Ringkasan Isi |
 |---|---|---|
-| Review Akhir FE | [FE-FINAL-REVIEW.md](file:///d:/Experimen/edumotion-comprehensive-review/docs/FE-FINAL-REVIEW.md) | 6 temuan refinement (`FE-REV-01..06`) ditutup dan diverifikasi ulang |
+| Review Akhir FE | [FE-FINAL-REVIEW.md](migration/archive/phase-1-4/FE-FINAL-REVIEW.md) *(arsip)* | 6 temuan refinement (`FE-REV-01..06`) ditutup dan diverifikasi ulang |
 | Audit UX & Responsif | [UX-AND-RESPONSIVE-AUDIT.md](file:///d:/Experimen/edumotion-comprehensive-review/docs/UX-AND-RESPONSIVE-AUDIT.md) | Hasil uji 6 viewport (`320px`–`1920px`) + `390×844` Mobile & checklist aksesibilitas |
 | Spesifikasi Fitur Final | [FEATURE-WORKFLOW-SPECIFICATION.md](file:///d:/Experimen/edumotion-comprehensive-review/docs/FEATURE-WORKFLOW-SPECIFICATION.md) | Pembekuan perilaku FE untuk 37 kelompok fitur & edge cases |
 | Arsitektur FE Final | [FRONTEND-ARCHITECTURE.md](file:///d:/Experimen/edumotion-comprehensive-review/docs/FRONTEND-ARCHITECTURE.md) | Pemisahan layer Web/Mobile, batas ESLint, token refresh & lazy chunking |

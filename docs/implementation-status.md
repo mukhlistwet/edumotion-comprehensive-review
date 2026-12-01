@@ -21,15 +21,15 @@
 
 ### Phase 1 — Frontend Only dengan JSON Mock Data (`PASS / APPROVED`)
 - [x] Discovery, dokumen baseline, monorepo workspaces, ESLint boundary rules, `@edumotion/design-tokens`, `@edumotion/domain`, `@edumotion/services`, `@edumotion/web`, `@edumotion/mobile`
-- [x] Pengujian multi-viewport 6 ukuran (`320px`–`1920px`) + `390×844` mobile & `PHASE-1-FE-COMPLETION-REPORT.md`
+- [x] Pengujian multi-viewport 6 ukuran (`320px`–`1920px`) + `390×844` mobile & [`docs/migration/archive/phase-1-4/PHASE-1-FE-COMPLETION-REPORT.md`](migration/archive/phase-1-4/PHASE-1-FE-COMPLETION-REPORT.md) *(arsip)*
 
 ### Phase 2 — FE Review, Refinement & Finalisasi API/BE/DB Plan (`PASS / APPROVED`)
-- [x] Refinement service auth refresh & media check, `React.lazy` Web code-splitting, polesan mobile `320px` & `390×844` (`FE-FINAL-REVIEW.md`, `UX-AND-RESPONSIVE-AUDIT.md`)
+- [x] Refinement service auth refresh & media check, `React.lazy` Web code-splitting, polesan mobile `320px` & `390×844` ([`docs/migration/archive/phase-1-4/FE-FINAL-REVIEW.md`](migration/archive/phase-1-4/FE-FINAL-REVIEW.md) *(arsip)*, `UX-AND-RESPONSIVE-AUDIT.md`)
 - [x] Kontrak resmi [openapi-v1.yaml](file:///d:/Experimen/edumotion-comprehensive-review/contracts/openapi-v1.yaml) (OpenAPI `3.0.3`, `86` paths) & seluruh 14 dokumen rencana (`BACKEND-IMPLEMENTATION-PLAN.md`, `DATABASE-IMPLEMENTATION-PLAN.md`, `ERD.md`, `FE-TO-API-TRACEABILITY.md`, dll.)
 
 ### Phase 3 — Backend LoopBack 4 & Database PostgreSQL (`PASS / APPROVED`)
 - [x] Migrasi PostgreSQL (`001_canonical_schema.sql`, `002_indexes_and_guards.sql` trigger append-only), seed idempotent (`13` users ber-hash `scrypt`, `20` questions, `4` chapters), `backup-restore.js`, & `docker-compose.yml`
-- [x] Pengujian kontrak OpenAPI + portabilitas LoopBack 4 vs Express alternatif, migrasi/backup, dan suite keamanan (`PHASE-3-BE-DB-COMPLETION-REPORT.md`)
+- [x] Pengujian kontrak OpenAPI + portabilitas LoopBack 4 vs Express alternatif, migrasi/backup, dan suite keamanan ([`docs/migration/archive/phase-1-4/PHASE-3-BE-DB-COMPLETION-REPORT.md`](migration/archive/phase-1-4/PHASE-3-BE-DB-COMPLETION-REPORT.md) *(arsip)*)
 
 ### Phase 4 — Integrasi FE/BE & Kesiapan Rilis (`PASS / RELEASE READY`)
 - [x] Pengujian matriks integrasi 13 skenario Web & Mobile `SecureStore` terhadap LoopBack 4 + PostgreSQL (`tests/integration/fe-be-full-matrix.test.js`)

@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-02`, 2026-12-01):** Moved from `docs/PHASE-1-FE-COMPLETION-REPORT.md`. Preserved for Phase 1 milestone provenance; hardcoded local `file:///` URIs converted to portable relative paths (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)).
+
 # Laporan Penyelesaian Phase 1 EduMotion (Frontend Only + Mock JSON)
 
 **Tanggal:** 2026-11-24  
@@ -86,7 +88,7 @@ tests/                                # 6 suite Vitest (unit, contract, service,
 
 ## 4. Ringkasan Data Mock & Simulator Skenario
 
-Detail lengkap 8 file JSON mock (`v1.0.0`) dan daftar **13 persona ter-seed lintas 3 tenant** tercatat dalam [MOCK-DATA-CATALOG.md](file:///d:/Experimen/edumotion-comprehensive-review/docs/MOCK-DATA-CATALOG.md).  
+Detail lengkap 8 file JSON mock (`v1.0.0`) dan daftar **13 persona ter-seed lintas 3 tenant** tercatat dalam [MOCK-DATA-CATALOG.md](../../../MOCK-DATA-CATALOG.md).  
 Panel mengambang **`MockScenarioBar`** pada `@edumotion/web` memungkinkan pengujian langsung seluruh kondisi API (`normal`, `empty`, `server_error`, `offline`, `timeout`, `unauthorized`, `forbidden`), pergeseran jam client untuk uji timer ujian, pergantian instan 13 persona dengan transisi route atomik, serta `Reset Seed Demo`.
 
 ---
@@ -119,10 +121,10 @@ Seluruh pengujian dijalankan bersih pada `2026-11-24` setelah edit kode terakhir
    - Pada inspeksi `web-manual-builder-1280.png`, label tab ke-5 (`5. Delivery & Governance`) terpotong sebagian ketika simulator panel sedang terbuka di sebelah kanan; daftar tab dapat digulir horizontal dan tidak menghalangi fungsi, namun layak disederhanakan labelnya pada review UX Phase 2.
    - Pada `mobile-preview-home-390x844.png`, container preview browser `react-native-web` tidak merentangkan bottom tab hingga tepat di dasar viewport desktop simulator.
 3. **Warning Ukuran Bundle Build (`Severity: Low`):** `vite build` mencatat chunk JS utama Web (`942.29 kB`) dan Mobile preview (`519.83 kB`) di atas batas default `500 kB`. Disarankan menambah `React.lazy` route-level code splitting saat masuk Phase 2 FE Refinement.
-4. **Keputusan Produk Terbuka:** `OPEN-01` s.d. `OPEN-05` pada [assumptions-and-open-decisions.md](file:///d:/Experimen/edumotion-comprehensive-review/docs/assumptions-and-open-decisions.md) siap dibahas bersama Pemilik Produk pada awal Phase 2 sebelum kontrak OpenAPI final dibekukan.
+4. **Keputusan Produk Terbuka:** `OPEN-01` s.d. `OPEN-05` pada [assumptions-and-open-decisions.md](../../../assumptions-and-open-decisions.md) siap dibahas bersama Pemilik Produk pada awal Phase 2 sebelum kontrak OpenAPI final dibekukan.
 
 ---
 
 ## 7. Kesiapan Menuju Phase 2
 
-Phase 1 telah memenuhi seluruh kriteria gerbang di [phase-gates.md](file:///d:/Experimen/edumotion-comprehensive-review/docs/phase-gates.md). Sesuai instruksi bertahap, pekerjaan **berhenti di Phase 1 Gate** hingga Pemilik Produk meninjau artefak Phase 1 dan memberikan persetujuan resmi untuk melanjutkan ke **Phase 2 — FE Review, Refinement, & Finalisasi API/BE/DB Plan**.
+Phase 1 telah memenuhi seluruh kriteria gerbang di [phase-gates.md](../../../phase-gates.md). Sesuai instruksi bertahap, pekerjaan **berhenti di Phase 1 Gate** hingga Pemilik Produk meninjau artefak Phase 1 dan memberikan persetujuan resmi untuk melanjutkan ke **Phase 2 — FE Review, Refinement, & Finalisasi API/BE/DB Plan**.

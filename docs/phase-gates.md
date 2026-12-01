@@ -20,13 +20,13 @@ Dokumen ini melacak pemenuhan syarat lulus dari setiap fase sebelum berpindah ke
 - [x] Audit responsif selesai pada 6 lebar viewport (`320px`, `375px`, `768px`, `1024px`, `1440px`, `1920px`) ditambah preview mobile `390x844` tanpa horizontal overflow tak disengaja, beserta 15 screenshot nyata di `tests/artifacts/viewports/`.
 - [x] Baseline aksesibilitas (navigasi keyboard `Tab`, skip-link, `focus-visible`, label semantik/ARIA, indikator non-warna, `reducedMotion`, `highContrast`, `textScale`, touch target `min-h-11` / >= 44px) terimplementasi dan diuji (`tests/e2e/responsive-and-workflows.spec.js`, `apps/web/src/styles/theme.css`).
 - [x] `npm run lint`, `npm test` (6 file, 33 test), `npm run build` (`@edumotion/web` + `@edumotion/mobile`), dan `npm run test:e2e` (8/8 test Chromium) seluruhnya **PASS** (exit code `0`).
-- [x] `docs/MOCK-DATA-CATALOG.md` dan `docs/PHASE-1-FE-COMPLETION-REPORT.md` selesai ditulis.
+- [x] `docs/MOCK-DATA-CATALOG.md` dan [`docs/migration/archive/phase-1-4/PHASE-1-FE-COMPLETION-REPORT.md`](migration/archive/phase-1-4/PHASE-1-FE-COMPLETION-REPORT.md) *(arsip)* selesai ditulis.
 
 ---
 
 ## Phase 2 Gate — FE Review, Refinement, & Finalisasi API/BE/DB Plan
 **Status:** `PASS / APPROVED` *(Seluruh dokumen Phase 2, pembekuan `contracts/openapi-v1.yaml`, refinement FE & verifikasi penuh telah selesai pada 2026-11-24)*
-- [x] Audit menyeluruh FE final (`docs/FE-FINAL-REVIEW.md`, `docs/UX-AND-RESPONSIVE-AUDIT.md`) & seluruh temuan high/medium (`FE-REV-01..06`) ditutup dan lulus regresi.
+- [x] Audit menyeluruh FE final ([`docs/migration/archive/phase-1-4/FE-FINAL-REVIEW.md`](migration/archive/phase-1-4/FE-FINAL-REVIEW.md) *(arsip)*, `docs/UX-AND-RESPONSIVE-AUDIT.md`) & seluruh temuan high/medium (`FE-REV-01..06`) ditutup dan lulus regresi.
 - [x] Pembekuan perilaku FE dan batas DTO/view model (`docs/FEATURE-WORKFLOW-SPECIFICATION.md`, `docs/FRONTEND-ARCHITECTURE.md`).
 - [x] Penyusunan `docs/API-CONTRACT-PLAN.md` + `contracts/openapi-v1.yaml`.
 - [x] Penyusunan `docs/BACKEND-IMPLEMENTATION-PLAN.md`, `docs/DATABASE-IMPLEMENTATION-PLAN.md`, `docs/ERD.md`, `docs/AUTH-RBAC-TENANCY-MATRIX.md`, `docs/FE-TO-API-TRACEABILITY.md`, `docs/API-MOBILE-COMPATIBILITY.md`, dan `docs/PHASE-2-APPROVAL-PACKAGE.md`.
@@ -40,7 +40,7 @@ Dokumen ini melacak pemenuhan syarat lulus dari setiap fase sebelum berpindah ke
 - [x] Contract & backend portability tests lulus pada host LoopBack 4 (`@loopback/rest`) maupun Express alternatif (`tests/contracts/openapi-and-portability.test.js`).
 - [x] Skema PostgreSQL (`001_canonical_schema.sql`), trigger PL/pgSQL append-only (`002_indexes_and_guards.sql`), seed deterministik, serta uji backup & restore lulus (`tests/backend/migrations-and-backup.test.js`).
 - [x] Security suite lulus (`scrypt`, rotasi & pencabutan refresh token, guard `ALLOW_DEMO_PERSONA_LOGIN`, isolasi RBAC/tenant/parent/curriculum-admin, strict CORS allowlist, magic-bytes upload check, pixel-bomb limit, rate limit 429, redaksi log, tx rollback, & outbox DLQ) pada `tests/backend/security-outbox-and-domain.test.js`.
-- [x] Endpoint observabilitas (`/api/v1/health`, `/api/v1/ready`, `/api/v1/metrics`) & dokumentasi `docs/PHASE-3-BE-DB-COMPLETION-REPORT.md` selesai.
+- [x] Endpoint observabilitas (`/api/v1/health`, `/api/v1/ready`, `/api/v1/metrics`) & dokumentasi [`docs/migration/archive/phase-1-4/PHASE-3-BE-DB-COMPLETION-REPORT.md`](migration/archive/phase-1-4/PHASE-3-BE-DB-COMPLETION-REPORT.md) *(arsip)* selesai.
 
 ---
 
