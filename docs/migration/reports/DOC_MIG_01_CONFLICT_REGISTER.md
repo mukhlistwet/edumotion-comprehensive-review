@@ -17,7 +17,7 @@
 | Conflict ID | Category | Priority | Status | Owner Decision Needed? | Target Resolution Task |
 |---|---|---|---|---|---|
 | [`CONF-01`](#conf-01) | v2.1 ZIP archive availability, CRC & equivalence with `docs v2/` | P0 | **`RESOLVED`** | **NO** | `DOC-MIG-01` (Revalidation) |
-| [`CONF-02`](#conf-02) | Canonical documentation root layout | P1 | **`OPEN`** | **YES** | `DOC-MIG-02` / `DOC-MIG-03` |
+| [`CONF-02`](#conf-02) | Canonical documentation root layout | P1 | **`RESOLVED`** | **NO** | `DOC-MIG-03` (Phase B Complete) |
 | [`CONF-03`](#conf-03) | `RELEASE READY` vs `SPECIFICATION HARDENING / NO-GO` | P0 | **`OPEN`** | **YES** | `DOC-MIG-04` |
 | [`CONF-04`](#conf-04) | Product scope identity (Journey/Math-Physics/Gamification vs generic/multi-curriculum LMS/CBT/Proctor) | P0 | **`OPEN`** | **YES** | `DOC-MIG-04` |
 | [`CONF-05`](#conf-05) | Legacy owner approvals (`ADR-001..010`, `ASM-DEC-01..10`, `OPEN-01..05`) vs v2.1 `OPEN-001..012` | P1 | **`OPEN`** | **YES** | `DOC-MIG-03` / `DOC-MIG-04` |
@@ -30,7 +30,7 @@
 | [`CONF-12`](#conf-12) | Assessment immutability, autosave concurrency/race, & AI job ownership (`VF-04`, `VF-08..11`) | P0 | **`OPEN`** | NO (evidence audit + future engineering tasks) | `DOC-MIG-06` |
 | [`CONF-13`](#conf-13) | 47 hardcoded Windows `file:///d:/Experimen/edumotion-comprehensive-review/...` URIs across 11 `docs/` files | P2 | **`RESOLVED`** | **NO** | `DOC-MIG-02` / `DOC-MIG-03` |
 | [`CONF-14`](#conf-14) | Missing repo governance/license files & unpinned external reference repo branch URLs | P1 | **`OPEN`** | **YES** (license/governance) | `DOC-MIG-04` / `DOC-MIG-09` |
-| [`CONF-15`](#conf-15) | Retention / disposal / Git-tracking policy for untracked v2.1 input artifacts (`.zip`, `docs v2/`, root prompt) | P1 | **`OPEN`** | **YES** | `DOC-MIG-03` (Phase B gate) |
+| [`CONF-15`](#conf-15) | Retention / disposal / Git-tracking policy for untracked v2.1 input artifacts (`.zip`, `docs v2/`, root prompt) | P1 | **`OPEN`** | **YES** | `DOC-MIG-03` Phase B (deferred; untouched `??`) |
 | [`CONF-16`](#conf-16) | v2.1 `REPOSITORY_CATALOG.md §8` "Live-Audited" claims lack commit SHAs/test logs & missing rows in `LICENSE_AND_REUSE_GUARDRAILS.md` | P1 | **`OPEN`** | **NO** (downgrade labels & add license rows) | `DOC-MIG-04` |
 | [`CONF-17`](#conf-17) | ID namespace mismatch (`FEAT-*` / `JRN-*` / `QST-*` / `AIQ-*` / `ASM-*` / `PRG-*` vs `EM-*`) & v2.1 section numbering skips | P1 | **`OPEN`** | **NO** (RTM cross-map & editorial fix) | `DOC-MIG-04` / `DOC-MIG-07` / `DOC-MIG-08` |
 
@@ -57,13 +57,14 @@
 ### `CONF-02`
 - **Category:** Canonical documentation directory structure
 - **Priority:** `P1`
-- **Owner Decision Needed:** **YES**
-- **Target Resolution Task:** `DOC-MIG-02` / `DOC-MIG-03`
+- **Status:** **`RESOLVED`** *(Owner approved in `DOC-MIG-03` Phase B on `2026-12-01`)*
+- **Owner Decision Needed:** **NO** *(resolved by explicit Owner approval)*
+- **Target Resolution Task:** `DOC-MIG-03` (Phase B Complete)
 - **Conflicting Sources:**
   - Existing repository convention: flat `docs/` (`29` files) + `contracts/` (`5` files loaded by code/tests) + `source-artifacts/` (`24` pre-Phase-1 prototype files), with no `docs/README.md`.
   - v2.1 preferred baseline (§7 & `docs v2/README_FIRST.md`): structured `docs/specification-baseline/` (`research/`, `product/`, `design/`, `architecture/`, `implementation/`, `prompts/`) plus `docs/README.md` and `docs/migration/`.
-- **Evidence:** `SOURCE_OBSERVED` in `docs/`, `docs v2/`, and `tests/contracts/*.test.js` (`CODE_OBSERVED` direct imports from `contracts/`).
-- **Recommended Resolution:** Adopt `docs/specification-baseline/` + `docs/README.md` + `docs/migration/archive/`, keep `contracts/` in place (to preserve zero runtime/test changes), and retain `source-artifacts/` clearly marked as historical pre-Phase-1 visual/prototype references until `DOC-MIG-05` review.
+- **Evidence:** `OWNER_DECISION` (`DOC-MIG-03` Phase B approval); `SOURCE_OBSERVED` in `docs/`, [`docs/specification-baseline/README_FIRST.md`](../../specification-baseline/README_FIRST.md) (`36/36` [`MANIFEST.json`](../../specification-baseline/MANIFEST.json) SHA-256 verified), and `tests/contracts/*.test.js` (`CODE_OBSERVED` direct imports from `contracts/`).
+- **Outcome (`OWNER_DECISION`):** Product Owner explicitly approved adopting `docs/specification-baseline/` (exact working copy extracted from verified `EduMotion_Specification_Baseline_Pack_v2.1.zip`) and [`docs/README.md`](../../README.md) as the single canonical documentation entrypoint, keeping `contracts/` in place, `docs/migration/archive/` for retired docs, and `source-artifacts/` as historical visual references pending `DOC-MIG-05` review.
 
 ### `CONF-03`
 - **Category:** Product readiness & implementation authorization status
@@ -198,7 +199,7 @@
 - **Owner Decision Needed:** **YES** (repository license & third-party reuse policy)
 - **Target Resolution Task:** `DOC-MIG-04` / `DOC-MIG-09`
 - **Conflicting Sources:**
-  - Root repository lacks `LICENSE`, `NOTICE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `docs/README.md`, and agent instruction files (`AGENTS.md`/`CLAUDE.md`/`GEMINI.md`/`CODEX.md`).
+  - Root repository lacks `LICENSE`, `NOTICE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `docs/README.md` *(note: [`docs/README.md`](../../README.md) now created in `DOC-MIG-03` Phase B under `CONF-02`)*, and agent instruction files (`AGENTS.md`/`CLAUDE.md`/`GEMINI.md`/`CODEX.md`).
   - `docs v2/SOURCES_AND_VERIFICATION.md` and `research/REPOSITORY_CATALOG.md` cite branch head URLs (`main`/`master`) for external repos (Moodle, Chamilo, Open edX, ILIAS, Canvas, Frappe LMS, GarudaCBT, QST, etc.) rather than immutable commit SHAs and file-level license/dependency audits.
 - **Evidence:** `SOURCE_OBSERVED` in `docs v2/SOURCES_AND_VERIFICATION.md §v2.1 evidence limitations`.
 - **Recommended Resolution:** Keep all external repository capabilities labeled `PUBLICLY_DOCUMENTED` / `NOT_INSPECTED` until pinned-commit audits occur (`DOC-MIG-04`); request Owner decision on repository license and agent instruction filename conventions.
@@ -216,7 +217,7 @@
     3. `EduMotion_v2_1_Focused_Agent_Prompts.md` (`17,076` B, `??` untracked, byte-identical to `docs v2/prompts/ALL_AGENT_PROMPTS.md`)
   - Under Git safety and non-destructive cleanup rules, agents must not commit, move, or delete untracked user files without explicit Product Owner instruction.
 - **Evidence (`SOURCE_OBSERVED`):** `git status --short` on `docs/edumotion-v2.1-migration` and SHA-256 verification in [`DOC_MIG_01_V21_PACKAGE_VALIDATION.md`](DOC_MIG_01_V21_PACKAGE_VALIDATION.md).
-- **Recommended Resolution:** Keep `EduMotion_Specification_Baseline_Pack_v2.1.zip`, `docs v2/`, and `EduMotion_v2_1_Focused_Agent_Prompts.md` untouched and unstaged until the Owner explicitly confirms: (a) whether to keep `EduMotion_Specification_Baseline_Pack_v2.1.zip` untracked/ignored, archive it, or remove it locally after copying into `docs/specification-baseline/`; (b) whether original `docs v2/` stays untracked or may be removed once working copies exist in `docs/specification-baseline/` (contingent on `CONF-02`); and (c) whether the duplicate `EduMotion_v2_1_Focused_Agent_Prompts.md` may be deleted.
+- **Recommended Resolution & `DOC-MIG-03` Phase B Decision (`OWNER_DECISION`):** In `DOC-MIG-03` Phase B (`2026-12-01`), the Product Owner instructed leaving all three untracked inputs (`EduMotion_Specification_Baseline_Pack_v2.1.zip`, `docs v2/`, and `EduMotion_v2_1_Focused_Agent_Prompts.md`) untouched and unstaged (`??`) in `D:/Experimen/edumotion-comprehensive-review` and keeping `CONF-15` **`OPEN`** until a later explicit disposal/tracking decision is made (`a`: keep `.zip` untracked/ignored, archive, or remove locally; `b`: keep or remove `docs v2/`; `c`: keep or delete duplicate `EduMotion_v2_1_Focused_Agent_Prompts.md`).
 
 ### `CONF-16`
 - **Category:** Reference repository overclaim & incomplete license coverage in v2.1 `research/`

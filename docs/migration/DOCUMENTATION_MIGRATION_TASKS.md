@@ -7,13 +7,13 @@
 
 ---
 
-## 1. Proposed Canonical Documentation Structure Decision
+## 1. Canonical Documentation Structure Decision
 
-- **Status:** `PROPOSED` (Owner confirmation tracked under [`CONF-02`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-02))
-- **Proposed Layout:**
+- **Status:** **`APPROVED`** ([`CONF-02`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-02) `RESOLVED` in `DOC-MIG-03` Phase B on `2026-12-01`; [`CONF-15`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-15) remains `OPEN`)
+- **Approved Layout:**
   ```text
   docs/
-  ├── README.md                         # Single canonical documentation entrypoint (created in DOC-MIG-02/03)
+  ├── README.md                         # Single canonical documentation entrypoint (created in DOC-MIG-03 Phase B)
   ├── migration/
   │   ├── DOCUMENTATION_MIGRATION_TASKS.md
   │   ├── HANDOFF.md
@@ -33,7 +33,7 @@
 - **Code-Coupled & Reference Folders Kept Outside `docs/`:**
   - `contracts/` — **KEEP IN PLACE** (`apps/api/src/loopback-app.js`, `packages/domain/src/question-engine.js`, and `tests/contracts/*` read files directly from `contracts/`).
   - `source-artifacts/` — **KEEP AS HISTORICAL VISUAL/PROTOTYPE REFERENCE ARCHIVE** unless explicitly consolidated after `DOC-MIG-05` screen specification harmonization.
-  - Original untracked `EduMotion_Specification_Baseline_Pack_v2.1.zip` & `docs v2/` — **PRESERVE UNMODIFIED** until Owner approves [`CONF-02`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-02) & [`CONF-15`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-15); migration creates working copies in `docs/specification-baseline/` per safety rules.
+  - Original untracked `EduMotion_Specification_Baseline_Pack_v2.1.zip`, `docs v2/`, & `EduMotion_v2_1_Focused_Agent_Prompts.md` — **PRESERVED UNTOUCHED & UNSTAGED (`??`)** per explicit Owner [`CONF-15`](reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-15) decision (`CONF-15` remains `OPEN`); `docs/specification-baseline/` holds the verified working copy extracted in binary mode (`36/36` `MANIFEST.json` SHA-256 verified).
 
 ---
 
@@ -53,8 +53,10 @@ Reconciles artifact filenames between Section 4 and Section 9 of the migration p
 | Session Report (`DOC-MIG-02`) | [`docs/migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-02.md`](reports/MIGRATION_SESSION_REPORT_DOC-MIG-02.md) | `DOC-MIG-02` | `COMPLETE` |
 | Next-Session Handoff | [`docs/migration/HANDOFF.md`](HANDOFF.md) | Every session | `ACTIVE` |
 | Legacy-to-v2.1 Merge Matrix | [`docs/migration/mappings/LEGACY_TO_V21_MAPPING.md`](mappings/LEGACY_TO_V21_MAPPING.md) | `DOC-MIG-03` | `COMPLETE` |
-| Session Report (`DOC-MIG-03`) | [`docs/migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-03.md`](reports/MIGRATION_SESSION_REPORT_DOC-MIG-03.md) | `DOC-MIG-03` | `COMPLETE` (Phase A) |
-| Canonical Documentation Entrypoint | `docs/README.md` | `DOC-MIG-03` Phase B (pending `CONF-02`) | `BLOCKED_ON_CONF_02` |
+| Session Report (`DOC-MIG-03` Phase A) | [`docs/migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-03.md`](reports/MIGRATION_SESSION_REPORT_DOC-MIG-03.md) | `DOC-MIG-03` (Phase A) | `COMPLETE` |
+| Session Report (`DOC-MIG-03` Phase B) | [`docs/migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-03-PHASE-B.md`](reports/MIGRATION_SESSION_REPORT_DOC-MIG-03-PHASE-B.md) | `DOC-MIG-03` (Phase B) | `COMPLETE` |
+| v2.1 Specification Baseline Working Copy (`37` files) | [`docs/specification-baseline/README_FIRST.md`](../specification-baseline/README_FIRST.md) | `DOC-MIG-03` (Phase B) | `COMPLETE` (`36/36` manifest verified; pending `DOC-MIG-04..07` merges) |
+| Canonical Documentation Entrypoint | [`docs/README.md`](../README.md) | `DOC-MIG-03` (Phase B) | `COMPLETE` |
 
 ---
 
@@ -64,7 +66,7 @@ Reconciles artifact filenames between Section 4 and Section 9 of the migration p
 |---|---|---|---|---|---|
 | `DOC-MIG-01` | Repository inventory & v2.1 package validation | None | Git baseline on `docs/edumotion-v2.1-migration`; inventory all 100 doc/archive/contract/prompt/artifact files; validate `EduMotion_Specification_Baseline_Pack_v2.1.zip` (CRC, path safety, manifest `36/36`) and compare `37/37` against `docs v2/` (`CONF-01` `RESOLVED`); list conflicts (`CONF-01..15`); produce Tier A/B/C cleanup list for `DOC-MIG-02`. Zero deletions/renames/overwrites. | Inventory covers 100% of doc & archive locations (`100` rows); ZIP CRC `PASS`; `37/37` ZIP-vs-`docs v2/` exact match; `CONF-01` resolved; all `100` files classified; conflict register complete; `HANDOFF.md` ready for `DOC-MIG-02`. | `COMPLETE` |
 | `DOC-MIG-02` | Safe cleanup of obsolete & duplicate documents | `DOC-MIG-01` (Tier B also gated on `CONF-02`, `CONF-15`) | Executed Tier A cleanups (`DOC-PRO-01` duplicate HTML removal; archived `DOC-LEG-12`, `DOC-LEG-19`, `DOC-LEG-21`, `DOC-LEG-16`), updated affected links (`47` -> `35` `file:///` URIs). Tier B (`docs/specification-baseline/`, `docs/README.md`, untracked disposal) left untouched because `CONF-02` & `CONF-15` were not yet answered by Owner. Preserved all `OWNER_APPROVED`, `CONFLICTING`, and `DOC-ROOT-02` files. | Every `REMOVE`/`MOVE_TO_ARCHIVE` logged in `CLEANUP_CHANGELOG.md`; `0` broken links; `0` lost owner decisions or unique content; session report + `HANDOFF.md` updated; deferred Tier B carried to `DOC-MIG-03` pre-flight. | `COMPLETE` |
-| `DOC-MIG-03` | Reconcile old documentation with v2.1 | `DOC-MIG-02` + `CONF-02` (plus `CONF-15` for untracked disposal) | **Phase A completed:** `LEGACY_TO_V21_MAPPING.md` created (`64` legacy rows + `37` v2.1 reverse rows + `14` topic checklist + `CONF-05` preservation/ID mapping); converted all remaining `35` `file:///` URIs (`CONF-13` `RESOLVED`); reconciled `13`->`17` personas across `14` roles (`CONF-10` `RESOLVED`); logged `CONF-16` & `CONF-17`. **Phase B blocked on `CONF-02` (`CONF-15`):** physical creation of `docs/specification-baseline/` + `docs/README.md` + untracked disposal awaits Owner approval. | Every legacy doc mapped; 0 dropped owner constraints; `CONF-10` & `CONF-13` resolved; remaining Phase B requires Owner confirmation of `CONF-02` (and `CONF-15`) to instantiate `docs/specification-baseline/` & `docs/README.md`. | `PARTIAL` |
+| `DOC-MIG-03` | Reconcile old documentation with v2.1 | `DOC-MIG-02` + `CONF-02` (`RESOLVED`) | **Phase A & Phase B completed:** `LEGACY_TO_V21_MAPPING.md` finalized (`64` legacy rows + `37` individual v2.1 reverse rows + `14` topic checklist + `CONF-05` preservation/ID mapping with verified relative links); resolved `CONF-10` (`13`->`17` personas), `CONF-13` (`35/35` remaining `file:///` URIs), and `CONF-02` (instantiated `docs/specification-baseline/` with `36/36` `MANIFEST.json` SHA-256 intact, created `docs/README.md`, updated `README.md` doc links); logged `CONF-16` & `CONF-17`; kept `CONF-15` `OPEN` with all 3 untracked inputs untouched & unstaged (`??`). | Every legacy doc & all `37` v2.1 files mapped with verified relative links; 0 dropped owner constraints; `CONF-02`, `CONF-10`, `CONF-13` resolved; `36/36` `MANIFEST.json` SHA-256 verified; `docs/README.md` & `README.md` doc links live; `0` broken relative links. | `COMPLETE` |
 | `DOC-MIG-04` | Product & research baseline harmonization | `DOC-MIG-03` (`COMPLETE`) + `CONF-03`, `CONF-04`, `CONF-05`, `CONF-06` | Harmonize `research/` and `product/`: ground `CURRENT_PRODUCT_CAPABILITY_BASELINE.md` against pinned HEAD SHA source/tests; reconcile Journey Engine / B2C / B2B / Family / 14 question types / Mastery vs XP / Counseling BK; downgrade `CONF-16` overclaims in `REPOSITORY_CATALOG.md §8` & complete `LICENSE_AND_REUSE_GUARDRAILS.md`; enforce honest evidence labels across `PRD.md`, `USER_JOURNEYS.md`, `BUSINESS_RULES.md`, `REQUIREMENTS_TRACEABILITY.md`, and cross-map `CONF-17` IDs. | Stable IDs across PRD/BR/UJ/RTM; every capability classified with pinned evidence; no `PUBLICLY_DOCUMENTED` promoted to implemented; RTM orphan rules respected. | `NOT_STARTED` |
 | `DOC-MIG-05` | Design & screen specification harmonization | `DOC-MIG-04` | Harmonize `design/`: inventory exact routes from `apps/web/src/app/AppRouter.jsx` (`57` explicit + `*`) and screens from `apps/mobile/src/screens/MobileScreens.jsx`; map route → role → journey → screen → component → API/domain → tests; update `SCREEN_COVERAGE_REGISTER.md`; mark unverified screens `NOT_VISUALLY_VERIFIED` or reference existing `tests/artifacts/` PNGs honestly. | Real route/screen inventory complete; all critical screens listed with states & RTL/responsive rules; zero invented screenshots. | `NOT_STARTED` |
 | `DOC-MIG-06` | Architecture, security & assessment specification harmonization | `DOC-MIG-04` + `CONF-07..12` | Harmonize `architecture/` and `implementation/SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md`; reconcile `001_canonical_schema.sql`, `002_indexes_and_guards.sql`, `openapi-v1.yaml` (`86` paths), outbox worker, Redis ADR requirement (`CONF-09`), fail-closed startup gaps (`CONF-07`), missing `Dockerfile` (`CONF-08`), multiscript policy (`CONF-11`), and assessment snapshot/concurrency specs (`CONF-12`). | Architecture/ERD/API/state machines reconciled with actual codebase; `VF-01..11` statuses updated with pinned code evidence (`CODE_OBSERVED`, not fabricated `REPRODUCED`); multiscript raw-preservation rules consistent. | `NOT_STARTED` |

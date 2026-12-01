@@ -10,7 +10,7 @@
 Searched all workspace root files, `docs/`, `docs v2/`, `contracts/`, `prototypes/`, `source-artifacts/`, `apps/`, `packages/`, `tests/`, and Git history (`git rev-list --count --all` = `3` commits including initial `DOC-MIG-01` commit `a6eac2c3...`; pre-migration codebase commits are `52c6d626...` on `2026-11-24` and `48394156...` on `2026-11-25`). No renamed or deleted documentation files exist in Git history.
 
 **Explicitly Present Archive & Absent Standard / Governance / Legacy Archive Locations:**
-- Present v2.1 archive: [`EduMotion_Specification_Baseline_Pack_v2.1.zip`](../../../EduMotion_Specification_Baseline_Pack_v2.1.zip) (`DOC-ARC-01`, `93,340` B, `??` untracked, CRC `PASS`, `37/37` identical to `docs v2/`, [`CONF-01`](DOC_MIG_01_CONFLICT_REGISTER.md#conf-01) **`RESOLVED`** — see [`DOC_MIG_01_V21_PACKAGE_VALIDATION.md`](DOC_MIG_01_V21_PACKAGE_VALIDATION.md)).
+- Present v2.1 archive: `EduMotion_Specification_Baseline_Pack_v2.1.zip` (`DOC-ARC-01`, `93,340` B, `??` untracked, CRC `PASS`, `37/37` identical to `docs v2/`, [`CONF-01`](DOC_MIG_01_CONFLICT_REGISTER.md#conf-01) **`RESOLVED`** — see [`DOC_MIG_01_V21_PACKAGE_VALIDATION.md`](DOC_MIG_01_V21_PACKAGE_VALIDATION.md)).
 - Absent root governance files: `LICENSE`, `NOTICE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `CODE_OF_CONDUCT.md`.
 - Absent AI agent instruction files: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CODEX.md`, `.github/` workflows/docs.
 - Absent canonical documentation entrypoint: `docs/README.md`.

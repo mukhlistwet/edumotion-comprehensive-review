@@ -1,0 +1,115 @@
+# EduMotion — Canonical Documentation Entrypoint
+
+**Canonical Layout Decision:** [`CONF-02`](migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-02) **`RESOLVED`** (`2026-12-01`, `DOC-MIG-03` Phase B on branch `docs/edumotion-v2.1-migration`)  
+**Pre-Migration Codebase Baseline SHA:** `48394156c20c6eee9fa0082a7247515541bf93ce` (`2026-11-25`)  
+**Current Harmonization Status:** `docs/specification-baseline/` holds the verified working copy of `EduMotion_Specification_Baseline_Pack_v2.1` (`2.1.0-hardening-overlay`, `36/36` `MANIFEST.json` SHA-256 verified). Legacy Phase 1–4 docs (`docs/*.md`) remain active until reconciled in [`DOC-MIG-04`..`DOC-MIG-07`](migration/DOCUMENTATION_MIGRATION_TASKS.md#3-task-register-doc-mig-01-through-doc-mig-09). Unresolved product, security, and governance conflicts ([`CONF-03`..`CONF-17`](migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md)) remain tracked fail-closed in the Conflict Register.
+
+> [!NOTE]
+> **Authority & Precedence Order (Non-Negotiable):**
+> 1. **Explicit latest Product Owner decisions / accepted ADRs** (`OWNER_DECISION`)
+> 2. **Current repository source code & automated tests** at pinned baseline SHA (`CODE_OBSERVED` / `TEST_VERIFIED` — implementation truth only)
+> 3. **Current approved contracts** under [`../contracts/`](../contracts/openapi-v1.yaml) (code-coupled, kept in place)
+> 4. **Working v2.1 Specification Baseline** under [`specification-baseline/`](specification-baseline/README_FIRST.md) (unharmonized target baseline until `DOC-MIG-04..07` complete)
+> 5. **Active legacy Phase 1–4 `docs/*.md` and historical `source-artifacts/`**
+> 6. **Unapproved drafts, proposals, and unverified external claims** (`PROPOSAL` / `PUBLICLY_DOCUMENTED` / `NOT_VERIFIED`)
+
+---
+
+## 1. Specification Baseline (`docs/specification-baseline/`)
+
+Working copy extracted verbatim from verified `EduMotion_Specification_Baseline_Pack_v2.1.zip`. **Do not assume unverified v2.1 target statements override implemented Phase 1–4 behavior or Owner decisions** until `DOC-MIG-04` through `DOC-MIG-07` reconcile each domain. [`MANIFEST.json`](specification-baseline/MANIFEST.json) is preserved untouched as the original v2.1 pack checksum record (`36/36` SHA-256 verified).
+
+### Root Baseline Guides & Checksums
+| Document | Purpose | Harmonization Wave |
+|---|---|---|
+| [`specification-baseline/README_FIRST.md`](specification-baseline/README_FIRST.md) | v2.1 overview, evidence rules, NO-GO gates, and safe merge guidance | `DOC-MIG-04` / `DOC-MIG-08` |
+| [`specification-baseline/AUDIT_COMPARISON_AND_UPGRADE_NOTES.md`](specification-baseline/AUDIT_COMPARISON_AND_UPGRADE_NOTES.md) | Upgrade notes from v2.0 to `2.1.0-hardening-overlay` | `DOC-MIG-04` / `DOC-MIG-08` |
+| [`specification-baseline/SOURCES_AND_VERIFICATION.md`](specification-baseline/SOURCES_AND_VERIFICATION.md) | External research & verification methodology (`CONF-14` unpinned URL caveats) | `DOC-MIG-04` |
+| [`specification-baseline/MANIFEST.json`](specification-baseline/MANIFEST.json) | Original v2.1 pack byte-size & SHA-256 manifest (**preserve untouched**) | `DOC-MIG-03` / `DOC-MIG-09` |
+
+### Subdirectories (`33` Files Across `6` Areas)
+| Area | Documents | Harmonization Wave |
+|---|---|---|
+| **`research/` (`5`)** | [`REPOSITORY_CATALOG.md`](specification-baseline/research/REPOSITORY_CATALOG.md) · [`FEATURE_COMPARISON.md`](specification-baseline/research/FEATURE_COMPARISON.md) · [`LICENSE_AND_REUSE_GUARDRAILS.md`](specification-baseline/research/LICENSE_AND_REUSE_GUARDRAILS.md) · [`SOURCE_CODE_AUDIT_PROTOCOL.md`](specification-baseline/research/SOURCE_CODE_AUDIT_PROTOCOL.md) · [`SECURITY_FINDINGS_REGISTER.md`](specification-baseline/research/SECURITY_FINDINGS_REGISTER.md) | `DOC-MIG-04` (`CONF-14`, `CONF-16`); `DOC-MIG-06` (`VF-01..11`) |
+| **`product/` (`7`)** | [`PRD.md`](specification-baseline/product/PRD.md) · [`CURRENT_PRODUCT_CAPABILITY_BASELINE.md`](specification-baseline/product/CURRENT_PRODUCT_CAPABILITY_BASELINE.md) · [`USER_JOURNEYS.md`](specification-baseline/product/USER_JOURNEYS.md) · [`BUSINESS_RULES.md`](specification-baseline/product/BUSINESS_RULES.md) · [`DECISIONS_AND_OPEN_QUESTIONS.md`](specification-baseline/product/DECISIONS_AND_OPEN_QUESTIONS.md) · [`REQUIREMENTS_TRACEABILITY.md`](specification-baseline/product/REQUIREMENTS_TRACEABILITY.md) · [`RTM_SCHEMA_AND_COMPLETENESS_RULES.md`](specification-baseline/product/RTM_SCHEMA_AND_COMPLETENESS_RULES.md) | `DOC-MIG-04` (`CONF-03..06`, `CONF-17`) |
+| **`design/` (`3`)** | [`UX_UI_SPECIFICATION.md`](specification-baseline/design/UX_UI_SPECIFICATION.md) · [`SCREEN_SPECIFICATION_TEMPLATE.md`](specification-baseline/design/SCREEN_SPECIFICATION_TEMPLATE.md) · [`SCREEN_COVERAGE_REGISTER.md`](specification-baseline/design/SCREEN_COVERAGE_REGISTER.md) | `DOC-MIG-05` (`57` Web routes, `8` Mobile screens, `CONF-11`) |
+| **`architecture/` (`2`)** | [`TECHNICAL_DESIGN_BASELINE.md`](specification-baseline/architecture/TECHNICAL_DESIGN_BASELINE.md) · [`MULTISCRIPT_TEXT_AND_GRADING_POLICY.md`](specification-baseline/architecture/MULTISCRIPT_TEXT_AND_GRADING_POLICY.md) | `DOC-MIG-06` (`CONF-07..12`) |
+| **`implementation/` (`6`)** | [`ROADMAP_AND_TASK_REGISTRY.md`](specification-baseline/implementation/ROADMAP_AND_TASK_REGISTRY.md) · [`EXECUTION_PROTOCOL.md`](specification-baseline/implementation/EXECUTION_PROTOCOL.md) · [`IMPLEMENTATION_STATUS.md`](specification-baseline/implementation/IMPLEMENTATION_STATUS.md) · [`HANDOFF_TEMPLATE.md`](specification-baseline/implementation/HANDOFF_TEMPLATE.md) · [`SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md`](specification-baseline/implementation/SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md) · [`V2_1_CHANGELOG_AND_MERGE_GUIDE.md`](specification-baseline/implementation/V2_1_CHANGELOG_AND_MERGE_GUIDE.md) | `DOC-MIG-06` & `DOC-MIG-07` |
+| **`prompts/` (`10`)** | [`00_MASTER_PLANNING_PROMPT.md`](specification-baseline/prompts/00_MASTER_PLANNING_PROMPT.md) · [`01_REFERENCE_REPOSITORY_AUDIT_PROMPT.md`](specification-baseline/prompts/01_REFERENCE_REPOSITORY_AUDIT_PROMPT.md) · [`02_SPECIFICATION_GAP_REVIEW_PROMPT.md`](specification-baseline/prompts/02_SPECIFICATION_GAP_REVIEW_PROMPT.md) · [`03_ONE_TASK_IMPLEMENTATION_PROMPT.md`](specification-baseline/prompts/03_ONE_TASK_IMPLEMENTATION_PROMPT.md) · [`04_SESSION_HANDOFF_PROMPT.md`](specification-baseline/prompts/04_SESSION_HANDOFF_PROMPT.md) · [`05_SECURITY_REPRODUCTION_AUDIT_PROMPT.md`](specification-baseline/prompts/05_SECURITY_REPRODUCTION_AUDIT_PROMPT.md) · [`06_CURRENT_PRODUCT_PRESERVATION_AUDIT_PROMPT.md`](specification-baseline/prompts/06_CURRENT_PRODUCT_PRESERVATION_AUDIT_PROMPT.md) · [`07_SCREEN_SPECIFICATION_PROMPT.md`](specification-baseline/prompts/07_SCREEN_SPECIFICATION_PROMPT.md) · [`08_INDEPENDENT_SPECIFICATION_GAP_REVIEW_PROMPT.md`](specification-baseline/prompts/08_INDEPENDENT_SPECIFICATION_GAP_REVIEW_PROMPT.md) · [`ALL_AGENT_PROMPTS.md`](specification-baseline/prompts/ALL_AGENT_PROMPTS.md) | `DOC-MIG-07` |
+
+---
+
+## 2. Active Phase 1–4 Documentation (`docs/*.md` — Pending Harmonization)
+
+These `25` active legacy files remain in place until their unique Owner decisions, test IDs, data/API facts, or runbooks are harmonized into `docs/specification-baseline/` during `DOC-MIG-04`–`DOC-MIG-07` (see [`LEGACY_TO_V21_MAPPING.md`](migration/mappings/LEGACY_TO_V21_MAPPING.md)):
+
+| Group / Wave | Active Document | Authority / Reconciliation Note |
+|---|---|---|
+| **Owner Decisions & Status (`DOC-MIG-04` / `DOC-MIG-07`)** | [`ARCHITECTURE-DECISIONS.md`](ARCHITECTURE-DECISIONS.md) | `OWNER_APPROVED` (`ADR-001..010` — preserve in `DECISIONS_AND_OPEN_QUESTIONS.md`) |
+| | [`assumptions-and-open-decisions.md`](assumptions-and-open-decisions.md) | `OWNER_APPROVED` (`ASM-DEC-01..10`, `OPEN-01..05` -> `LEG-OPEN-01..05` per `CONF-05`) |
+| | [`PHASE-2-APPROVAL-PACKAGE.md`](PHASE-2-APPROVAL-PACKAGE.md) | `OWNER_APPROVED` Phase 2->4 approval (`CONF-03`, `CONF-05`) |
+| | [`phase-gates.md`](phase-gates.md) | `OWNER_APPROVED` Phase 1–4 gate records (`CONF-03`, `CONF-10` annotated) |
+| | [`IMPLEMENTATION-STRATEGY-FE-FIRST-AND-PORTABLE-API.md`](IMPLEMENTATION-STRATEGY-FE-FIRST-AND-PORTABLE-API.md) | `OWNER_APPROVED` FE-first & portable facade strategy (`DOC-MIG-07`) |
+| | [`implementation-status.md`](implementation-status.md) | `CONFLICTING` (`CONF-03`: Phase 1–4 `RELEASE READY` vs v2.1 hardening `NO-GO`) |
+| | [`PHASE-4-INTEGRATION-COMPLETION-REPORT.md`](PHASE-4-INTEGRATION-COMPLETION-REPORT.md) | Phase 4 test evidence & `RELEASE READY` claim (`CONF-03`, `CONF-12`) |
+| **Product, Research & Traceability (`DOC-MIG-04`)** | [`FEATURE-WORKFLOW-SPECIFICATION.md`](FEATURE-WORKFLOW-SPECIFICATION.md) | Canonical `37` Phase 2 feature groups (`FEAT-*`) |
+| | [`feature-workflow-inventory.md`](feature-workflow-inventory.md) | `37`-row `FEAT-*` status inventory (`CONF-03`, `CONF-04`, `CONF-17`) |
+| | [`FE-TO-API-TRACEABILITY.md`](FE-TO-API-TRACEABILITY.md) | End-to-end `FEAT-*` -> UI -> domain -> API -> DB -> test mapping (`CONF-17`) |
+| | [`QA-ACCEPTANCE-TEST-PLAN.md`](QA-ACCEPTANCE-TEST-PLAN.md) | Executable scenario IDs (`JRN-*`, `QST-*`, `AIQ-*`, `ASM-*`, `PRG-*`) |
+| | [`COMPREHENSIVE-AUDIT-AND-REVIEW.md`](COMPREHENSIVE-AUDIT-AND-REVIEW.md) | Pre-Phase-1 consolidated design audit (`CONF-03`, `CONF-04`) |
+| **Design & Screens (`DOC-MIG-05`)** | [`UX-AND-RESPONSIVE-AUDIT.md`](UX-AND-RESPONSIVE-AUDIT.md) | Viewport (`320px`–`1920px`, `390x844`) & `tests/artifacts/` audit (`CONF-11`) |
+| | [`route-and-role-matrix.md`](route-and-role-matrix.md) | `57` Web routes + `8` Mobile screens mapped to `14` roles (`CONF-06`) |
+| | [`MOCK-DATA-CATALOG.md`](MOCK-DATA-CATALOG.md) | `8` JSON fixtures & `17` personas across `14` roles (`CONF-10` `RESOLVED`) |
+| **Architecture, Security & Ops (`DOC-MIG-06`)** | [`AUTH-RBAC-TENANCY-MATRIX.md`](AUTH-RBAC-TENANCY-MATRIX.md) | `14` roles, `32` permissions, tenant scopes (`CONF-06`) |
+| | [`CANONICAL-DATA-MODEL.md`](CANONICAL-DATA-MODEL.md) | Implemented PostgreSQL/PGlite data model & additive rules |
+| | [`ERD.md`](ERD.md) | Mermaid `erDiagram` of current database schema |
+| | [`DATABASE-IMPLEMENTATION-PLAN.md`](DATABASE-IMPLEMENTATION-PLAN.md) | Triggers (`xp_ledger`, `audit_logs`), transactions, retention |
+| | [`BACKEND-IMPLEMENTATION-PLAN.md`](BACKEND-IMPLEMENTATION-PLAN.md) | LoopBack 4 + Express alt portability, outbox worker, security |
+| | [`API-AND-EVENT-CONTRACTS.md`](API-AND-EVENT-CONTRACTS.md) | `14` canonical outbox event names & endpoint semantics |
+| | [`API-CONTRACT-PLAN.md`](API-CONTRACT-PLAN.md) | `ErrorEnvelope`, `Idempotency-Key`, upload & timer error codes (`CONF-12`) |
+| | [`API-MOBILE-COMPATIBILITY.md`](API-MOBILE-COMPATIBILITY.md) | `SecureStore` Bearer + single-flight refresh portability |
+| | [`FRONTEND-ARCHITECTURE.md`](FRONTEND-ARCHITECTURE.md) | Monorepo UI boundaries, Tailwind rule, lazy loading |
+| | [`DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md`](DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md) | Active deployment, health/ready/metrics, backup/restore & rollback (`CONF-07..09`) |
+
+---
+
+## 3. Code-Coupled Contracts (`contracts/`, Kept in Place)
+
+Read directly at runtime/test time by `apps/api/src/loopback-app.js`, `packages/domain/src/question-engine.js`, and `tests/contracts/*`:
+
+- [`../contracts/openapi-v1.yaml`](../contracts/openapi-v1.yaml) — OpenAPI `3.0.3` REST contract (`86` paths)
+- [`../contracts/journey-view-v1.schema.json`](../contracts/journey-view-v1.schema.json) — Journey View Model JSON Schema
+- [`../contracts/journey-template-catalog.json`](../contracts/journey-template-catalog.json) — `6` Journey visual templates & hybrid unlock catalog
+- [`../contracts/question-authoring-v1.schema.json`](../contracts/question-authoring-v1.schema.json) — Question Authoring Schema (`14` question types)
+- [`../contracts/question-student-delivery-v1.schema.json`](../contracts/question-student-delivery-v1.schema.json) — Zero-leakage Student Delivery DTO Schema
+
+---
+
+## 4. Historical Visual & Prototype References (`source-artifacts/`)
+
+Pre-Phase-1 design notes and standalone HTML visual prototypes retained as historical reference pending `DOC-MIG-05` screen harmonization (prototype files are non-authoritative for runtime code):
+
+- [`../source-artifacts/edumotion_design/design.md`](../source-artifacts/edumotion_design/design.md) & [`admin-roles-and-permissions.md`](../source-artifacts/edumotion_design/admin-roles-and-permissions.md) (`+ 3` HTML references)
+- [`../source-artifacts/edumotion_quiz_templates/quiz-ui-specification.md`](../source-artifacts/edumotion_quiz_templates/quiz-ui-specification.md) (`+ quiz-interaktif-reference.html`)
+- [`../source-artifacts/edumotion-interactive-gallery/interactive-question-patterns.md`](../source-artifacts/edumotion-interactive-gallery/interactive-question-patterns.md) (`+ edumotion-interactive-gallery.html`)
+- [`../source-artifacts/edumotion-question-builder/README.md`](../source-artifacts/edumotion-question-builder/README.md) (`+ spec & manual-question-builder.html`)
+- [`../source-artifacts/edumotion-ai-question-generator/README.md`](../source-artifacts/edumotion-ai-question-generator/README.md) (`+ spec & ai-question-generator.html`)
+- [`../source-artifacts/edumotion-journey-engine/README.md`](../source-artifacts/edumotion-journey-engine/README.md) (`+ spec & journey-experience-engine.html`)
+- [`../source-artifacts/edumotion-achievement-path/README.md`](../source-artifacts/edumotion-achievement-path/README.md) & [`../source-artifacts/edumotion-achievement-adventure/README.md`](../source-artifacts/edumotion-achievement-adventure/README.md) *(superseded by `ADR-001` into Journey Engine)*
+
+---
+
+## 5. Migration Control, Audit Reports & Archive (`docs/migration/`)
+
+- **Task Register & Next-Session Handoff:** [`migration/DOCUMENTATION_MIGRATION_TASKS.md`](migration/DOCUMENTATION_MIGRATION_TASKS.md) · [`migration/HANDOFF.md`](migration/HANDOFF.md)
+- **Merge Matrix (`DOC-MIG-03`):** [`migration/mappings/LEGACY_TO_V21_MAPPING.md`](migration/mappings/LEGACY_TO_V21_MAPPING.md)
+- **Conflict Register & Baseline Audits:** [`migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md`](migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md) · [`DOC_MIG_01_DOCUMENT_INVENTORY.md`](migration/reports/DOC_MIG_01_DOCUMENT_INVENTORY.md) · [`DOC_MIG_01_SOURCE_MATRIX.csv`](migration/reports/DOC_MIG_01_SOURCE_MATRIX.csv) · [`DOC_MIG_01_V21_PACKAGE_VALIDATION.md`](migration/reports/DOC_MIG_01_V21_PACKAGE_VALIDATION.md) · [`CLEANUP_CHANGELOG.md`](migration/reports/CLEANUP_CHANGELOG.md)
+- **Session Reports:** [`MIGRATION_SESSION_REPORT_DOC-MIG-01.md`](migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-01.md) · [`MIGRATION_SESSION_REPORT_DOC-MIG-02.md`](migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-02.md) · [`MIGRATION_SESSION_REPORT_DOC-MIG-03.md`](migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-03.md) · [`MIGRATION_SESSION_REPORT_DOC-MIG-03-PHASE-B.md`](migration/reports/MIGRATION_SESSION_REPORT_DOC-MIG-03-PHASE-B.md)
+- **Archived Phase 1–4 & Legacy Milestones (`4` files):** [`FE-FINAL-REVIEW.md`](migration/archive/phase-1-4/FE-FINAL-REVIEW.md) · [`PHASE-1-FE-COMPLETION-REPORT.md`](migration/archive/phase-1-4/PHASE-1-FE-COMPLETION-REPORT.md) · [`PHASE-3-BE-DB-COMPLETION-REPORT.md`](migration/archive/phase-1-4/PHASE-3-BE-DB-COMPLETION-REPORT.md) · [`IMPLEMENTATION-ROADMAP.md`](migration/archive/legacy-plans/IMPLEMENTATION-ROADMAP.md)
+
+---
+
+## 6. Repository Root References
+
+- [`../README.md`](../README.md) — Monorepo setup, 17-actor seed catalog, testing flows, and deployment quickstart
+- [`../edumotion-master-implementation-prompt.md`](../edumotion-master-implementation-prompt.md) — Historical Phase 1–4 master implementation prompt (preserved untouched until `DOC-MIG-07` merges its constraints into `specification-baseline/prompts/`)

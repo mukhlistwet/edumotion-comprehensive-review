@@ -1,0 +1,191 @@
+{
+  "package": "EduMotion_Specification_Baseline_Pack",
+  "version": "2.1.0-hardening-overlay",
+  "prepared": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "document_count": 36,
+  "manifest_excludes_itself": true,
+  "hash_algorithm": "SHA-256",
+  "documents": [
+    {
+      "path": "AUDIT_COMPARISON_AND_UPGRADE_NOTES.md",
+      "bytes": 3385,
+      "sha256": "89ebb284610d50a9b139173232138e93e3f52dbc83f3c2781b9058ab9a47add3"
+    },
+    {
+      "path": "README_FIRST.md",
+      "bytes": 6596,
+      "sha256": "0aa70218d0aef00fa0cf647c6def604bc93366b4d07f676cf694cb447acc2796"
+    },
+    {
+      "path": "SOURCES_AND_VERIFICATION.md",
+      "bytes": 5058,
+      "sha256": "b83ec1e0e8f8dca12ea72784da76dd74875408c77afc47b23bd3ccf4c951a37c"
+    },
+    {
+      "path": "architecture/MULTISCRIPT_TEXT_AND_GRADING_POLICY.md",
+      "bytes": 3522,
+      "sha256": "7b54016cef4a7b2386555de3dba52c0b4f7bb15e6dc427cf1c13875b342b1a80"
+    },
+    {
+      "path": "architecture/TECHNICAL_DESIGN_BASELINE.md",
+      "bytes": 13129,
+      "sha256": "9bfa85e1c48fab03076f49801d46deb14fedcfdb456edc777683c75c762d4f8b"
+    },
+    {
+      "path": "design/SCREEN_COVERAGE_REGISTER.md",
+      "bytes": 1638,
+      "sha256": "208727cd5784ad8319c59fa5b8c04e13bc001d4401dd79779435dd895b4cb3af"
+    },
+    {
+      "path": "design/SCREEN_SPECIFICATION_TEMPLATE.md",
+      "bytes": 2247,
+      "sha256": "6c0d998b20157d6a5cba16572746f699ba21bb7e567e1fb669eb6e9a73edc52b"
+    },
+    {
+      "path": "design/UX_UI_SPECIFICATION.md",
+      "bytes": 8396,
+      "sha256": "23e55a69c0ae06744bd37e9747193424624a38bb00055168a2287f509c5b7c3b"
+    },
+    {
+      "path": "implementation/EXECUTION_PROTOCOL.md",
+      "bytes": 3877,
+      "sha256": "0512bb770d4862c7ac7162651c84259e5e2310f90c5bc5e5e8e200b0a236944e"
+    },
+    {
+      "path": "implementation/HANDOFF_TEMPLATE.md",
+      "bytes": 1408,
+      "sha256": "443dcb2dba4a5e0738717d231068f16eb50d7b939716f754642685a1041d109b"
+    },
+    {
+      "path": "implementation/IMPLEMENTATION_STATUS.md",
+      "bytes": 4045,
+      "sha256": "76d62efd4d4fe5b5c048a391d707db2545ce76fa21668ae46ea59b83467f2644"
+    },
+    {
+      "path": "implementation/ROADMAP_AND_TASK_REGISTRY.md",
+      "bytes": 13260,
+      "sha256": "28bc204ac0bf1ab7b03ed46d4e9dc283e95c795801d0b658e386d108f5e773c5"
+    },
+    {
+      "path": "implementation/SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md",
+      "bytes": 2534,
+      "sha256": "c83ca8b2e93b167d3ac88bf70e973062c23766fa350a61cb86cb7cd601ecd97f"
+    },
+    {
+      "path": "implementation/V2_1_CHANGELOG_AND_MERGE_GUIDE.md",
+      "bytes": 2853,
+      "sha256": "1cc161f5580006d154842c0379833c86f633233e1449a9d8d439053bfb4b1292"
+    },
+    {
+      "path": "product/BUSINESS_RULES.md",
+      "bytes": 4335,
+      "sha256": "e28ec41cda79c2d2d8fd9b7be112f42c22fabde8265d645372fda39bcdacfdb2"
+    },
+    {
+      "path": "product/CURRENT_PRODUCT_CAPABILITY_BASELINE.md",
+      "bytes": 3984,
+      "sha256": "b8ba1fc0468631982e2c49265ace56b323bbd1d7c6a26a39382d4c802c0a9da5"
+    },
+    {
+      "path": "product/DECISIONS_AND_OPEN_QUESTIONS.md",
+      "bytes": 4505,
+      "sha256": "05f9bd6a238528f5f8b7628a41b2e1ef9a73393dfca51ba001cc4217b7da0c3a"
+    },
+    {
+      "path": "product/PRD.md",
+      "bytes": 11105,
+      "sha256": "f8e73a95e6a763d7189e62ce1bde6870221261c70143da09fdd0f600df3222a6"
+    },
+    {
+      "path": "product/REQUIREMENTS_TRACEABILITY.md",
+      "bytes": 8522,
+      "sha256": "fd0951ab0a2111f46d5aac6e6cdc5b0c217d413a371acf4e6244d16bbe550d7e"
+    },
+    {
+      "path": "product/RTM_SCHEMA_AND_COMPLETENESS_RULES.md",
+      "bytes": 2560,
+      "sha256": "472fbf42bbf9c8bd7cd3b1eb0f6fda081b1459d753008189d1b51f1400db6643"
+    },
+    {
+      "path": "product/USER_JOURNEYS.md",
+      "bytes": 6263,
+      "sha256": "11349a07f644b5f3853c715ba55167c50cb381c179324c762fabf0322d99d5a2"
+    },
+    {
+      "path": "prompts/00_MASTER_PLANNING_PROMPT.md",
+      "bytes": 3958,
+      "sha256": "f57f5c1a914fa0419c3fb4ab56608fb137565f70b34af967a618ecd2ff25c768"
+    },
+    {
+      "path": "prompts/01_REFERENCE_REPOSITORY_AUDIT_PROMPT.md",
+      "bytes": 1318,
+      "sha256": "16b6420ec3da8f6f22f554fd03ac263329a226d6dca10a7e9551ab51ee276f6e"
+    },
+    {
+      "path": "prompts/02_SPECIFICATION_GAP_REVIEW_PROMPT.md",
+      "bytes": 1819,
+      "sha256": "86dc0e0064d5f66c7910cadff427b0bb541d1a2c60c818c0dccf29542d191346"
+    },
+    {
+      "path": "prompts/03_ONE_TASK_IMPLEMENTATION_PROMPT.md",
+      "bytes": 3061,
+      "sha256": "e6d6d7c83f9c9db3241ed76be5c9249a20835f80a5c484976096395264ae1842"
+    },
+    {
+      "path": "prompts/04_SESSION_HANDOFF_PROMPT.md",
+      "bytes": 1019,
+      "sha256": "717a95e01f0bfcfd4b7865ee6e8a0ed77c20d99480321677ae4fa868c36bed9b"
+    },
+    {
+      "path": "prompts/05_SECURITY_REPRODUCTION_AUDIT_PROMPT.md",
+      "bytes": 1332,
+      "sha256": "0fc4ea3c894b2d5f541c493a77bde3792bd0538127e6938d9ebc81cd002c2586"
+    },
+    {
+      "path": "prompts/06_CURRENT_PRODUCT_PRESERVATION_AUDIT_PROMPT.md",
+      "bytes": 1043,
+      "sha256": "1549b768166c98bcc75271157399bfd88e0469aba9de4dd7851d4b4ac0347a7b"
+    },
+    {
+      "path": "prompts/07_SCREEN_SPECIFICATION_PROMPT.md",
+      "bytes": 1264,
+      "sha256": "26365274c0e1d70a723b63e753633ba7a9b29833ed062533dbd7c48003fe153a"
+    },
+    {
+      "path": "prompts/08_INDEPENDENT_SPECIFICATION_GAP_REVIEW_PROMPT.md",
+      "bytes": 1482,
+      "sha256": "00aa87cd1bff1f4ff9181416069b33a1a62259af6a11fa5875ff4b59e007a2be"
+    },
+    {
+      "path": "prompts/ALL_AGENT_PROMPTS.md",
+      "bytes": 17076,
+      "sha256": "f90d7d30b3db48faeb309d35ed58c802e45be4a2a5a4bde5e181f4a4c54bf64d"
+    },
+    {
+      "path": "research/FEATURE_COMPARISON.md",
+      "bytes": 6019,
+      "sha256": "346f2916f292e9b9e77c9f196aa1d5c4ceeb9482d5ab7e502efbed7de4fc6d2b"
+    },
+    {
+      "path": "research/LICENSE_AND_REUSE_GUARDRAILS.md",
+      "bytes": 2727,
+      "sha256": "d39f286f04dfc1deb83351add906b37195ef4303278aa0fb871bfcd6b672527c"
+    },
+    {
+      "path": "research/REPOSITORY_CATALOG.md",
+      "bytes": 12428,
+      "sha256": "b9dbc3ae979d1da4ae2eb8676a9d4a456a5b3b6a4e8a7ef8e7d9c35c8b9b5448"
+    },
+    {
+      "path": "research/SECURITY_FINDINGS_REGISTER.md",
+      "bytes": 5511,
+      "sha256": "a9b7d220e2db909c00a16f7580e5b3996ca5713b17c678804c8bee1e5e51ceb8"
+    },
+    {
+      "path": "research/SOURCE_CODE_AUDIT_PROTOCOL.md",
+      "bytes": 5429,
+      "sha256": "b50bb018dcac8723ccbe51c72ee031579786c6d2ef526e3cfcf51d5e339f7277"
+    }
+  ]
+}

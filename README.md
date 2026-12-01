@@ -62,7 +62,7 @@ flowchart TB
 - `apps/mobile/`: Aplikasi React Native / Expo dengan `8` layar native, `expo-secure-store` abstraction, serta preview `react-native-web` (`390×844`).
 - `apps/api/`: Server **LoopBack 4** (`@loopback/rest` + `@loopback/core`) pada `/api/v1` sesuai `contracts/openapi-v1.yaml` (`86` path), host alternatif plain `express` (`apps/api/src/express-alt-app.js`), migrasi SQL berversi, seed deterministik, serta backup/restore checksum SHA-256.
 - `contracts/`: JSON Schema kanonis (`question-authoring-v1`, `question-student-delivery-v1`, `journey-view-v1`, `journey-template-catalog`) dan kontrak OpenAPI `3.0.3` (`contracts/openapi-v1.yaml`).
-- `docs/`: Dokumen arsitektur, model data, ERD, matriks RBAC/tenancy, rencana implementasi, laporan Phase 1–4, dan runbook rilis/rollback.
+- [`docs/`](docs/README.md): Pintu masuk dokumentasi kanonis ([`docs/README.md`](docs/README.md)), working copy baseline spesifikasi v2.1 ([`docs/specification-baseline/`](docs/specification-baseline/README_FIRST.md)), dokumen aktif Phase 1–4 (`docs/*.md`), serta kontrol & arsip migrasi ([`docs/migration/`](docs/migration/DOCUMENTATION_MIGRATION_TASKS.md)).
 - `source-artifacts/`: Arsip HTML referensi dan prototype awal (termasuk Journey Experience Engine).
 
 ### Teknologi Baseline
@@ -393,11 +393,14 @@ npm run build
 
 ### Peta Dokumentasi Kanonis
 
-- `docs/COMPREHENSIVE-AUDIT-AND-REVIEW.md` — temuan audit awal, resolusi konflik, & rekomendasi.
-- `docs/ARCHITECTURE-DECISIONS.md` & `docs/IMPLEMENTATION-STRATEGY-FE-FIRST-AND-PORTABLE-API.md` — keputusan arsitektur & strategi FE-first portable.
-- `docs/CANONICAL-DATA-MODEL.md` & `docs/ERD.md` — model data tunggal & ERD relasional PostgreSQL.
-- `docs/API-AND-EVENT-CONTRACTS.md`, `docs/API-CONTRACT-PLAN.md`, & `contracts/openapi-v1.yaml` — spesifikasi REST API & kontrak OpenAPI `3.0.3`.
-- `docs/AUTH-RBAC-TENANCY-MATRIX.md` & `docs/FE-TO-API-TRACEABILITY.md` — matriks 14 role, 32 izin, isolasi tenant, & ketertelusuran FE ke API.
-- `docs/QA-ACCEPTANCE-TEST-PLAN.md` — skenario penerimaan QA kanonis.
-- `docs/DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md` — panduan deploy produksi, health check, rotasi secret, backup/restore, & rollback.
+- **[`docs/README.md`](docs/README.md)** — pintu masuk tunggal dokumentasi proyek (status harmonisasi, hierarki otoritas, kontrak, dan indeks lengkap).
+- **[`docs/specification-baseline/`](docs/specification-baseline/README_FIRST.md)** — working copy baseline spesifikasi v2.1 ([`PRD.md`](docs/specification-baseline/product/PRD.md), [`TECHNICAL_DESIGN_BASELINE.md`](docs/specification-baseline/architecture/TECHNICAL_DESIGN_BASELINE.md), [`UX_UI_SPECIFICATION.md`](docs/specification-baseline/design/UX_UI_SPECIFICATION.md), [`ROADMAP_AND_TASK_REGISTRY.md`](docs/specification-baseline/implementation/ROADMAP_AND_TASK_REGISTRY.md); harmonisasi penuh berjalan di `DOC-MIG-04`–`07`).
+- **[`docs/migration/`](docs/migration/DOCUMENTATION_MIGRATION_TASKS.md)** — register tugas migrasi dokumentasi, [matriks pemetaan legacy-ke-v2.1](docs/migration/mappings/LEGACY_TO_V21_MAPPING.md), & [register konflik terbuka](docs/migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md).
+- [`docs/COMPREHENSIVE-AUDIT-AND-REVIEW.md`](docs/COMPREHENSIVE-AUDIT-AND-REVIEW.md) — temuan audit awal, resolusi konflik, & rekomendasi.
+- [`docs/ARCHITECTURE-DECISIONS.md`](docs/ARCHITECTURE-DECISIONS.md) & [`docs/IMPLEMENTATION-STRATEGY-FE-FIRST-AND-PORTABLE-API.md`](docs/IMPLEMENTATION-STRATEGY-FE-FIRST-AND-PORTABLE-API.md) — keputusan arsitektur & strategi FE-first portable.
+- [`docs/CANONICAL-DATA-MODEL.md`](docs/CANONICAL-DATA-MODEL.md) & [`docs/ERD.md`](docs/ERD.md) — model data tunggal & ERD relasional PostgreSQL.
+- [`docs/API-AND-EVENT-CONTRACTS.md`](docs/API-AND-EVENT-CONTRACTS.md), [`docs/API-CONTRACT-PLAN.md`](docs/API-CONTRACT-PLAN.md), & [`contracts/openapi-v1.yaml`](contracts/openapi-v1.yaml) — spesifikasi REST API & kontrak OpenAPI `3.0.3`.
+- [`docs/AUTH-RBAC-TENANCY-MATRIX.md`](docs/AUTH-RBAC-TENANCY-MATRIX.md) & [`docs/FE-TO-API-TRACEABILITY.md`](docs/FE-TO-API-TRACEABILITY.md) — matriks 14 role, 32 izin, isolasi tenant, & ketertelusuran FE ke API.
+- [`docs/QA-ACCEPTANCE-TEST-PLAN.md`](docs/QA-ACCEPTANCE-TEST-PLAN.md) — skenario penerimaan QA kanonis.
+- [`docs/DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md`](docs/DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md) — panduan deploy produksi, health check, rotasi secret, backup/restore, & rollback.
 - [PHASE-1-FE-COMPLETION-REPORT.md](docs/migration/archive/phase-1-4/PHASE-1-FE-COMPLETION-REPORT.md) *(arsip)*, [PHASE-2-APPROVAL-PACKAGE.md](docs/PHASE-2-APPROVAL-PACKAGE.md), [PHASE-3-BE-DB-COMPLETION-REPORT.md](docs/migration/archive/phase-1-4/PHASE-3-BE-DB-COMPLETION-REPORT.md) *(arsip)*, & [PHASE-4-INTEGRATION-COMPLETION-REPORT.md](docs/PHASE-4-INTEGRATION-COMPLETION-REPORT.md) — laporan pencapaian dan gerbang fase Phase 1–4.
