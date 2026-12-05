@@ -73,7 +73,7 @@ flowchart TB
 | Mobile | React Native 0.88 + Expo 58 + `expo-secure-store` + `react-native-web` preview |
 | Backend Default & Alternatif | LoopBack 4 (`@loopback/core`, `@loopback/rest`) + Express Alt Portability host |
 | Database | PostgreSQL (`pg.Pool` untuk PostgreSQL 16 Docker/server; `@electric-sql/pglite` WASM untuk dev lokal tanpa Docker) |
-| Cache / Antrean | Redis 7 + Transactional Outbox PostgreSQL (`outbox_events`, `processed_events`) |
+| Cache / Antrean | Transactional Outbox PostgreSQL (`outbox_events`, `processed_events`) + in-memory `rate-limiter.js` *(layanan `redis:7-alpine` tercantum di `docker-compose.yml`, namun belum terhubung di runtime `apps/api` — lihat [`CONF-09`](docs/migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-09) / [`ADR-TECH-001`](docs/specification-baseline/architecture/TECHNICAL_DESIGN_BASELINE.md#113-adr-tech-001-postgresql-transactional-outbox-vs-redis--bullmq-proposal--open_question--conf-09-vf-06))* |
 | Pengujian | ESLint 9, Vitest (`44` unit/contract/backend/integration tests), Playwright (`8` mock E2E + `2` real-backend E2E) |
 
 ---
@@ -245,7 +245,7 @@ flowchart LR
 
 ### Prasyarat Sistem
 - **Node.js `>= 20`** & **npm `>= 10`** (diuji pada `npm 11.16.0` dengan npm workspaces)
-- *(Opsional, untuk Mode Produksi/Staging Container)* **Docker** & **Docker Compose** (PostgreSQL 16 + Redis 7)
+- *(Opsional, untuk PostgreSQL eksternal via container)* **Docker** & **Docker Compose** (PostgreSQL 16; `redis:7-alpine` tercantum di `docker-compose.yml` namun belum dipakai runtime `apps/api` — [`CONF-09`](docs/migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-09))
 
 ---
 
@@ -320,7 +320,7 @@ Verifikasi endpoint health & OpenAPI:
 
 ---
 
-### Mode 3 — Staging / Production Deployment (PostgreSQL 16 + Redis 7 via Docker Compose & Build Web/Mobile)
+### Mode 3 — Staging / Production Deployment (PostgreSQL 16 via Docker Compose & Build Web/Mobile)
 
 **Step 1: Siapkan Variabel Lingkungan Produksi (`.env`)**
 Salin `.env.example` dan **wajib ubah** nilai berikut untuk environment staging/produksi:
@@ -340,12 +340,13 @@ VITE_API_BASE_URL=https://api.edumotion.domain/api/v1
 EXPO_PUBLIC_ADAPTER_MODE=http
 EXPO_PUBLIC_API_BASE_URL=https://api.edumotion.domain/api/v1
 ```
-> **Penting:** Menyetel `ALLOW_DEMO_PERSONA_LOGIN=false` dan `AUTO_SEED_DEMO=false` secara otomatis menutup akses `/api/v1/auth/demo-personas` serta `/api/v1/auth/demo-login` (`403 Forbidden`) di server produksi.
+> **Penting ([`CONF-07`](docs/migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-07) / `VF-01`–`VF-02`):** Menyetel `ALLOW_DEMO_PERSONA_LOGIN=false` dan `AUTO_SEED_DEMO=false` menutup akses `/api/v1/auth/demo-personas` serta `/api/v1/auth/demo-login` (`403 Forbidden`). Pada baseline `48394156`, ketiga variabel (`JWT_SECRET`, `ALLOW_DEMO_PERSONA_LOGIN`, `AUTO_SEED_DEMO`) masih memiliki default dev/opt-out di kode jika dihilangkan, sehingga wajib diisi eksplisit hingga guard fail-closed (`EM-002`) diterapkan.
 
-**Step 2: Jalankan PostgreSQL 16 & Redis 7 via Docker Compose**
+**Step 2: Jalankan PostgreSQL 16 via Docker Compose**
 ```bash
-docker compose up -d postgres redis
+docker compose up -d postgres
 ```
+*(Layanan `redis` di `docker-compose.yml` bersifat tidak aktif di runtime `apps/api` saat ini — lihat [`ADR-TECH-001`](docs/specification-baseline/architecture/TECHNICAL_DESIGN_BASELINE.md#113-adr-tech-001-postgresql-transactional-outbox-vs-redis--bullmq-proposal--open_question--conf-09-vf-06).)*
 
 **Step 3: Terapkan Migrasi Database (dan Seed Khusus Environment Staging/QA)**
 ```bash
@@ -360,7 +361,7 @@ DATABASE_URL="postgres://edumotion:edumotion_dev_password@localhost:5432/edumoti
   ```bash
   npm run dev:api
   ```
-- **Atau via Docker Compose container penuh** (pastikan menambahkan `Dockerfile` Node 20 bila mem-build image `api` dari `docker-compose.yml` dan memperbarui `JWT_SECRET` serta `ALLOW_DEMO_PERSONA_LOGIN=false`).
+- **Catatan container image `api` ([`CONF-08`](docs/migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-08) / `VF-03`):** `docker-compose.yml` mendefinisikan `build: context: .` untuk service `api`, tetapi root `Dockerfile` **belum tersedia** pada baseline `48394156` (akan ditambahkan pada task `EM-004`). Untuk saat ini jalankan backend di host Node.js 20 melalui `npm run dev:api` dengan variabel `.env` produksi di atas.
 
 **Step 5: Build Bundle Produksi Frontend Web & Mobile**
 ```bash
@@ -394,7 +395,7 @@ npm run build
 ### Peta Dokumentasi Kanonis
 
 - **[`docs/README.md`](docs/README.md)** — pintu masuk tunggal dokumentasi proyek (status harmonisasi, hierarki otoritas, kontrak, dan indeks lengkap).
-- **[`docs/specification-baseline/`](docs/specification-baseline/README_FIRST.md)** — baseline spesifikasi v2.1 (`research/` & `product/` selesai diharmonisasi di `DOC-MIG-04`: [`PRD.md`](docs/specification-baseline/product/PRD.md), [`CURRENT_PRODUCT_CAPABILITY_BASELINE.md`](docs/specification-baseline/product/CURRENT_PRODUCT_CAPABILITY_BASELINE.md), [`REQUIREMENTS_TRACEABILITY.md`](docs/specification-baseline/product/REQUIREMENTS_TRACEABILITY.md); `design/`, `architecture/`, `implementation/`, `prompts/` berjalan di `DOC-MIG-05`–`07`).
+- **[`docs/specification-baseline/`](docs/specification-baseline/README_FIRST.md)** — baseline spesifikasi v2.1 (`research/`, `product/` selesai di `DOC-MIG-04`; `design/` selesai di `DOC-MIG-05`; `architecture/`, `VF-01..11`, & [`SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md`](docs/specification-baseline/implementation/SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md) selesai di `DOC-MIG-06`; `implementation/` roadmap & `prompts/` dijadwalkan di `DOC-MIG-07`).
 - **[`docs/migration/`](docs/migration/DOCUMENTATION_MIGRATION_TASKS.md)** — register tugas migrasi dokumentasi, [matriks pemetaan legacy-ke-v2.1](docs/migration/mappings/LEGACY_TO_V21_MAPPING.md), & [register konflik terbuka](docs/migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md).
 - [`docs/ARCHITECTURE-DECISIONS.md`](docs/ARCHITECTURE-DECISIONS.md) & [`docs/IMPLEMENTATION-STRATEGY-FE-FIRST-AND-PORTABLE-API.md`](docs/IMPLEMENTATION-STRATEGY-FE-FIRST-AND-PORTABLE-API.md) — keputusan arsitektur & strategi FE-first portable.
 - [`docs/CANONICAL-DATA-MODEL.md`](docs/CANONICAL-DATA-MODEL.md) & [`docs/ERD.md`](docs/ERD.md) — model data tunggal & ERD relasional PostgreSQL.

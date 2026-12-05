@@ -21,13 +21,13 @@
 | [`CONF-03`](#conf-03) | `RELEASE READY` vs `SPECIFICATION HARDENING / NO-GO` | P0 | **`OPEN`** *(separated in `DOC-MIG-04`; awaiting Owner sign-off)* | **YES** | `DOC-MIG-04` -> `DOC-MIG-09` (Owner sign-off) |
 | [`CONF-04`](#conf-04) | Product scope identity (Journey/Math-Physics/Gamification vs generic/multi-curriculum LMS/CBT/Proctor) | P0 | **`OPEN`** *(18 capabilities & 58+8 screens grounded in `DOC-MIG-04/05`; 8 proposed target screens `NOT_IMPLEMENTED`)* | **YES** | `DOC-MIG-04/05` -> `DOC-MIG-09` (Owner decision) |
 | [`CONF-05`](#conf-05) | Legacy owner approvals (`ADR-001..010`, `ASM-DEC-01..10`, `OPEN-01..05`) vs v2.1 `OPEN-001..012` | P1 | **`OPEN`** *(absorbed & renamed `LEG-OPEN-01..05` in `DOC-MIG-04`; awaiting Owner re-confirm)* | **YES** | `DOC-MIG-04` -> `DOC-MIG-09` (Owner confirmation) |
-| [`CONF-06`](#conf-06) | RBAC & role model mismatch (14 concrete roles / 32 perms vs v2.1 roles & object-level ownership) | P0 | **`OPEN`** *(14 roles preserved; `AppRouter` guard nuance documented in `DOC-MIG-05`; `VF-08/09` pending)* | **YES** | `DOC-MIG-04..06` -> Owner decision |
-| [`CONF-07`](#conf-07) | Auth demo-login opt-out & hardcoded `JWT_SECRET` fallback (`VF-01`, `VF-02`) | P0 | **`OPEN`** | NO (code/config audit + Owner prod gate) | `DOC-MIG-06` |
-| [`CONF-08`](#conf-08) | `docker-compose.yml` references missing root `Dockerfile` (`VF-03`) | P1 | **`OPEN`** | NO (document gap & future engineering task) | `DOC-MIG-06` |
-| [`CONF-09`](#conf-09) | Unused `Redis 7` claim in `README.md` & `docker-compose.yml` vs v2.1 ADR rule (`VF-06`) | P2 | **`OPEN`** | **YES** (via ADR in `DOC-MIG-06`) | `DOC-MIG-06` |
+| [`CONF-06`](#conf-06) | RBAC & role model mismatch (14 concrete roles / 32 perms vs v2.1 roles & object-level ownership) | P0 | **`OPEN`** *(14 roles/`32` perms matrix + `VF-08/09` `RISK_PATH_CONFIRMED` & `SEC-NEG-01..12` specs completed in `DOC-MIG-06`; `OPEN-003` awaits Owner)* | **YES** | `DOC-MIG-04..06` -> Owner & code remediation |
+| [`CONF-07`](#conf-07) | Auth demo-login opt-out & hardcoded `JWT_SECRET` fallback (`VF-01`, `VF-02`) | P0 | **`OPEN`** *(`RISK_PATH_CONFIRMED` in `DOC-MIG-06`; `CFG-FAIL-01..05` & runbook warnings added; runtime fix queued `EM-002`)* | NO (code/config audit complete; runtime fix queued) | `DOC-MIG-06` (audit done) -> `EM-002` |
+| [`CONF-08`](#conf-08) | `docker-compose.yml` references missing root `Dockerfile` (`VF-03`) | P1 | **`OPEN`** *(`CODE_OBSERVED` in `DOC-MIG-06`; runbook & `README.md` corrected; `Dockerfile` queued `EM-004`)* | NO (gap documented; `Dockerfile` queued) | `DOC-MIG-06` (docs done) -> `EM-004` |
+| [`CONF-09`](#conf-09) | Unused `Redis 7` claim in `README.md` & `docker-compose.yml` vs v2.1 ADR rule (`VF-06`) | P2 | **`OPEN`** *(`CODE_OBSERVED` `0` runtime Redis; `ADR-TECH-001` written in `DOC-MIG-06`; awaiting Owner ADR sign-off)* | **YES** (`ADR-TECH-001` in `DOC-MIG-06`) | `DOC-MIG-06` -> Owner ADR sign-off |
 | [`CONF-10`](#conf-10) | Stale `13` persona/user count in legacy docs vs `17` across `14` roles in commit `48394156` | P2 | **`RESOLVED`** | **NO** | `DOC-MIG-03` |
-| [`CONF-11`](#conf-11) | Arabic RTL/Harakat, regional scripts, and multi-religion primary corpus governance (`VF-05`, `VF-07`) | P1 | **`OPEN`** *(separated as `PROPOSAL`/`OPEN-008`; UI `0` RTL/OFL font gap documented in `DOC-MIG-05`; policy in `DOC-MIG-06`)* | **YES** | `DOC-MIG-04` / `DOC-MIG-05` / `DOC-MIG-06` |
-| [`CONF-12`](#conf-12) | Assessment immutability, autosave concurrency/race, & AI job ownership (`VF-04`, `VF-08..11`) | P0 | **`OPEN`** | NO (evidence audit + future engineering tasks) | `DOC-MIG-06` |
+| [`CONF-11`](#conf-11) | Arabic RTL/Harakat, regional scripts, and multi-religion primary corpus governance (`VF-05`, `VF-07`) | P1 | **`OPEN`** *(`MULTISCRIPT_TEXT_AND_GRADING_POLICY.md` & `VF-05`/`07` `CODE_OBSERVED` harmonized in `DOC-MIG-06`; awaits Owner `OPEN-001`/`008`)* | **YES** | `DOC-MIG-04` / `DOC-MIG-05` / `DOC-MIG-06` -> Owner |
+| [`CONF-12`](#conf-12) | Assessment immutability, autosave concurrency/race, & AI job ownership (`VF-04`, `VF-08..11`) | P0 | **`OPEN`** *(`RISK_PATH_CONFIRMED` in `DOC-MIG-06`; `ASM-SNAP-*`, `ASM-RACE-*`, `AI-HARD-*` specs added; runtime fixes queued)* | NO (audit & specs complete; runtime fixes queued) | `DOC-MIG-06` (audit done) -> `EM-000b..e`, `EM-011..015` |
 | [`CONF-13`](#conf-13) | 47 hardcoded Windows `file:///d:/Experimen/edumotion-comprehensive-review/...` URIs across 11 `docs/` files | P2 | **`RESOLVED`** | **NO** | `DOC-MIG-02` / `DOC-MIG-03` |
 | [`CONF-14`](#conf-14) | Missing repo governance/license files & unpinned external reference repo branch URLs | P1 | **`OPEN`** *(gap & unpinned URLs documented in `DOC-MIG-04`; awaiting repo `LICENSE`/notices)* | **YES** (license/governance) | `DOC-MIG-04` / `DOC-MIG-09` |
 | [`CONF-15`](#conf-15) | Retention / disposal / Git-tracking policy for untracked v2.1 input artifacts (`.zip`, `docs v2/`, root prompt) | P1 | **`RESOLVED`** *(post-`DOC-MIG-04` Owner instruction, `2026-12-01`)* | **NO** | `DOC-MIG-03` Phase B -> Closed Post-`DOC-MIG-04` |
@@ -112,43 +112,45 @@
   - Current repository (`docs/AUTH-RBAC-TENANCY-MATRIX.md`, `packages/domain/src/enums.js`): **`14` concrete roles** and **`32` permissions**, plus `school_custom_roles`.
   - v2.1 (`PRD.md §3.2`, `OPEN-003`, `VF-08`, `VF-09`): proposes `Curriculum Manager` (tenant-scoped vs global `platform_curriculum_admin`), `Examiner/Reviewer`, `Proctor/Invigilator`, `Principal/Academic Manager`, and flags unverified object-level ownership on AI runs/items and assessment start paths.
 - **Evidence:** `CODE_OBSERVED` (`packages/domain/src/enums.js:L137-187`, `rbac-engine.js`, `apps/web/src/app/AppRouter.jsx:L231-242`) and `TEST_VERIFIED` (`migrations-and-backup.test.js`, `adapter-parity-and-rbac.test.js`).
-- **`DOC-MIG-04` & `DOC-MIG-05` Harmonization & Remaining Owner Action:** `PRD.md §3` preserves all `14` implemented role IDs (`§3.1`) and separates v2.1 proposed aliases/`proctor`/tenant `curriculum_manager` into `§3.2` (`PROPOSAL` / `OPEN_QUESTION`). `DOC-MIG-05` recorded the exact `CODE_OBSERVED` `AppRouter.jsx` guard nuance in [`SCREEN_COVERAGE_REGISTER.md §1.4`](../../specification-baseline/design/SCREEN_COVERAGE_REGISTER.md#14-school--academy-portal-routes-web--12-explicit-rows) (routes `/school/students..settings` check `school.view_dashboard` at router level while `SchoolShell`/mutations narrow to `school.manage_*`; `/school/assessments` enforces `school.grade_assessment`, narrower than legacy `route-and-role-matrix.md`). Object-level ownership call-path audit (`VF-08`, `VF-09`) runs in `DOC-MIG-06`, and Owner confirmation is requested on `OPEN-003`.
+- **`DOC-MIG-04`..`DOC-MIG-06` Harmonization & Remaining Owner Action:** `PRD.md §3` preserves all `14` implemented role IDs (`§3.1`) and separates v2.1 proposed aliases/`proctor`/tenant `curriculum_manager` into `§3.2` (`PROPOSAL` / `OPEN_QUESTION`). `DOC-MIG-05` recorded the exact `CODE_OBSERVED` `AppRouter.jsx` guard nuance in [`SCREEN_COVERAGE_REGISTER.md §1.4`](../../specification-baseline/design/SCREEN_COVERAGE_REGISTER.md#14-school--academy-portal-routes-web--12-explicit-rows). In `DOC-MIG-06`, [`SECURITY_FINDINGS_REGISTER.md`](../../specification-baseline/research/SECURITY_FINDINGS_REGISTER.md) confirmed `VF-08` (`ai-service.js` & `question-service.js` secondary gaps) and `VF-09` (`assessment-service.js` & `learning-service.js` hint/gallery leakage) as `RISK_PATH_CONFIRMED`, and [`SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md §1, §3`](../../specification-baseline/implementation/SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md#1-object-level-authorization-matrix-conf-06--14-canonical-roles--32-permissions) codified the full `14`-role/`32`-permission object-level matrix and `SEC-NEG-01..12` negative tests. Owner confirmation remains requested on `OPEN-003`.
 
 ### `CONF-07`
 - **Category:** Security & production fail-closed defaults (`VF-01`, `VF-02`)
 - **Priority:** `P0`
-- **Owner Decision Needed:** NO (requires documentation correction & future engineering task)
-- **Target Resolution Task:** `DOC-MIG-06`
+- **Status:** **`OPEN`** *(audited in `DOC-MIG-06`; awaiting runtime remediation task `EM-002`)*
+- **Owner Decision Needed:** NO (requires runtime engineering implementation of `EM-002`)
+- **Target Resolution Task:** `DOC-MIG-06` (audit & docs complete) -> `EM-002` (implementation)
 - **Conflicting Sources:**
-  - `README.md:328-343` & `docs/DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md:20-23` instruct operators to set `ALLOW_DEMO_PERSONA_LOGIN=false` and a strong `JWT_SECRET` in production.
+  - `README.md` & `docs/DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md` instruct operators to set `ALLOW_DEMO_PERSONA_LOGIN=false`, `AUTO_SEED_DEMO=false`, and a strong `JWT_SECRET` in production.
   - `CODE_OBSERVED` at `48394156c20c6eee9fa0082a7247515541bf93ce`:
-    - `apps/api/src/services/auth-service.js:12`: `allowDemoPersonaLogin = process.env.ALLOW_DEMO_PERSONA_LOGIN !== 'false'` (opt-out rather than fail-closed when `NODE_ENV=production` or env var omitted).
-    - `apps/api/src/security/tokens.js:4`: `const DEFAULT_SECRET = process.env.JWT_SECRET || 'edumotion-local-dev-signing-secret-replace-in-prod';` (hardcoded fallback if `JWT_SECRET` is unset).
-- **Evidence:** `CODE_OBSERVED` (`apps/api/src/services/auth-service.js:12`, `apps/api/src/security/tokens.js:4`), `SOURCE_OBSERVED` (`docs v2/research/SECURITY_FINDINGS_REGISTER.md` `VF-01`, `VF-02`). **Not yet `REPRODUCED` via production-startup test.**
-- **Recommended Resolution:** Document accurately as `CODE_OBSERVED` under `VF-01` and `VF-02` in `DOC-MIG-06`, add fail-closed startup validation requirements to `SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md`, and log future engineering remediation task without editing runtime code in this migration.
+    - `apps/api/src/services/auth-service.js:L12`: `allowDemoPersonaLogin = process.env.ALLOW_DEMO_PERSONA_LOGIN !== 'false'` (and `loopback-app.js:L27` / `server.js:L11`: `autoSeedDemo = process.env.AUTO_SEED_DEMO !== 'false'`).
+    - `apps/api/src/security/tokens.js:L4` & `app-container.js:L14`: hardcoded `'edumotion-local-dev-signing-secret-replace-in-prod'` fallback; `middlewares.js:L7-25` defaults `ALLOWED_ORIGINS` to localhost.
+- **Evidence:** `RISK_PATH_CONFIRMED` in [`SECURITY_FINDINGS_REGISTER.md`](../../specification-baseline/research/SECURITY_FINDINGS_REGISTER.md#vf-01--demo-persona-login-and-demo-seeding-opt-out-defaults) (`VF-01`, `VF-02`); partial `TEST_VERIFIED` in `tests/backend/security-outbox-and-domain.test.js:L15,36-42` when flag is explicitly passed. **Not labeled `REPRODUCED` (no production-boot test executed).**
+- **`DOC-MIG-06` Resolution:** Updated [`README.md`](../../../README.md) and [`DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md`](../../DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md) with explicit fail-closed operator warnings, documented `VF-01`/`VF-02` at pinned `48394156`, and specified `CFG-FAIL-01..05` startup gates in [`SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md §2`](../../specification-baseline/implementation/SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md#2-production-fail-closed-startup--configuration-hardening-vf-01-vf-02-conf-07).
 
 ### `CONF-08`
 - **Category:** Missing container build artifact (`VF-03`)
 - **Priority:** `P1`
+- **Status:** **`OPEN`** *(gap documented in `DOC-MIG-06`; `Dockerfile` creation queued in `EM-004`)*
 - **Owner Decision Needed:** NO
-- **Target Resolution Task:** `DOC-MIG-06`
+- **Target Resolution Task:** `DOC-MIG-06` (docs complete) -> `EM-004` (implementation)
 - **Conflicting Sources:**
-  - `docker-compose.yml:30-32` defines service `api` with `build: context: .`, while `docs/PHASE-4-INTEGRATION-COMPLETION-REPORT.md` declares `RELEASE READY`.
-  - `CODE_OBSERVED`: no `Dockerfile` exists at repository root (or anywhere in repo). `README.md:363` parenthetically acknowledges *"pastikan menambahkan `Dockerfile` Node 20 bila mem-build image `api` dari `docker-compose.yml`"*, whereas `docs/DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md:33-38` only runs `docker compose up -d postgres redis` and `npm run dev:api`.
-- **Evidence:** `CODE_OBSERVED` (`docker-compose.yml:30-32`, root directory listing).
-- **Recommended Resolution:** Record `VF-03` as `CODE_OBSERVED` in `DOC-MIG-06`; update runbook/readiness docs to reflect container build gap and create future engineering task.
+  - `docker-compose.yml:L30-35` defines service `api` with `build: context: .`, while legacy `docs/PHASE-4-INTEGRATION-COMPLETION-REPORT.md` declared `RELEASE READY`.
+  - `CODE_OBSERVED`: zero `*Dockerfile*` files exist anywhere in repository at `48394156`.
+- **Evidence:** `CODE_OBSERVED` (`docker-compose.yml:L30-35`, repository tree scan); [`SECURITY_FINDINGS_REGISTER.md` (`VF-03`)](../../specification-baseline/research/SECURITY_FINDINGS_REGISTER.md#vf-03--missing-root-dockerfile-referenced-by-docker-composeyml).
+- **`DOC-MIG-06` Resolution:** Documented `VF-03` accurately in `TECHNICAL_DESIGN_BASELINE.md §10`, `SECURITY_FINDINGS_REGISTER.md`, `DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md §2.A`, and `README.md`, and queued pinned Node 20 non-root `Dockerfile` creation under `EM-004`.
 
 ### `CONF-09`
 - **Category:** Unused Redis infrastructure claim vs ADR policy (`VF-06`)
 - **Priority:** `P2`
-- **Owner Decision Needed:** **YES** (via ADR in `DOC-MIG-06`)
-- **Target Resolution Task:** `DOC-MIG-06`
+- **Status:** **`OPEN`** *(`ADR-TECH-001` written in `DOC-MIG-06`; awaiting Owner ADR selection)*
+- **Owner Decision Needed:** **YES** (sign-off on `ADR-TECH-001` Option A vs Option B)
+- **Target Resolution Task:** `DOC-MIG-06` (`ADR-TECH-001` complete) -> Owner sign-off
 - **Conflicting Sources:**
-  - `README.md:76` lists `Redis 7 + Transactional Outbox PostgreSQL` under Cache/Antrean; `docker-compose.yml:19-28,41,51-52` starts `redis:7-alpine` and injects `REDIS_URL`.
-  - `CODE_OBSERVED`: zero occurrences of `redis` in `apps/` or `packages/`, and `apps/api/package.json` has no Redis client dependency. Queueing uses PostgreSQL `outbox_events` + `apps/api/src/services/outbox-worker.js`.
-  - v2.1 `docs v2/architecture/TECHNICAL_DESIGN_BASELINE.md §12.4` states *"Redis is a decision, not an assumption"* and requires an ADR comparing PostgreSQL/outbox vs Redis/BullMQ.
-- **Evidence:** `CODE_OBSERVED` across `apps/`, `packages/`, `apps/api/package.json`, `docker-compose.yml`.
-- **Recommended Resolution:** Correct `README.md` / `DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md` so they do not imply Redis is actively wired in runtime code today, and schedule an ADR in `DOC-MIG-06`.
+  - Legacy `README.md:76` & `DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md` implied `Redis 7` was active; `docker-compose.yml:L19-28,41,51-52` starts `redis:7-alpine`, injects `REDIS_URL`, and gates `api` on Redis health.
+  - `CODE_OBSERVED`: zero occurrences of `redis` in `apps/**` or `packages/**`, and `apps/api/package.json` has no Redis dependency. Queueing uses PostgreSQL `outbox_events` + `outbox-worker.js` (non-atomic `SELECT`, silent unknown handler ack, no backoff), and rate limiting uses in-memory `rate-limiter.js` (`Map`).
+- **Evidence:** `CODE_OBSERVED` across `apps/`, `packages/`, `apps/api/package.json`, `docker-compose.yml`, `outbox-worker.js`, `rate-limiter.js`.
+- **`DOC-MIG-06` Resolution:** Corrected `README.md` & `DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md` so Redis is accurately described as unwired in runtime today, and added [`ADR-TECH-001`](../../specification-baseline/architecture/TECHNICAL_DESIGN_BASELINE.md#113-adr-tech-001-postgresql-transactional-outbox-vs-redis--bullmq-proposal--open_question--conf-09-vf-06) comparing PostgreSQL Outbox (`FOR UPDATE SKIP LOCKED`, recommended initially) vs Redis/BullMQ for Owner approval.
 
 ### `CONF-10`
 - **Category:** Internal legacy documentation count drift (13 vs 17 personas)
@@ -171,18 +173,19 @@
   - Legacy `docs/` and Phase 1–4 implementation target Bahasa Indonesia Math/Physics (`SD`, `SMP`, `SMA`, `UNIVERSITY`), with no multiscript font bundle, virtual Arabic keyboard, or regional-script rules documented in `docs/`.
   - v2.1 (`docs v2/architecture/MULTISCRIPT_TEXT_AND_GRADING_POLICY.md`, `design/UX_UI_SPECIFICATION.md §6-9`, `OPEN-008`) requires raw-text preservation (`raw_value`), `strict_harakat` vs `ignore_harakat` Arabic grading modes, self-hosted OFL fonts for Arabic/Javanese/Sundanese/Balinese/Batak/Buginese, BiDi isolation, and institution-approved primary religious corpus metadata.
 - **Evidence:** `SOURCE_OBSERVED` in `docs v2/` vs `docs/`.
-- **Recommended & `DOC-MIG-05` Update:** Preserve non-destructive Unicode policy as the v2.1 technical standard (`DOC-MIG-06`), escalate exact release priority (`OPEN-008`, Madrasah `OPEN-001`, religious corpus scope) for Owner decision, and record the `CODE_OBSERVED` UI reality established in `DOC-MIG-05` ([`UX_UI_SPECIFICATION.md §§6, 7, 9`](../../specification-baseline/design/UX_UI_SPECIFICATION.md#6-arabic-rtl-and-mixed-direction-requirements-proposal--open_question--conf-11-open-008-vf-07) & `SCR-STU-RTL-001`): `apps/web/index.html` loads `Nunito` / `Nunito Sans` only (`0` `dir="rtl"`, `0` `<bdi>`, `0` bundled OFL Arabic/regional fonts, `0` virtual Arabic keyboard or regional transliterator).
+- **Recommended & `DOC-MIG-05` / `DOC-MIG-06` Update:** Preserve non-destructive Unicode policy as the v2.1 technical standard (`MULTISCRIPT_TEXT_AND_GRADING_POLICY.md` harmonized in `DOC-MIG-06` with `question-engine.js:L15-223,652-755` `VF-05` defects, `I18N-NORM-01..05` tests, and primary religious corpus metadata), escalate exact release priority (`OPEN-008`, Madrasah `OPEN-001`, religious corpus scope) for Owner decision, and record the `CODE_OBSERVED` UI reality established in `DOC-MIG-05` ([`UX_UI_SPECIFICATION.md §§6, 7, 9`](../../specification-baseline/design/UX_UI_SPECIFICATION.md#6-arabic-rtl-and-mixed-direction-requirements-proposal--open_question--conf-11-open-008-vf-07) & `SCR-STU-RTL-001`): `apps/web/index.html` loads `Nunito` / `Nunito Sans` only (`0` `dir="rtl"`, `0` `<bdi>`, `0` bundled OFL Arabic/regional fonts, `0` virtual Arabic keyboard or regional transliterator).
 
 ### `CONF-12`
 - **Category:** Assessment snapshot immutability, autosave concurrency & AI object ownership (`VF-04`, `VF-08..11`)
 - **Priority:** `P0`
-- **Owner Decision Needed:** NO (source-path audit & test design in `DOC-MIG-06`)
-- **Target Resolution Task:** `DOC-MIG-06`
+- **Status:** **`OPEN`** *(`RISK_PATH_CONFIRMED` across `VF-04`, `VF-08..11` in `DOC-MIG-06`; specs added; runtime fixes queued)*
+- **Owner Decision Needed:** NO (audit & specs complete in `DOC-MIG-06`; engineering fixes queued)
+- **Target Resolution Task:** `DOC-MIG-06` (complete) -> `EM-000b..e`, `EM-011..015`
 - **Conflicting Sources:**
   - `docs/API-CONTRACT-PLAN.md`, `docs/PHASE-4-INTEGRATION-COMPLETION-REPORT.md`, and `docs/QA-ACCEPTANCE-TEST-PLAN.md` assert immutable exam snapshots, `Idempotency-Key` deduplication, server-authoritative timers, and deterministic AI verification.
-  - `docs v2/research/SECURITY_FINDINGS_REGISTER.md` flags `VF-04` and `VF-08..11` as `REPORTED` (AI run/item tenant/owner isolation, assessment eligibility/start checks, question version pinning at publish vs runtime latest lookup, autosave stale-write/submit-expiry race).
-- **Evidence:** `SOURCE_OBSERVED`. Neither side has a complete pinned line-by-line reproduction audit report yet.
-- **Recommended Resolution:** Keep `VF-04`, `VF-08..11` honestly labeled `REPORTED` until `DOC-MIG-06` inspects `apps/api/src/services/ai-service.js`, `assessment-service.js`, `question-service.js`, and `001_canonical_schema.sql` at pinned HEAD SHA and defines negative/race tests in the hardening plan.
+  - `DOC-MIG-06` source-path audit at `48394156` confirmed **`RISK_PATH_CONFIRMED`** across `VF-04` (`ai-service.js` mock truncation, missing monthly spend rollup, fake `retryItem` pass), `VF-08` (`ai-service.js` single-run/item BOLA + `question-service.js` secondary gaps), `VF-09` (`assessment-service.js` missing tenant/enrollment/schedule/attempt-cap checks + B2C list leak + `learning-service.js` hint/gallery leak), `VF-10` (no `assessment_question_snapshots` table; `startSession` queries `ORDER BY version DESC LIMIT 1` including drafts), and `VF-11` (`autosaveResponse` missing `revision`/`FOR UPDATE` & rolled-back expiry; `submitSession` missing state-machine/expiry checks; `getResult` freezing `resultsReleased`).
+- **Evidence:** `RISK_PATH_CONFIRMED` (call paths pinned in [`SECURITY_FINDINGS_REGISTER.md`](../../specification-baseline/research/SECURITY_FINDINGS_REGISTER.md)); zero live exploit reproduction run in `DOC-MIG-06`.
+- **`DOC-MIG-06` Resolution:** Updated `VF-04`, `VF-08..11` honestly as `RISK_PATH_CONFIRMED` and added `SEC-NEG-01..12`, `ASM-SNAP-01..04`, `ASM-RACE-01..06`, and `AI-HARD-01..03` specs in [`SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md`](../../specification-baseline/implementation/SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md).
 
 ### `CONF-13`
 - **Category:** Non-portable hardcoded Windows `file:///` links inside repository docs
@@ -244,4 +247,4 @@
   - Executable tests in `tests/unit/qa-acceptance-domain.test.js` and legacy specs use IDs `FEAT-*`, `JRN-001..015`, `QST-001..010`, `AIQ-001..010`, `ASM-001..008`, `PRG-001..007`.
   - v2.1 RTM and Task Registry introduce `EM-*` requirements and `EM-000..021` tasks, and originally skipped heading numbers in `PRD.md` (`## 9.` -> `## 12.`) and `REQUIREMENTS_TRACEABILITY.md` (`## 3.` -> `## 8.`).
 - **Evidence (`SOURCE_OBSERVED`):** Reconciled in [`PRD.md`](../../specification-baseline/product/PRD.md) (`## 1.`..`## 11.`), [`REQUIREMENTS_TRACEABILITY.md`](../../specification-baseline/product/REQUIREMENTS_TRACEABILITY.md) (`## 1.`..`## 5.`, `§3.1` `37` `FEAT-*` + `§3.2` `50` QA IDs mapped to `50` `EM-*` rows), and [`RTM_SCHEMA_AND_COMPLETENESS_RULES.md §3`](../../specification-baseline/product/RTM_SCHEMA_AND_COMPLETENESS_RULES.md#3-legacy-test-id-compatibility-rule-conf-17).
-- **`DOC-MIG-04` & `DOC-MIG-05` Progress & Remaining Work:** Legacy test IDs (`37` `FEAT-*` + `50` QA IDs) are preserved untouched in code/tests and bidirectionally cross-mapped in `product/REQUIREMENTS_TRACEABILITY.md`, heading numbering in `PRD.md` and `REQUIREMENTS_TRACEABILITY.md` is sequential, and `DOC-MIG-05` resolved all `45` `PENDING_DOC_MIG_05` pointers in `REQUIREMENTS_TRACEABILITY.md` against the `74` `SCR-*` rows in `SCREEN_COVERAGE_REGISTER.md` (retaining all `8` original v2.1 `SCR-*` IDs). Alignment of `implementation/ROADMAP_AND_TASK_REGISTRY.md` (`DOC-MIG-07`) and full cross-doc verification (`DOC-MIG-08`) remain to close `CONF-17`.
+- **`DOC-MIG-04`..`DOC-MIG-06` Progress & Remaining Work:** Legacy test IDs (`37` `FEAT-*` + `50` QA IDs) are preserved untouched in code/tests and bidirectionally cross-mapped in `product/REQUIREMENTS_TRACEABILITY.md`, heading numbering in `PRD.md` and `REQUIREMENTS_TRACEABILITY.md` is sequential, `DOC-MIG-05` resolved all `45` `PENDING_DOC_MIG_05` pointers against `74` `SCR-*` rows, and `DOC-MIG-06` resolved all `26` `PENDING_DOC_MIG_06` / `REQUIRED_IN_DOC_MIG_06` pointers against `TECHNICAL_DESIGN_BASELINE.md`, `MULTISCRIPT_TEXT_AND_GRADING_POLICY.md`, and `SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md` (`0` remaining `DOC-MIG-06` placeholders). Alignment of `implementation/ROADMAP_AND_TASK_REGISTRY.md` (`DOC-MIG-07`) and full cross-doc verification (`DOC-MIG-08`) remain to close `CONF-17`.

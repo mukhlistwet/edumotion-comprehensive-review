@@ -26,17 +26,26 @@ Rujukan templat: [.env.example](../.env.example)
 | `EXPO_PUBLIC_ADAPTER_MODE` | `@edumotion/mobile` | `mock` atau `http` | `http` |
 | `EXPO_PUBLIC_API_BASE_URL` | `@edumotion/mobile` | `http://127.0.0.1:4000/api/v1` | `https://api.edumotion.domain/api/v1` |
 
+> [!WARNING]
+> **Peringatan Fail-Closed Produksi ([`CONF-07`](migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-07) / [`VF-01`](specification-baseline/research/SECURITY_FINDINGS_REGISTER.md#vf-01--demo-persona-login-and-demo-seeding-opt-out-defaults), [`VF-02`](specification-baseline/research/SECURITY_FINDINGS_REGISTER.md#vf-02--jwt-signing-secret-hardcoded-fallback--cors-default-fallback)):**
+> Pada baseline kode `48394156`, `ALLOW_DEMO_PERSONA_LOGIN` (`auth-service.js:L12`) dan `AUTO_SEED_DEMO` (`loopback-app.js:L27`) masih bersifat *opt-out* (`!== 'false'`), dan `JWT_SECRET` (`tokens.js:L4`) memiliki fallback literal dev. **Operator wajib menyetel ketiga variabel secara eksplisit di environment produksi** hingga guard startup fail-closed (`EM-002`) diimplementasikan.
+
 ---
 
 ## 2. Prosedur Menjalankan Secara Lokal & Container
 
-### A. Menjalankan Lokal dengan Docker Compose (PostgreSQL 16 + Redis 7 + API)
+### A. Menjalankan Lokal dengan Docker Compose (PostgreSQL 16 + API Node 20 di Host)
 ```bash
-docker compose up -d postgres redis
+docker compose up -d postgres
 npm run db:migrate
 npm run db:seed    # Opsional, hanya untuk environment dev/demo
 npm run dev:api
 ```
+
+> [!NOTE]
+> **Catatan Status Container & Redis (`48394156`):**
+> - **Redis 7 ([`CONF-09`](migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-09) / [`VF-06`](specification-baseline/research/SECURITY_FINDINGS_REGISTER.md#vf-06--unused-redis-7-service-in-memory-rate-limiter--non-atomic-outbox-worker)):** `docker-compose.yml` mendefinisikan layanan `redis:7-alpine`, namun `@edumotion/api` memiliki **`0` dependensi/impor Redis** saat ini (antrean memakai PostgreSQL `outbox_events` dan rate limiter memakai `Map` in-memory). Menjalankan `docker compose up -d postgres` sudah mencukupi untuk backend lokal.
+> - **Missing Root `Dockerfile` ([`CONF-08`](migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-08) / [`VF-03`](specification-baseline/research/SECURITY_FINDINGS_REGISTER.md#vf-03--missing-root-dockerfile-referenced-by-docker-composeyml)):** `docker-compose.yml:L30-35` merujuk `build: context: .` untuk service `api`, tetapi belum ada `Dockerfile` di root repo (`docker compose build api` akan gagal hingga task `EM-004` menambahkan `Dockerfile` Node 20). Gunakan `npm run dev:api` pada Node 20 host.
 
 ### B. Menjalankan Lokal Tanpa Daemon Docker (Menggunakan PGlite PostgreSQL WASM)
 ```bash
