@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `docs/PHASE-4-INTEGRATION-COMPLETION-REPORT.md` after harmonization in `DOC-MIG-04 / DOC-MIG-07` into `IMPLEMENTATION_STATUS.md §1 & README_FIRST.md` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)). Preserved for audit provenance.
+
 # Laporan Penyelesaian Phase 4 EduMotion (Integrasi FE/BE & Release Readiness)
 
 **Tanggal:** 2026-11-24  
@@ -41,5 +43,5 @@ Seluruh 5 perintah verifikasi akhir berjalan pada kode final dan seluruhnya **PA
 ## 3. Catatan Risiko Sisa & Rekomendasi Pra-Produksi
 
 1. **Verifikasi Perangkat Keras Mobile Fisik (`ASM-DEC-02` — Severity: Low/Environment):** Klien `@edumotion/mobile` terverifikasi lengkap di layer logika/API HTTP `SecureStore` (`fe-be-full-matrix.test.js`) dan layout visual via `react-native-web` (`390×844`). Uji build native `.apk`/`.ipa` pada emulator/perangkat fisik Android & iOS wajib dijalankan saat CI/CD mobile EAS tersedia.
-2. **Database Server PostgreSQL Eksternal di Host Windows Ini (`ASM-DEC-09` — Severity: Low/Environment):** Driver `pg` telah terpasang dan skrip Compose tersedia di [docker-compose.yml](../docker-compose.yml), sementara pengujian lokal di Windows dijalankan memakai `@electric-sql/pglite` (mesin PostgreSQL `19.0` WASM) karena host tidak memiliki daemon Docker/`psql` terpasang. Pada staging dengan `DATABASE_URL=postgres://...`, jalankan ulang `npm run db:migrate && npm run test:backend`.
+2. **Database Server PostgreSQL Eksternal di Host Windows Ini (`ASM-DEC-09` — Severity: Low/Environment):** Driver `pg` telah terpasang dan skrip Compose tersedia di [docker-compose.yml](../../../../docker-compose.yml), sementara pengujian lokal di Windows dijalankan memakai `@electric-sql/pglite` (mesin PostgreSQL `19.0` WASM) karena host tidak memiliki daemon Docker/`psql` terpasang. Pada staging dengan `DATABASE_URL=postgres://...`, jalankan ulang `npm run db:migrate && npm run test:backend`.
 3. **Chunk Size Warning (`Severity: Low`):** Main chunk Web (`797.73 kB`) dan preview Mobile (`521.37 kB`) masih memicu peringatan ukuran chunk `500 kB` dari Vite meski fitur route sudah terpecah (`React.lazy`); dapat dioptimalkan dengan pemisahan vendor chunk `katex` sebelum deployment CDN produksi.

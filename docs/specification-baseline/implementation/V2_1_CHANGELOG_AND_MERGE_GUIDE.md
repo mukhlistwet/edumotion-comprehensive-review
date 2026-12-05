@@ -64,4 +64,21 @@ for item in manifest['documents']:
     assert len(data) == item['bytes'], f"size mismatch: {item['path']}"
     assert hashlib.sha256(data).hexdigest() == item['sha256'], f"sha mismatch: {item['path']}"
 print(f"OK: {len(manifest['documents'])} documents verified")
+PY
 ```
+
+---
+
+## Repository Migration History (`DOC-MIG-01` through `DOC-MIG-07`)
+
+Harmonized onto `docs/specification-baseline/` on branch `docs/edumotion-v2.1-migration` against pinned runtime codebase SHA `48394156c20c6eee9fa0082a7247515541bf93ce`:
+
+| Wave | Scope & Outcome | Key Artifacts / Dispositions |
+|---|---|---|
+| `DOC-MIG-01` | Full inventory of `100` repo docs/artifacts, ZIP CRC/SHA-256 & `37/37` equivalence check (`CONF-01` `RESOLVED`), conflict register (`CONF-01..15`). | `DOC_MIG_01_DOCUMENT_INVENTORY.md`, `DOC_MIG_01_SOURCE_MATRIX.csv`, `DOC_MIG_01_V21_PACKAGE_VALIDATION.md`, `DOC_MIG_01_CONFLICT_REGISTER.md` |
+| `DOC-MIG-02` | Tier A safe cleanup: removed duplicate `prototypes/journey-experience-engine.html`, archived `4` milestone docs (`FE-FINAL-REVIEW.md`, `PHASE-1-FE-COMPLETION-REPORT.md`, `PHASE-3-BE-DB-COMPLETION-REPORT.md`, `IMPLEMENTATION-ROADMAP.md`), converted first `12` `file:///` URIs. | `CLEANUP_CHANGELOG.md`, `docs/migration/archive/` |
+| `DOC-MIG-03` | Built `LEGACY_TO_V21_MAPPING.md` (`64` legacy + `37` reverse rows + `14` topics + `CONF-05` preservation), resolved `CONF-10` (`13 -> 17` personas), resolved `CONF-13` (`47/47` `file:///` URIs eliminated), resolved `CONF-02` (instantiated `docs/specification-baseline/` + `docs/README.md`). | `LEGACY_TO_V21_MAPPING.md`, `docs/README.md`, `docs/specification-baseline/` (`37` files) |
+| `DOC-MIG-04` + `CONF-15` | Harmonized root guides, `research/` (`CONF-16` `RESOLVED`), and `product/` (`18/18` capabilities `CODE_OBSERVED`/`TEST_VERIFIED`, `44/44` Vitest PASS, `ADR-001..010`, `ASM-DEC-01..10`, `LEG-OPEN-01..05`, `50` `EM-*` + `37` `FEAT-*` + `50` QA IDs); archived `6` absorbed product docs; removed redundant untracked `docs v2/` & root duplicate prompt while keeping `.zip` backup untracked (`CONF-15` `RESOLVED`). | `CURRENT_PRODUCT_CAPABILITY_BASELINE.md`, `PRD.md`, `USER_JOURNEYS.md`, `BUSINESS_RULES.md`, `DECISIONS_AND_OPEN_QUESTIONS.md`, `REQUIREMENTS_TRACEABILITY.md`, `REPOSITORY_CATALOG.md`, `LICENSE_AND_REUSE_GUARDRAILS.md` |
+| `DOC-MIG-05` | Harmonized `design/` against `48394156`: `74` unique `SCR-*` rows (`57+1` Web, `8` Mobile, `8` Proposed), `21/21` existing PNGs mapped (`ASM-DEC-02` caveat), `63` `NOT_VISUALLY_VERIFIED`, `10` anchored mini-specs, `0` RTL/OFL fonts (`VF-07`), and `45` RTM `SCR-*` pointers resolved. | `SCREEN_COVERAGE_REGISTER.md`, `SCREEN_SPECIFICATION_TEMPLATE.md`, `UX_UI_SPECIFICATION.md` |
+| `DOC-MIG-06` | Harmonized `architecture/`, `SECURITY_FINDINGS_REGISTER.md` (`VF-01..11` pinned to `48394156`: `7` `RISK_PATH_CONFIRMED`, `4` `CODE_OBSERVED`, `0` `REPRODUCED`), `SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md`, `ADR-TECH-001` (`CONF-09`), `I18N-NORM-01..05`, targeted `CONF-07..09` accuracy fixes in `README.md` & `DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md`, and `26` RTM pointers resolved. | `TECHNICAL_DESIGN_BASELINE.md`, `MULTISCRIPT_TEXT_AND_GRADING_POLICY.md`, `SECURITY_FINDINGS_REGISTER.md`, `SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md` |
+| `DOC-MIG-07` | Harmonized `implementation/` (`43` bounded tasks, `CONF-03` dual-track status, FE-first & portability protocol) and stage-separated `prompts/00..08` + `ALL_AGENT_PROMPTS.md` (absorbing `edumotion-master-implementation-prompt.md`); safely archived `18` absorbed Phase 1–4 `docs/*.md` + `DOC-ROOT-02` into `docs/migration/archive/` while preserving [`docs/DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md`](../../DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md) active and [`MANIFEST.json`](../MANIFEST.json) untouched (`36/36` original baseline checksum record, LF SHA-256 `e39b6f6ace21c560988da947c3b1d98f232b791ec2f34a5676db64e2c7cae8e5`). | `ROADMAP_AND_TASK_REGISTRY.md`, `EXECUTION_PROTOCOL.md`, `IMPLEMENTATION_STATUS.md`, `HANDOFF_TEMPLATE.md`, `V2_1_CHANGELOG_AND_MERGE_GUIDE.md`, `prompts/*`, `docs/migration/archive/**` |

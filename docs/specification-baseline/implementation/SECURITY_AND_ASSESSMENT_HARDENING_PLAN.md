@@ -1,7 +1,7 @@
 # Security and Assessment Hardening Plan
 
 **Status:** Specification & verification baseline (`DOC-MIG-06`, pinned to runtime commit `48394156c20c6eee9fa0082a7247515541bf93ce`) — **NOT authorization to modify runtime code**.
-**Absorbed Phase 1–4 Sources:** [`AUTH-RBAC-TENANCY-MATRIX.md`](../../AUTH-RBAC-TENANCY-MATRIX.md) (`14` roles, `32` permissions, non-pay-to-win rule), [`API-CONTRACT-PLAN.md`](../../API-CONTRACT-PLAN.md) (`ErrorEnvelope`, `Idempotency-Key`, upload/timer codes), and [`QA-ACCEPTANCE-TEST-PLAN.md`](../../QA-ACCEPTANCE-TEST-PLAN.md) (`§§F–G`).
+**Absorbed Phase 1–4 Sources:** [`AUTH-RBAC-TENANCY-MATRIX.md`](../../migration/archive/phase-1-4/AUTH-RBAC-TENANCY-MATRIX.md) (`14` roles, `32` permissions, non-pay-to-win rule), [`API-CONTRACT-PLAN.md`](../../migration/archive/phase-1-4/API-CONTRACT-PLAN.md) (`ErrorEnvelope`, `Idempotency-Key`, upload/timer codes), and [`QA-ACCEPTANCE-TEST-PLAN.md`](../../migration/archive/phase-1-4/QA-ACCEPTANCE-TEST-PLAN.md) (`§§F–G`).
 **Linked Findings:** [`SECURITY_FINDINGS_REGISTER.md`](../research/SECURITY_FINDINGS_REGISTER.md) (`VF-01..11`).
 
 ---
@@ -77,7 +77,7 @@ Target startup validator (`validateProductionRuntimeConfig(env)` executed before
 
 ---
 
-## 3. BOLA / IDOR Negative Authorization Test Specifications (`VF-08`, `VF-09`, [`QA-ACCEPTANCE-TEST-PLAN.md §F`](../../QA-ACCEPTANCE-TEST-PLAN.md#f-rbac-tenancy-privacy))
+## 3. BOLA / IDOR Negative Authorization Test Specifications (`VF-08`, `VF-09`, [`QA-ACCEPTANCE-TEST-PLAN.md §F`](../../migration/archive/phase-1-4/QA-ACCEPTANCE-TEST-PLAN.md#f-rbac-tenancy-privacy))
 
 Every test below must assert HTTP status, `ErrorEnvelope.error.code`, absence of sensitive fields in body/logs, and **unchanged DB state** after rejection:
 
@@ -168,7 +168,7 @@ Every test below must assert HTTP status, `ErrorEnvelope.error.code`, absence of
 - **`OPS-OUTBOX-02` (Fail Visibly on Unknown Event Handler):** Remove `|| (async () => {})` silent ack in `outbox-worker.js:L48`; missing handler increments `attempts`, logs structured error, and transitions to `retry_scheduled` -> `dead_letter` with `last_error = 'UNKNOWN_EVENT_HANDLER'`.
 - **`OPS-OUTBOX-03` (Exponential Backoff & Shared Limiter Gate):** Persist `next_retry_at` on `outbox_events` and resolve [`ADR-TECH-001`](../architecture/TECHNICAL_DESIGN_BASELINE.md#113-adr-tech-001-postgresql-transactional-outbox-vs-redis--bullmq-proposal--open_question--conf-09-vf-06) (`CONF-09`) before horizontal scaling of `rate-limiter.js`.
 
-### 6.3 Non-Functional & Release Gates ([`QA-ACCEPTANCE-TEST-PLAN.md §G`](../../QA-ACCEPTANCE-TEST-PLAN.md#g-non-functional-tests))
+### 6.3 Non-Functional & Release Gates ([`QA-ACCEPTANCE-TEST-PLAN.md §G`](../../migration/archive/phase-1-4/QA-ACCEPTANCE-TEST-PLAN.md#g-non-functional-tests))
 - **Load & Backpressure (`EM-003`, `EM-012f`):** API load benchmarks for activity delivery, autosave burst (`PUT /responses/:snapshotId`), and leaderboard reads; outbox queue backpressure, worker crash mid-lease recovery, and DLQ inspection tests.
 - **Reproducible Build & Backup/Restore (`EM-004`):** Add pinned Node 20 non-root `Dockerfile` (`VF-03`), verify `docker compose build` + `/health` + `/ready`, and execute PostgreSQL `pg_dump` / `backup-restore.js` checksum restore drill.
 - **Security Scanning & Accessibility:** `npm audit` / dependency license scan (`CONF-14`), secret scanning, media upload binary checks, KaTeX/simulation browser/device checks, and `320px–1920px` + `390x844` accessibility audits (`EM-020`).

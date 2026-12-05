@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `docs/ARCHITECTURE-DECISIONS.md` after harmonization in `DOC-MIG-04 / DOC-MIG-06` into `DECISIONS_AND_OPEN_QUESTIONS.md §§1-2 & TECHNICAL_DESIGN_BASELINE.md` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)). Preserved for audit provenance.
+
 # Architecture Decision Records (ADR) — EduMotion Baseline
 
 ## ADR-001 — One canonical learning progression model

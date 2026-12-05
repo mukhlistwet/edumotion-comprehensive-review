@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `docs/CANONICAL-DATA-MODEL.md` after harmonization in `DOC-MIG-06` into `TECHNICAL_DESIGN_BASELINE.md §§3, 9` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)). Preserved for audit provenance.
+
 # Canonical Data Model & Migration Notes
 
 ## Domain hierarchy

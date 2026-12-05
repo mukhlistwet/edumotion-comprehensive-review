@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `docs/API-AND-EVENT-CONTRACTS.md` after harmonization in `DOC-MIG-06` into `TECHNICAL_DESIGN_BASELINE.md §5` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)). Preserved for audit provenance.
+
 # API & Event Contract Baseline
 
 All endpoints are versioned under `/api/v1`. Use JSON, authenticated identity from token/session, consistent error envelopes, pagination, correlation IDs, and tenant scope.

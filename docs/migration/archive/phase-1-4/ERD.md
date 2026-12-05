@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `docs/ERD.md` after harmonization in `DOC-MIG-06` into `TECHNICAL_DESIGN_BASELINE.md §3.2` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)). Preserved for audit provenance.
+
 # Entity-Relationship Diagram (ERD) Kanonis EduMotion
 
 Diagram ini merangkum relasi inti antara identitas/tenant, taksonomi kurikulum, hierarki tunggal pembelajaran, Question Authoring berversi, Journey Template Snapshot, Assessment Snapshot, Mastery & XP Ledger, serta Transactional Outbox.

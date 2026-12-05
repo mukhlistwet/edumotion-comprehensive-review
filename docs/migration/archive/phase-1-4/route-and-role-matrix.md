@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `docs/route-and-role-matrix.md` after harmonization in `DOC-MIG-05` into `SCREEN_COVERAGE_REGISTER.md §1` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)). Preserved for audit provenance.
+
 # Matriks Route, Role, Permission Scope & Entitlement
 
 Dokumen ini mendefinisikan seluruh route pada `@edumotion/web` dan screen pada `@edumotion/mobile`, beserta guard RBAC, batas scope resource, dan kebutuhan entitlement.  

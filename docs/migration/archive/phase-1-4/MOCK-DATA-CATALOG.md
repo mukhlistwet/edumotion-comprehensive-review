@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `docs/MOCK-DATA-CATALOG.md` after harmonization in `DOC-MIG-05 / DOC-MIG-06` into `SCREEN_COVERAGE_REGISTER.md & TECHNICAL_DESIGN_BASELINE.md §1.2` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)). Preserved for audit provenance.
+
 # Katalog Data Mock JSON v1 (`@edumotion/services`)
 
 Seluruh fixture JSON deterministik versi `1.0.0` disimpan di `packages/services/src/fixtures/v1/` dan dijalankan oleh `createMockStore` & `createMockServices`.  

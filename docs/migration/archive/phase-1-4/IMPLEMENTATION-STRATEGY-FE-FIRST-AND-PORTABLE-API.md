@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `docs/IMPLEMENTATION-STRATEGY-FE-FIRST-AND-PORTABLE-API.md` after harmonization in `DOC-MIG-05 / DOC-MIG-07` into `EXECUTION_PROTOCOL.md §9 & UX_UI_SPECIFICATION.md §3.3` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)). Preserved for audit provenance.
+
 # Implementation Strategy: Frontend-First, Contract-Driven, Backend-Agnostic
 
 This strategy supersedes any roadmap wording that implies backend/database implementation before the complete frontend is built and reviewed.

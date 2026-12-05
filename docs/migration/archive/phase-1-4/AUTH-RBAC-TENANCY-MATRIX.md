@@ -1,6 +1,8 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `docs/AUTH-RBAC-TENANCY-MATRIX.md` after harmonization in `DOC-MIG-04 / DOC-MIG-06` into `PRD.md §3 & SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md §1` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)). Preserved for audit provenance.
+
 # Matriks Auth, RBAC, Tenancy Scope & Entitlement (Phase 2–4)
 
-**Sumber Kebenaran Kode:** [enums.js](../packages/domain/src/enums.js) & [rbac-engine.js](../packages/domain/src/rbac-engine.js)  
+**Sumber Kebenaran Kode:** [enums.js](../../../../packages/domain/src/enums.js) & [rbac-engine.js](../../../../packages/domain/src/rbac-engine.js)
 **Penegakan Otoritatif:** Ditegakkan pada lapisan service backend (`apps/api/src/services/*`) berdasarkan token Bearer terverifikasi server, bukan hanya guard UI.
 
 ---

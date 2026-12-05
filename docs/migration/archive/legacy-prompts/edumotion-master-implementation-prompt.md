@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `edumotion-master-implementation-prompt.md` (`DOC-ROOT-02`) after absorbing its durable FE-first, service-facade portability, prototype non-authorship, and domain invariants into [`EXECUTION_PROTOCOL.md`](../../../specification-baseline/implementation/EXECUTION_PROTOCOL.md), [`00_MASTER_PLANNING_PROMPT.md`](../../../specification-baseline/prompts/00_MASTER_PLANNING_PROMPT.md), [`03_ONE_TASK_IMPLEMENTATION_PROMPT.md`](../../../specification-baseline/prompts/03_ONE_TASK_IMPLEMENTATION_PROMPT.md), and [`ALL_AGENT_PROMPTS.md`](../../../specification-baseline/prompts/ALL_AGENT_PROMPTS.md) (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)).
+
 # EDUMOTION — MASTER IMPLEMENTATION PROMPT FOR CODING AGENT
 
 **Versi:** 1.0  

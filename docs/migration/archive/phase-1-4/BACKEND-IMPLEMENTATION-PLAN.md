@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `docs/BACKEND-IMPLEMENTATION-PLAN.md` after harmonization in `DOC-MIG-06` into `TECHNICAL_DESIGN_BASELINE.md §§1, 2, 7, 8` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)). Preserved for audit provenance.
+
 # Rencana Implementasi Backend EduMotion (`@edumotion/api`)
 
 **Lokasi Modul Target (Phase 3):** `apps/api/` (`package.json` `@edumotion/api`, pure JavaScript ESM)

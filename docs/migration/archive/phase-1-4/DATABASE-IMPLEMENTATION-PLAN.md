@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `docs/DATABASE-IMPLEMENTATION-PLAN.md` after harmonization in `DOC-MIG-06` into `TECHNICAL_DESIGN_BASELINE.md §§3, 9` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)). Preserved for audit provenance.
+
 # Rencana Implementasi Database EduMotion (PostgreSQL)
 
 **Target Lokasi Migrasi (Phase 3):** `apps/api/migrations/` (`001_canonical_schema.sql`, `002_indexes_and_guards.sql`)  

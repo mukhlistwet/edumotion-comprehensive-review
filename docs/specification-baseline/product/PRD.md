@@ -24,7 +24,7 @@ EduMotion menyediakan satu platform pendidikan yang menggabungkan pengalaman bel
 
 ### 3.1 Implemented Canonical Roles (`14` Roles, `32` Permissions — `CODE_OBSERVED` / `TEST_VERIFIED`)
 
-Sumber kebenaran kode: [`packages/domain/src/enums.js`](../../../packages/domain/src/enums.js) (`ROLES:L137-152`, `PERMISSIONS:L154-187`), [`rbac-engine.js`](../../../packages/domain/src/rbac-engine.js), [`docs/AUTH-RBAC-TENANCY-MATRIX.md`](../../AUTH-RBAC-TENANCY-MATRIX.md), dan `17` persona uji pada `personas-users-tenants.json` (seluruh `14` role terverifikasi di `migrations-and-backup.test.js`). **Seluruh `14` role di bawah wajib dipertahankan (`PRESERVE`) hingga ada keputusan eksplisit `CONF-06` / `OPEN-003`:**
+Sumber kebenaran kode: [`packages/domain/src/enums.js`](../../../packages/domain/src/enums.js) (`ROLES:L137-152`, `PERMISSIONS:L154-187`), [`rbac-engine.js`](../../../packages/domain/src/rbac-engine.js), [`docs/AUTH-RBAC-TENANCY-MATRIX.md`](../../migration/archive/phase-1-4/AUTH-RBAC-TENANCY-MATRIX.md), dan `17` persona uji pada `personas-users-tenants.json` (seluruh `14` role terverifikasi di `migrations-and-backup.test.js`). **Seluruh `14` role di bawah wajib dipertahankan (`PRESERVE`) hingga ada keputusan eksplisit `CONF-06` / `OPEN-003`:**
 
 | Implemented Role ID (`enums.js`) | Tenant Scope (`CODE_OBSERVED`) | Implemented Responsibility Summary |
 |---|---|---|

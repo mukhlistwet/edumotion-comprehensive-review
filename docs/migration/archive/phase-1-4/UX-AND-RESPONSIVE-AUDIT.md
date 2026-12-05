@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `docs/UX-AND-RESPONSIVE-AUDIT.md` after harmonization in `DOC-MIG-05` into `UX_UI_SPECIFICATION.md & SCREEN_COVERAGE_REGISTER.md` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)). Preserved for audit provenance.
+
 # Audit UX, Responsivitas & Aksesibilitas (Phase 2)
 
 **Tanggal:** 2026-11-24  

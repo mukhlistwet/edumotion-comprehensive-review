@@ -1,7 +1,9 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `docs/API-CONTRACT-PLAN.md` after harmonization in `DOC-MIG-06` into `TECHNICAL_DESIGN_BASELINE.md §5 & SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)). Preserved for audit provenance.
+
 # Rencana Kontrak API EduMotion (`/api/v1`)
 
-**Kontrak Kanonis:** [openapi-v1.yaml](../contracts/openapi-v1.yaml) (OpenAPI `3.0.3`, versi `1.0.0`)  
-**Skema Data Terkait:** [journey-view-v1.schema.json](../contracts/journey-view-v1.schema.json), [question-authoring-v1.schema.json](../contracts/question-authoring-v1.schema.json), [question-student-delivery-v1.schema.json](../contracts/question-student-delivery-v1.schema.json)
+**Kontrak Kanonis:** [openapi-v1.yaml](../../../../contracts/openapi-v1.yaml) (OpenAPI `3.0.3`, versi `1.0.0`)
+**Skema Data Terkait:** [journey-view-v1.schema.json](../../../../contracts/journey-view-v1.schema.json), [question-authoring-v1.schema.json](../../../../contracts/question-authoring-v1.schema.json), [question-student-delivery-v1.schema.json](../../../../contracts/question-student-delivery-v1.schema.json)
 
 ---
 

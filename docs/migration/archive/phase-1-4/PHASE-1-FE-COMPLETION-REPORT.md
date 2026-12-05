@@ -2,8 +2,8 @@
 
 # Laporan Penyelesaian Phase 1 EduMotion (Frontend Only + Mock JSON)
 
-**Tanggal:** 2026-11-24  
-**Fase:** Phase 1 — Frontend Only, Feature-Complete dengan JSON Mock Data  
+**Tanggal:** 2026-11-24
+**Fase:** Phase 1 — Frontend Only, Feature-Complete dengan JSON Mock Data
 **Status Gerbang Fase:** **PASS / READY FOR APPROVAL** *(Menunggu persetujuan eksplisit Pemilik Produk sebelum memasuki Phase 2)*
 
 ---
@@ -88,7 +88,7 @@ tests/                                # 6 suite Vitest (unit, contract, service,
 
 ## 4. Ringkasan Data Mock & Simulator Skenario
 
-Detail lengkap 8 file JSON mock (`v1.0.0`) dan daftar **13 persona ter-seed lintas 3 tenant** tercatat dalam [MOCK-DATA-CATALOG.md](../../../MOCK-DATA-CATALOG.md).  
+Detail lengkap 8 file JSON mock (`v1.0.0`) dan daftar **13 persona ter-seed lintas 3 tenant** tercatat dalam [MOCK-DATA-CATALOG.md](MOCK-DATA-CATALOG.md).
 Panel mengambang **`MockScenarioBar`** pada `@edumotion/web` memungkinkan pengujian langsung seluruh kondisi API (`normal`, `empty`, `server_error`, `offline`, `timeout`, `unauthorized`, `forbidden`), pergeseran jam client untuk uji timer ujian, pergantian instan 13 persona dengan transisi route atomik, serta `Reset Seed Demo`.
 
 ---
@@ -127,4 +127,4 @@ Seluruh pengujian dijalankan bersih pada `2026-11-24` setelah edit kode terakhir
 
 ## 7. Kesiapan Menuju Phase 2
 
-Phase 1 telah memenuhi seluruh kriteria gerbang di [phase-gates.md](../../../phase-gates.md). Sesuai instruksi bertahap, pekerjaan **berhenti di Phase 1 Gate** hingga Pemilik Produk meninjau artefak Phase 1 dan memberikan persetujuan resmi untuk melanjutkan ke **Phase 2 — FE Review, Refinement, & Finalisasi API/BE/DB Plan**.
+Phase 1 telah memenuhi seluruh kriteria gerbang di [phase-gates.md](phase-gates.md). Sesuai instruksi bertahap, pekerjaan **berhenti di Phase 1 Gate** hingga Pemilik Produk meninjau artefak Phase 1 dan memberikan persetujuan resmi untuk melanjutkan ke **Phase 2 — FE Review, Refinement, & Finalisasi API/BE/DB Plan**.

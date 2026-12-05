@@ -1,3 +1,5 @@
+> **ARCHIVED HISTORICAL ARTIFACT (`DOC-MIG-07`, 2026-12-05):** Moved from `docs/QA-ACCEPTANCE-TEST-PLAN.md` after harmonization in `DOC-MIG-04 / DOC-MIG-06` into `REQUIREMENTS_TRACEABILITY.md §3.2 & SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md` (see [`CLEANUP_CHANGELOG.md`](../../reports/CLEANUP_CHANGELOG.md)). Preserved for audit provenance.
+
 # QA & Acceptance Test Plan — EduMotion Core
 
 ## A. Journey Experience Engine
