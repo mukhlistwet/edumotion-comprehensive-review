@@ -12,7 +12,7 @@ EduMotion menyediakan satu platform pendidikan yang menggabungkan pengalaman bel
 
 1. **Outcome-aligned (`CODE_OBSERVED` & `OWNER_DECISION`):** materi, aktivitas, pertanyaan, dan assessment dipetakan ke kompetensi/learning outcomes (`competencies` / `curricula-taxonomy.json`).
 2. **Governed content (`CODE_OBSERVED` / `TEST_VERIFIED`):** soal memiliki lifecycle (`draft -> validation_failed | in_review -> approved -> published -> archived`), versioning, dan immutability versi `published` (`QST-004`).
-3. **Assessment integrity (`CODE_OBSERVED` & `BR-ASM-*`):** timer dan eligibility ditentukan server; snapshot dan attempt konsisten (audit race/ownership `VF-08`–`VF-11` dijadwalkan pada `DOC-MIG-06`).
+3. **Assessment integrity (`CODE_OBSERVED` & `BR-ASM-*`):** timer dan eligibility ditentukan server; snapshot dan attempt konsisten (audit jalur kode `VF-08`–`VF-11` selesai di `DOC-MIG-06` sebagai `RISK_PATH_CONFIRMED` pada [`SECURITY_FINDINGS_REGISTER.md`](../research/SECURITY_FINDINGS_REGISTER.md); reproduksi/remediasi diantrekan di `EM-000b..e`, `EM-001..012`).
 4. **AI assists, humans decide (`OWNER_DECISION` `ADR-PROD-002`, `TEST_VERIFIED`):** AI hanya menghasilkan `draft` (`AIQ-007`, `AIQ-010`); guru/author bertanggung jawab atas review, approval, dan publication.
 5. **Multilingual by design (`PROPOSAL` `CONF-11` / `ADR-PROD-004`):** bahasa, script, locale, dan direction dipisahkan agar siap untuk Arab RTL/harakat dan aksara daerah apabila disetujui (`OPEN-008`).
 6. **Auditable (`CODE_OBSERVED` / `TEST_VERIFIED`):** perubahan sensitif (konseling BK, mutasi lintas-tenant Super Admin, grading rubrik, ledger XP) dicatat pada tabel `audit_logs` & `xp_ledger` yang dijaga trigger PostgreSQL append-only (`002_indexes_and_guards.sql`).
@@ -24,7 +24,7 @@ EduMotion menyediakan satu platform pendidikan yang menggabungkan pengalaman bel
 
 ### 3.1 Implemented Canonical Roles (`14` Roles, `32` Permissions — `CODE_OBSERVED` / `TEST_VERIFIED`)
 
-Sumber kebenaran kode: [`packages/domain/src/enums.js`](../../../packages/domain/src/enums.js) (`ROLES:L137-152`, `PERMISSIONS:L154-187`), [`rbac-engine.js`](../../../packages/domain/src/rbac-engine.js), [`docs/AUTH-RBAC-TENANCY-MATRIX.md`](../../migration/archive/phase-1-4/AUTH-RBAC-TENANCY-MATRIX.md), dan `17` persona uji pada `personas-users-tenants.json` (seluruh `14` role terverifikasi di `migrations-and-backup.test.js`). **Seluruh `14` role di bawah wajib dipertahankan (`PRESERVE`) hingga ada keputusan eksplisit `CONF-06` / `OPEN-003`:**
+Sumber kebenaran kode: [`packages/domain/src/enums.js`](../../../packages/domain/src/enums.js) (`ROLES:L137-152`, `PERMISSIONS:L154-187`), [`rbac-engine.js`](../../../packages/domain/src/rbac-engine.js), [`AUTH-RBAC-TENANCY-MATRIX.md`](../../migration/archive/phase-1-4/AUTH-RBAC-TENANCY-MATRIX.md) *(archived)*, dan `17` persona uji pada `personas-users-tenants.json` (seluruh `14` role terverifikasi di `migrations-and-backup.test.js`). **Seluruh `14` role di bawah wajib dipertahankan (`PRESERVE`) hingga ada keputusan eksplisit `CONF-06` / `OPEN-003`:**
 
 | Implemented Role ID (`enums.js`) | Tenant Scope (`CODE_OBSERVED`) | Implemented Responsibility Summary |
 |---|---|---|

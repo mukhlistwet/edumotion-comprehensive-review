@@ -199,11 +199,11 @@ All `50` rows in Section 1 enforce the `16` mandatory fields defined in [`RTM_SC
 
 One requirement describes one externally observable behavior or quality constraint. Where an `EM-*` baseline row wraps multi-actor behavior (`EM-ACA-001`, `EM-ACA-002`), downstream design/task decomposition (`DOC-MIG-06` / `DOC-MIG-07`) must keep implementation tasks bounded to one independently testable session.
 
-### 5.3 `DOC-MIG-04`..`DOC-MIG-08` Orphan & Readiness Audit Summary (`2026-12-05`)
+### 5.3 `DOC-MIG-04`..`DOC-MIG-09` Orphan & Readiness Audit Summary (`2026-12-05`)
 
 - **Total `EM-*` rows:** `50` (`41` v2.1 original + `9` preserved Phase 1–4 differentiators).
 - **Blank cells across Section 1:** `0` (`0` remaining unresolved migration placeholders).
-- **Bidirectional rule & journey coverage:** `53/53` `BR-*` business rules and `14/14` `J-01..14` user journeys traced in RTM (`0` missing, `0` dangling).
+- **Bidirectional rule & journey coverage:** `58/58` `BR-*` business rules (`53` non-I18N + `5` `BR-I18N-01..05`, corrected from `DOC-MIG-08` regex blind spot during `DOC-MIG-09`) and `14/14` `J-01..14` user journeys traced in RTM (`0` missing, `0` dangling).
 - **Bidirectional screen & artifact coverage:** `74/74` `SCR-*` rows and `21/21` on-disk PNGs mapped in [`../design/SCREEN_COVERAGE_REGISTER.md`](../design/SCREEN_COVERAGE_REGISTER.md) and traced across RTM (`0` orphans).
 - **Bidirectional task-registry coverage:** `43/43` bounded tasks (`0` dangling deps, `0` DAG cycles, `38/38` hardening/multiscript IDs covered) synchronized 1:1 with RTM `Task ID` cells (`0` mismatches across all `50` `EM-*` rows).
 - **Unmapped legacy `FEAT-*` IDs:** `0 / 37` (`37/37` mapped).

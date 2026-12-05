@@ -1,0 +1,295 @@
+{
+  "manifest_version": "1.0",
+  "generated_at": "2026-12-05",
+  "migration_task": "DOC-MIG-09",
+  "documentation_baseline_status": "READY_FOR_OWNER_REVIEW",
+  "runtime_implementation_status": "NOT_AUTHORIZED",
+  "pinned_codebase_sha": "48394156c20c6eee9fa0082a7247515541bf93ce",
+  "original_v21_manifest_path": "docs/specification-baseline/MANIFEST.json",
+  "original_v21_manifest_untouched": true,
+  "original_v21_manifest_lf_sha256": "e39b6f6ace21c560988da947c3b1d98f232b791ec2f34a5676db64e2c7cae8e5",
+  "independent_review_report": "docs/migration/reports/DOC_MIG_09_INDEPENDENT_REVIEW_REPORT.md",
+  "document_count": 40,
+  "documents": [
+    {
+      "path": "README.md",
+      "raw_bytes": 34340,
+      "raw_sha256": "8cff24dee22a558b25bea5ab1a2773fd3b82f175a7f5fbea711698413a1d51a1",
+      "lf_bytes": 33936,
+      "lf_sha256": "56ad0b58f227809df9f0add43fe5c111abb42f416ce9bc41281b9262e717a480"
+    },
+    {
+      "path": "docs/README.md",
+      "raw_bytes": 18283,
+      "raw_sha256": "0b7dcdd6499170161ce923c40c4d9c446667cc4aa1cb2bdc8016a41afa969e70",
+      "lf_bytes": 18189,
+      "lf_sha256": "91a2dccc4e8beaf434489ad144c272e25b963a6c2a9e55222a29a812bada961c"
+    },
+    {
+      "path": "docs/DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md",
+      "raw_bytes": 6770,
+      "raw_sha256": "5f4b1667ea1bd920b10b07f5889b97605c5e40f8d77916bdeaf079f430cc54ed",
+      "lf_bytes": 6678,
+      "lf_sha256": "6dd4278734314f7dcee1734baf97fa2705ced6a38d9326ef1d445ecc43702d1e"
+    },
+    {
+      "path": "docs/specification-baseline/architecture/MULTISCRIPT_TEXT_AND_GRADING_POLICY.md",
+      "raw_bytes": 11117,
+      "raw_sha256": "1ec7586d8d793e6962b174e2ccbf48b2c1f405773ca9be74c9aca9911d2ee9f4",
+      "lf_bytes": 11024,
+      "lf_sha256": "31b45baaa0905ca8f9c8fd2d6b477473723e5f5e603c4c8a72b877a2c53b911d"
+    },
+    {
+      "path": "docs/specification-baseline/architecture/TECHNICAL_DESIGN_BASELINE.md",
+      "raw_bytes": 41310,
+      "raw_sha256": "defc7f2af5ee62e5c9a952e922081f22327e6bcf2a2e94293a303ea7f2fef319",
+      "lf_bytes": 40983,
+      "lf_sha256": "9ac76a730cfb75e8892a5de57f1d730c3e3afaead72d1ae849518de5ff2a32f3"
+    },
+    {
+      "path": "docs/specification-baseline/AUDIT_COMPARISON_AND_UPGRADE_NOTES.md",
+      "raw_bytes": 9844,
+      "raw_sha256": "319e63419b65694b90c90c8daaceb67efc8ee3f56929b161fb8c7ce2722d545e",
+      "lf_bytes": 9797,
+      "lf_sha256": "59a94c4f4c091de7bbeff3e8b7668159b2ef6c5a9822e35789b2048b5adca9d7"
+    },
+    {
+      "path": "docs/specification-baseline/design/SCREEN_COVERAGE_REGISTER.md",
+      "raw_bytes": 78806,
+      "raw_sha256": "2b3f3dffaed484d697b389a63e7e5818d9ac7ca1d054da6fbcd6a32656887eb1",
+      "lf_bytes": 78546,
+      "lf_sha256": "78ba90c1c1b9909ae295fc645a1aaae3a00a918889377c277809b9fa670c54ad"
+    },
+    {
+      "path": "docs/specification-baseline/design/SCREEN_SPECIFICATION_TEMPLATE.md",
+      "raw_bytes": 8339,
+      "raw_sha256": "0007a0adbf7b2ea899f7d09850b4a26d8a5e5f435067a1d1426d68422050906e",
+      "lf_bytes": 8223,
+      "lf_sha256": "1005f0af29847b67c2dd751cc2732ab240e25c4bf1b6bad83c246b226335747a"
+    },
+    {
+      "path": "docs/specification-baseline/design/UX_UI_SPECIFICATION.md",
+      "raw_bytes": 28025,
+      "raw_sha256": "fce5e8f5883ef46629e5cf6f1d9d95fe5584cd74699a2983c0959a9ab691479f",
+      "lf_bytes": 27840,
+      "lf_sha256": "8175f8c0057de91e65c9f60c25cef5cdc9784ba7d1f7e651cddaf61a04b07020"
+    },
+    {
+      "path": "docs/specification-baseline/implementation/EXECUTION_PROTOCOL.md",
+      "raw_bytes": 9603,
+      "raw_sha256": "1d1df39cb61769b86dba21c124f923765889f702b773b78649c7f42133deabcd",
+      "lf_bytes": 9496,
+      "lf_sha256": "65edbbe6337fb7f349a2cec687fde1ac453aaf452f0518e5668c6b3fd6403bd0"
+    },
+    {
+      "path": "docs/specification-baseline/implementation/HANDOFF_TEMPLATE.md",
+      "raw_bytes": 2767,
+      "raw_sha256": "b1fb6c70c6799dbd11842074afda9a382b31bfb80b91a0644545e8bb7da082ae",
+      "lf_bytes": 2704,
+      "lf_sha256": "7291288ce8bd1a8bdcbea387b976e87490f644360d844a83e48dba7f2fa02b05"
+    },
+    {
+      "path": "docs/specification-baseline/implementation/IMPLEMENTATION_STATUS.md",
+      "raw_bytes": 10823,
+      "raw_sha256": "edb5eabba40fe822aa0f187f06e8751091fa81438ce193bf9d9cb0142ef538ba",
+      "lf_bytes": 10738,
+      "lf_sha256": "b0c33ffdf350fdb6a61baba6818e02b7ef0b019aa2b6043bc838f9de63d55be8"
+    },
+    {
+      "path": "docs/specification-baseline/implementation/ROADMAP_AND_TASK_REGISTRY.md",
+      "raw_bytes": 45085,
+      "raw_sha256": "596a78765a0be2fd6e20a1d39ea33b8b37f2663d216960f4168fedfac0e89c27",
+      "lf_bytes": 44914,
+      "lf_sha256": "a6580304fcb1fd2d8332e3ead50b21f9507f8af6ad9ada81fd40398ac70b4bdd"
+    },
+    {
+      "path": "docs/specification-baseline/implementation/SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md",
+      "raw_bytes": 30831,
+      "raw_sha256": "5fe4530b856ca5d3429e961a4582523e13f9b668990c49f99e4209d587ed984e",
+      "lf_bytes": 30637,
+      "lf_sha256": "b55478215511ac459fe451ef8ca58ecb104bbfa28644982920ffab7995b656b6"
+    },
+    {
+      "path": "docs/specification-baseline/implementation/V2_1_CHANGELOG_AND_MERGE_GUIDE.md",
+      "raw_bytes": 8432,
+      "raw_sha256": "e5a9ae027b6aac9abcf6822c4e759e98e22157711f73de83f35f4e16eaf8e461",
+      "lf_bytes": 8346,
+      "lf_sha256": "ebade4d11d108c02043c8cab749ac8ecb7c4d979b711c6dcf2f6ff4554eaf304"
+    },
+    {
+      "path": "docs/specification-baseline/MANIFEST.json",
+      "raw_bytes": 6693,
+      "raw_sha256": "2a7864afc771650ae0649780088757beaae87f48802a3dfd85b0d27297afc58a",
+      "lf_bytes": 6502,
+      "lf_sha256": "e39b6f6ace21c560988da947c3b1d98f232b791ec2f34a5676db64e2c7cae8e5"
+    },
+    {
+      "path": "docs/specification-baseline/product/BUSINESS_RULES.md",
+      "raw_bytes": 14884,
+      "raw_sha256": "15060ef411eaa2d2dc0349874b279a0ae242131985cd58dbeff138304721b7a3",
+      "lf_bytes": 14781,
+      "lf_sha256": "fa5973e1005df35d97247c01575ec6c823648f5ee20226f8ff40530e358906c7"
+    },
+    {
+      "path": "docs/specification-baseline/product/CURRENT_PRODUCT_CAPABILITY_BASELINE.md",
+      "raw_bytes": 24559,
+      "raw_sha256": "831dd03aa0fa70b9dcbeb9a3f41c47f98b9d680d03c0dd3c832da57b14822dd7",
+      "lf_bytes": 24501,
+      "lf_sha256": "b243006c5593062f4fecae155ef7b59a4c1c8cfc9e6bc1e6623a480431ed5373"
+    },
+    {
+      "path": "docs/specification-baseline/product/DECISIONS_AND_OPEN_QUESTIONS.md",
+      "raw_bytes": 23363,
+      "raw_sha256": "7f71e3622834aedc175a3caba65b544c9625fb7382f4ef78b621dddfaeec9d97",
+      "lf_bytes": 23247,
+      "lf_sha256": "85814a7fcf5c3aeaa69e31ac933e356cdf1193d011bfd35bb1a301704823e9e1"
+    },
+    {
+      "path": "docs/specification-baseline/product/PRD.md",
+      "raw_bytes": 24032,
+      "raw_sha256": "36f5cd8d8094f099dd504bcbb784d9fc5685a49c6f2ccdd1dd6fe988e0b81698",
+      "lf_bytes": 23844,
+      "lf_sha256": "66b0bc6ee176fc7a030eebff65609d4e4936eca487e07d0e977fce74ed834f5c"
+    },
+    {
+      "path": "docs/specification-baseline/product/REQUIREMENTS_TRACEABILITY.md",
+      "raw_bytes": 70939,
+      "raw_sha256": "f47e559f6651effc20c1bffb3af7434c6881f2514d1e319abbfa25e4bd897c06",
+      "lf_bytes": 70728,
+      "lf_sha256": "552a023b7a9abbda16601e737e141ac959c89119fe5ea1099ef67196e515701e"
+    },
+    {
+      "path": "docs/specification-baseline/product/RTM_SCHEMA_AND_COMPLETENESS_RULES.md",
+      "raw_bytes": 5823,
+      "raw_sha256": "47c7f04b3ecc3154acdb0abbdc6820e9fe37624e56ad9e96d1b5ad38547f446b",
+      "lf_bytes": 5757,
+      "lf_sha256": "01ee44eca7a0f22fecb4e83e6c6e9b334a059a78b02734c1185da615e10ff07e"
+    },
+    {
+      "path": "docs/specification-baseline/product/USER_JOURNEYS.md",
+      "raw_bytes": 19573,
+      "raw_sha256": "f7bffef5453ff6bdcc3c02fffab51019e6cc416c4115808f2ed7998befd16bac",
+      "lf_bytes": 19406,
+      "lf_sha256": "3181aa8c929319a8a9bf775d5fd0db79e55bdf8a6765ad670fafaacafbe4a8cf"
+    },
+    {
+      "path": "docs/specification-baseline/prompts/00_MASTER_PLANNING_PROMPT.md",
+      "raw_bytes": 5975,
+      "raw_sha256": "87b2dfad1fa0733497a8bf29340083e5deb46d1d083df062800c42f2a2b6e957",
+      "lf_bytes": 5913,
+      "lf_sha256": "a82dc5e4c9a00580eade002dacb15617b8aaa6bed2dc3f829b15b501b0e7d858"
+    },
+    {
+      "path": "docs/specification-baseline/prompts/01_REFERENCE_REPOSITORY_AUDIT_PROMPT.md",
+      "raw_bytes": 1891,
+      "raw_sha256": "83a470d692b4fff2ee810fa2d7ffc794b0d967959fa50dad138e019cce1c9884",
+      "lf_bytes": 1879,
+      "lf_sha256": "d37271104d486c4bdb4afe6ff4f80128457a56f85d85ca4d0f2882ef0dcfaead"
+    },
+    {
+      "path": "docs/specification-baseline/prompts/02_SPECIFICATION_GAP_REVIEW_PROMPT.md",
+      "raw_bytes": 2711,
+      "raw_sha256": "1552372c4a540610147db478a2360ab68d1283d3cf9fe292804077d29781b4e6",
+      "lf_bytes": 2687,
+      "lf_sha256": "8b323622ee87c6c6bc2550e39875c9beb9cf26f7dbf336832dfb281966a5e60d"
+    },
+    {
+      "path": "docs/specification-baseline/prompts/03_ONE_TASK_IMPLEMENTATION_PROMPT.md",
+      "raw_bytes": 6863,
+      "raw_sha256": "cb6351fac68ca67ada71799d7c9cb6bda6bcbc8dbd252fb0dee08474e1d92c1f",
+      "lf_bytes": 6807,
+      "lf_sha256": "4e955f386fd849a1721f58d960d70a723b3ce4c96fdd663ac56922cf5aad5b32"
+    },
+    {
+      "path": "docs/specification-baseline/prompts/04_SESSION_HANDOFF_PROMPT.md",
+      "raw_bytes": 1773,
+      "raw_sha256": "a1bf38a2995da709a2a8f89b95af1754c8756b85ba817b075060f26d1385d45e",
+      "lf_bytes": 1757,
+      "lf_sha256": "c1f6da164ba703c869b309f68234c942063c12791c33ad168610aadcc33a5f26"
+    },
+    {
+      "path": "docs/specification-baseline/prompts/05_SECURITY_REPRODUCTION_AUDIT_PROMPT.md",
+      "raw_bytes": 2167,
+      "raw_sha256": "422fc6ceb937cb14767f04e5232a166f62e839462563fdef2ad3d76c642aac18",
+      "lf_bytes": 2150,
+      "lf_sha256": "9a0d9bf0907638d56311f729907dc48b8b0990d52a42edd09c1f1de541cb2cb9"
+    },
+    {
+      "path": "docs/specification-baseline/prompts/06_CURRENT_PRODUCT_PRESERVATION_AUDIT_PROMPT.md",
+      "raw_bytes": 1874,
+      "raw_sha256": "03a9d5df3b392af3278a6280c3aa995f161553f3defcaea47815f602fab94f28",
+      "lf_bytes": 1859,
+      "lf_sha256": "5cb8c4ac5d59d9ffb65495924a0e704585a275d9d6e770ce2f6a3e999883d7ab"
+    },
+    {
+      "path": "docs/specification-baseline/prompts/07_SCREEN_SPECIFICATION_PROMPT.md",
+      "raw_bytes": 2352,
+      "raw_sha256": "92c902f4af3a7d3181270417bbe941cc9870e82ab57a9bb40c260eeaca22f65e",
+      "lf_bytes": 2336,
+      "lf_sha256": "3120f0869c36c62b03383adead686bedbe8191741751f6a3746fe4b1839d3238"
+    },
+    {
+      "path": "docs/specification-baseline/prompts/08_INDEPENDENT_SPECIFICATION_GAP_REVIEW_PROMPT.md",
+      "raw_bytes": 2931,
+      "raw_sha256": "6d2f7bdd26120b483af57a5a07b74f7901f5203067bd02f34869efe0ce3c5203",
+      "lf_bytes": 2913,
+      "lf_sha256": "e39ceacb1904887041ef207647386a132273a6d6e7a435a189b3c2495e66e2a5"
+    },
+    {
+      "path": "docs/specification-baseline/prompts/ALL_AGENT_PROMPTS.md",
+      "raw_bytes": 31302,
+      "raw_sha256": "526caa62c883b05fd2bdcdf514e1d4ad044be1c6c04fd6eb6fe0a462225cd187",
+      "lf_bytes": 31001,
+      "lf_sha256": "96869ef14aa6a3dc7d8b7296cdda67c4ad8383699615cfcdc5b07c2ee76447b0"
+    },
+    {
+      "path": "docs/specification-baseline/README_FIRST.md",
+      "raw_bytes": 12351,
+      "raw_sha256": "18b23aef2aba32cc322e35857656f690d7d655653a285b61de481fba40320c96",
+      "lf_bytes": 12267,
+      "lf_sha256": "8b68e86a9e1cc652cea4f8ae028bdd8b029a318ca56f0a795d0dd2a618eadbba"
+    },
+    {
+      "path": "docs/specification-baseline/research/FEATURE_COMPARISON.md",
+      "raw_bytes": 15648,
+      "raw_sha256": "fa9af3a2374b0b2dca153cec2d297937f290b8dff6f1699cc2aec781c22eb86c",
+      "lf_bytes": 15566,
+      "lf_sha256": "b74454c68dfe0db75c6fd42ae824f557b25e8243ed9a24a7c7aead24630bb837"
+    },
+    {
+      "path": "docs/specification-baseline/research/LICENSE_AND_REUSE_GUARDRAILS.md",
+      "raw_bytes": 7064,
+      "raw_sha256": "0b2c3aa28f1bbe2128ec0bb42bd7c866a2ba85f119c57f763ead55ca7601efe6",
+      "lf_bytes": 6999,
+      "lf_sha256": "1819eca9316ad98e0b4b1f5332c61e82866ffc2589a535c105894442d5957a2a"
+    },
+    {
+      "path": "docs/specification-baseline/research/REPOSITORY_CATALOG.md",
+      "raw_bytes": 18278,
+      "raw_sha256": "4b6d75494710828728a1689a29b71c7c72c33c48fab07ce4b29bb78ff8cc4e39",
+      "lf_bytes": 18163,
+      "lf_sha256": "38e264d8166e34481bcb0eb74816926ec87fd6255fb633283fefb0aaaa4c18d8"
+    },
+    {
+      "path": "docs/specification-baseline/research/SECURITY_FINDINGS_REGISTER.md",
+      "raw_bytes": 47482,
+      "raw_sha256": "9e852e2d38218148d80f53ace285b184cfd0c7277b5dbdd1d267230021a99fff",
+      "lf_bytes": 46893,
+      "lf_sha256": "4111d77a159dade3f633aeec032913fb28fd052e6ff970c43577182d21abed78"
+    },
+    {
+      "path": "docs/specification-baseline/research/SOURCE_CODE_AUDIT_PROTOCOL.md",
+      "raw_bytes": 5543,
+      "raw_sha256": "888fa2c3f59ab8fc51ef5c75a0d352addd6be087c02aa874dbf3fdba7cc518d3",
+      "lf_bytes": 5429,
+      "lf_sha256": "b50bb018dcac8723ccbe51c72ee031579786c6d2ef526e3cfcf51d5e339f7277"
+    },
+    {
+      "path": "docs/specification-baseline/SOURCES_AND_VERIFICATION.md",
+      "raw_bytes": 8179,
+      "raw_sha256": "c3b2a827b9567e86409e9920139213004a400d2708062b3eaf98bb120233c69c",
+      "lf_bytes": 8100,
+      "lf_sha256": "a8e298703653ab1629977140ac2f4b323bceaa0cadf90080f2e35df9be2463e0"
+    }
+  ]
+}

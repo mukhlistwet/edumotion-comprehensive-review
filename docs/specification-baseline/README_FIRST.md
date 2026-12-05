@@ -1,6 +1,6 @@
 # EduMotion — Specification Baseline Pack v2.1
 
-**Version:** `2.1.0-hardening-overlay` (reconciled through `DOC-MIG-08`, `2026-12-05`)
+**Version:** `2.1.0-hardening-overlay` (reconciled & independently reviewed through `DOC-MIG-09`, `2026-12-05` — status: `READY_FOR_OWNER_REVIEW`)
 **Prepared:** 1 December 2026  
 **Primary project repository:** https://github.com/mukhlistwet/edumotion-comprehensive-review  
 **Pinned Codebase Baseline SHA:** `48394156c20c6eee9fa0082a7247515541bf93ce` (`2026-11-25`)  
@@ -47,7 +47,7 @@ This working copy lives in `docs/specification-baseline/` per Owner decision [`C
 1. Keep [`MANIFEST.json`](MANIFEST.json) untouched as the original extracted v2.1 checksum record.
 2. Harmonize `research/` and `product/` (`DOC-MIG-04` — complete).
 3. Harmonize `design/` (`DOC-MIG-05` — complete), `architecture/` and security (`DOC-MIG-06` — complete), and `implementation/` and `prompts/` (`DOC-MIG-07` — complete).
-4. Run cross-document traceability/link validation (`DOC-MIG-08` — complete) and [`prompts/08_INDEPENDENT_SPECIFICATION_GAP_REVIEW_PROMPT.md`](prompts/08_INDEPENDENT_SPECIFICATION_GAP_REVIEW_PROMPT.md) (`DOC-MIG-09` — pending).
+4. Run cross-document traceability/link validation (`DOC-MIG-08` — complete) and [`prompts/08_INDEPENDENT_SPECIFICATION_GAP_REVIEW_PROMPT.md`](prompts/08_INDEPENDENT_SPECIFICATION_GAP_REVIEW_PROMPT.md) (`DOC-MIG-09` — complete; see [`../migration/reports/DOC_MIG_09_INDEPENDENT_REVIEW_REPORT.md`](../migration/reports/DOC_MIG_09_INDEPENDENT_REVIEW_REPORT.md)).
 5. Read [`implementation/V2_1_CHANGELOG_AND_MERGE_GUIDE.md`](implementation/V2_1_CHANGELOG_AND_MERGE_GUIDE.md) before running implementation prompts.
 6. Only after the owner-approved gates pass (`CONF-03..06`, `CONF-11`, `OPEN-001..012`) may any agent use [`prompts/03_ONE_TASK_IMPLEMENTATION_PROMPT.md`](prompts/03_ONE_TASK_IMPLEMENTATION_PROMPT.md).
 
