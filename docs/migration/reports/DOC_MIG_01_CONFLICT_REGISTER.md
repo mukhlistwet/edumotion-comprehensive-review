@@ -18,18 +18,18 @@
 |---|---|---|---|---|---|
 | [`CONF-01`](#conf-01) | v2.1 ZIP archive availability, CRC & equivalence with `docs v2/` | P0 | **`RESOLVED`** | **NO** | `DOC-MIG-01` (Revalidation) |
 | [`CONF-02`](#conf-02) | Canonical documentation root layout | P1 | **`RESOLVED`** | **NO** | `DOC-MIG-03` (Phase B Complete) |
-| [`CONF-03`](#conf-03) | `RELEASE READY` vs `SPECIFICATION HARDENING / NO-GO` | P0 | **`OPEN`** *(dual-track separated in `DOC-MIG-04` & `IMPLEMENTATION_STATUS.md` `DOC-MIG-07`; awaiting Owner sign-off)* | **YES** | `DOC-MIG-04/07` -> `DOC-MIG-09` (Owner sign-off) |
-| [`CONF-04`](#conf-04) | Product scope identity (Journey/Math-Physics/Gamification vs generic/multi-curriculum LMS/CBT/Proctor) | P0 | **`OPEN`** *(18 capabilities & 58+8 screens grounded in `DOC-MIG-04/05`; 8 proposed target screens `NOT_IMPLEMENTED`)* | **YES** | `DOC-MIG-04/05` -> `DOC-MIG-09` (Owner decision) |
-| [`CONF-05`](#conf-05) | Legacy owner approvals (`ADR-001..010`, `ASM-DEC-01..10`, `OPEN-01..05`) vs v2.1 `OPEN-001..012` | P1 | **`OPEN`** *(absorbed in `DECISIONS_AND_OPEN_QUESTIONS.md` `DOC-MIG-04` & `EXECUTION_PROTOCOL.md`/`prompts/*` `DOC-MIG-07`; awaiting Owner re-confirm)* | **YES** | `DOC-MIG-04/07` -> `DOC-MIG-09` (Owner confirmation) |
-| [`CONF-06`](#conf-06) | RBAC & role model mismatch (14 concrete roles / 32 perms vs v2.1 roles & object-level ownership) | P0 | **`OPEN`** *(14 roles/`32` perms matrix + `VF-08/09` `RISK_PATH_CONFIRMED` & `SEC-NEG-01..12` specs completed in `DOC-MIG-06`; `OPEN-003` awaits Owner)* | **YES** | `DOC-MIG-04..06` -> Owner & code remediation |
-| [`CONF-07`](#conf-07) | Auth demo-login opt-out & hardcoded `JWT_SECRET` fallback (`VF-01`, `VF-02`) | P0 | **`OPEN`** *(`RISK_PATH_CONFIRMED` in `DOC-MIG-06`; `CFG-FAIL-01..05` & runbook warnings added; runtime fix queued `EM-002`)* | NO (code/config audit complete; runtime fix queued) | `DOC-MIG-06` (audit done) -> `EM-002` |
-| [`CONF-08`](#conf-08) | `docker-compose.yml` references missing root `Dockerfile` (`VF-03`) | P1 | **`OPEN`** *(`CODE_OBSERVED` in `DOC-MIG-06`; runbook & `README.md` corrected; `Dockerfile` queued `EM-004`)* | NO (gap documented; `Dockerfile` queued) | `DOC-MIG-06` (docs done) -> `EM-004` |
-| [`CONF-09`](#conf-09) | Unused `Redis 7` claim in `README.md` & `docker-compose.yml` vs v2.1 ADR rule (`VF-06`) | P2 | **`OPEN`** *(`CODE_OBSERVED` `0` runtime Redis; `ADR-TECH-001` written in `DOC-MIG-06`; awaiting Owner ADR sign-off)* | **YES** (`ADR-TECH-001` in `DOC-MIG-06`) | `DOC-MIG-06` -> Owner ADR sign-off |
+| [`CONF-03`](#conf-03) | `RELEASE READY` vs `SPECIFICATION HARDENING / NO-GO` | P0 | **`RESOLVED`** *(`OWNER_DECISION` `2026-12-05`: dual-track approved; `EM-000b..e` authorized now; P0 hardening conditionally authorized post-`EM-000b..e`; v2.1 expansion `NOT_AUTHORIZED`)* | **NO** *(resolved `2026-12-05`)* | `DOC-MIG-04/07/09` -> Owner Sign-Off (`2026-12-05`) |
+| [`CONF-04`](#conf-04) | Product scope identity (Journey/Math-Physics/Gamification vs generic/multi-curriculum LMS/CBT/Proctor) | P0 | **`RESOLVED`** *(`OWNER_DECISION` `2026-12-05`: preserve all 18 capabilities; stage 8 LMS/CBT/RTL screens behind P0 hardening)* | **NO** *(resolved `2026-12-05`)* | `DOC-MIG-04/05/09` -> Owner Sign-Off (`2026-12-05`) |
+| [`CONF-05`](#conf-05) | Legacy owner approvals (`ADR-001..010`, `ASM-DEC-01..10`, `OPEN-01..05`) vs v2.1 `OPEN-001..012` | P1 | **`RESOLVED`** *(`OWNER_DECISION` `2026-12-05`: re-confirmed `ADR-001..010`, `ASM-DEC-01..10`, `LEG-OPEN-01..05` with no overrides)* | **NO** *(resolved `2026-12-05`)* | `DOC-MIG-04/07/09` -> Owner Sign-Off (`2026-12-05`) |
+| [`CONF-06`](#conf-06) | RBAC & role model mismatch (14 concrete roles / 32 perms vs v2.1 roles & object-level ownership) | P0 | **`RESOLVED`** *(`OWNER_DECISION` `2026-12-05`: retain 14 roles for P0; defer new roles until `EM-012d`; fix `/school/*` guard nuance in P0 RBAC)* | **NO** *(resolved `2026-12-05`; code remediation queued)* | `DOC-MIG-04..06` -> Owner Sign-Off (`2026-12-05`) -> `EM-001`/`001b` |
+| [`CONF-07`](#conf-07) | Auth demo-login opt-out & hardcoded `JWT_SECRET` fallback (`VF-01`, `VF-02`) | P0 | **`OPEN`** *(`RISK_PATH_CONFIRMED` in `DOC-MIG-06`; runtime fix conditionally authorized post-`EM-000b..e` in `EM-002`/`EM-002b`)* | NO (code/config audit complete; runtime fix queued) | `DOC-MIG-06` (audit done) -> `EM-002`/`002b` |
+| [`CONF-08`](#conf-08) | `docker-compose.yml` references missing root `Dockerfile` (`VF-03`) | P1 | **`OPEN`** *(`CODE_OBSERVED` in `DOC-MIG-06`; `Dockerfile` conditionally authorized post-`EM-000b..e` in `EM-004`)* | NO (gap documented; `Dockerfile` queued) | `DOC-MIG-06` (docs done) -> `EM-004` |
+| [`CONF-09`](#conf-09) | Unused `Redis 7` claim in `README.md` & `docker-compose.yml` vs v2.1 ADR rule (`VF-06`) | P2 | **`RESOLVED`** *(`OWNER_DECISION` `2026-12-05`: `ADR-TECH-001` Option A PostgreSQL Outbox approved; remove unused `redis:7-alpine` in P0 hardening)* | **NO** *(resolved `2026-12-05`)* | `DOC-MIG-06` -> Owner Sign-Off (`2026-12-05`) |
 | [`CONF-10`](#conf-10) | Stale `13` persona/user count in legacy docs vs `17` across `14` roles in commit `48394156` | P2 | **`RESOLVED`** | **NO** | `DOC-MIG-03` |
-| [`CONF-11`](#conf-11) | Arabic RTL/Harakat, regional scripts, and multi-religion primary corpus governance (`VF-05`, `VF-07`) | P1 | **`OPEN`** *(`MULTISCRIPT_TEXT_AND_GRADING_POLICY.md` & `VF-05`/`07` `CODE_OBSERVED` harmonized in `DOC-MIG-06`; awaits Owner `OPEN-001`/`008`)* | **YES** | `DOC-MIG-04` / `DOC-MIG-05` / `DOC-MIG-06` -> Owner |
-| [`CONF-12`](#conf-12) | Assessment immutability, autosave concurrency/race, & AI job ownership (`VF-04`, `VF-08..11`) | P0 | **`OPEN`** *(`RISK_PATH_CONFIRMED` in `DOC-MIG-06`; `ASM-SNAP-*`, `ASM-RACE-*`, `AI-HARD-*` specs added; runtime fixes queued)* | NO (audit & specs complete; runtime fixes queued) | `DOC-MIG-06` (audit done) -> `EM-000b..e`, `EM-011..015` |
+| [`CONF-11`](#conf-11) | Arabic RTL/Harakat, regional scripts, and multi-religion primary corpus governance (`VF-05`, `VF-07`) | P1 | **`RESOLVED`** *(`OWNER_DECISION` `2026-12-05`: defer Arabic RTL/OFL/regional scripts/Madrasah corpus to Phase 6; prioritize early `VF-05` fix `EM-005b`)* | **NO** *(resolved `2026-12-05`)* | `DOC-MIG-04..06` -> Owner Sign-Off (`2026-12-05`) |
+| [`CONF-12`](#conf-12) | Assessment immutability, autosave concurrency/race, & AI job ownership (`VF-04`, `VF-08..11`) | P0 | **`OPEN`** *(`RISK_PATH_CONFIRMED` in `DOC-MIG-06`; `EM-000b..e` authorized now; P0 fixes conditionally authorized post-`EM-000b..e`)* | NO (audit & specs complete; `EM-000b..e` + P0 fixes queued) | `DOC-MIG-06` -> `EM-000b..e` -> `EM-001`/`001b`/`011..014b` |
 | [`CONF-13`](#conf-13) | 47 hardcoded Windows `file:///d:/Experimen/edumotion-comprehensive-review/...` URIs across 11 `docs/` files | P2 | **`RESOLVED`** | **NO** | `DOC-MIG-02` / `DOC-MIG-03` |
-| [`CONF-14`](#conf-14) | Missing repo governance/license files & unpinned external reference repo branch URLs | P1 | **`OPEN`** *(gap & unpinned URLs documented in `DOC-MIG-04`; awaiting repo `LICENSE`/notices)* | **YES** (license/governance) | `DOC-MIG-04` / `DOC-MIG-09` |
+| [`CONF-14`](#conf-14) | Missing repo governance/license files & unpinned external reference repo branch URLs | P1 | **`RESOLVED`** *(`OWNER_DECISION` `2026-12-05`: **Proprietary** license; add `LICENSE`/`SECURITY.md`/`THIRD_PARTY_NOTICES` pre-dist; 17 external repos clean-room only)* | **NO** *(resolved `2026-12-05`)* | `DOC-MIG-04` / `DOC-MIG-09` -> Owner Sign-Off (`2026-12-05`) |
 | [`CONF-15`](#conf-15) | Retention / disposal / Git-tracking policy for untracked v2.1 input artifacts (`.zip`, `docs v2/`, root prompt) | P1 | **`RESOLVED`** *(post-`DOC-MIG-04` Owner instruction, `2026-12-01`)* | **NO** | `DOC-MIG-03` Phase B -> Closed Post-`DOC-MIG-04` |
 | [`CONF-16`](#conf-16) | v2.1 `REPOSITORY_CATALOG.md §8` "Live-Audited" claims lack commit SHAs/test logs & missing rows in `LICENSE_AND_REUSE_GUARDRAILS.md` | P1 | **`RESOLVED`** *(reconciled in `DOC-MIG-04`, `2026-12-01`)* | **NO** (downgrade labels & add license rows) | `DOC-MIG-04` (Complete) |
 | [`CONF-17`](#conf-17) | ID namespace mismatch (`FEAT-*` / `JRN-*` / `QST-*` / `AIQ-*` / `ASM-*` / `PRG-*` vs `EM-*`) & v2.1 section numbering skips | P1 | **`RESOLVED`** *(`DOC-MIG-08`, `2026-12-05`)* | **NO** (RTM cross-map & editorial fix) | `DOC-MIG-04..08` (Complete) |
@@ -69,50 +69,50 @@
 ### `CONF-03`
 - **Category:** Product readiness & implementation authorization status
 - **Priority:** `P0`
-- **Status:** **`OPEN`** *(fail-closed separation completed in `DOC-MIG-04`, `2026-12-01`; awaiting Owner sign-off)*
-- **Owner Decision Needed:** **YES**
-- **Target Resolution Task:** `DOC-MIG-04` -> `DOC-MIG-09` (Owner Sign-Off)
+- **Status:** **`RESOLVED`** *(`OWNER_DECISION` `2026-12-05` — dual-track split approved; `EM-000b..e` authorized now; P0 hardening conditionally authorized post-`EM-000b..e`; v2.1 feature expansion remains `NO-GO / NOT_AUTHORIZED`)*
+- **Owner Decision Needed:** **NO** *(resolved by explicit Owner sign-off on `2026-12-05`)*
+- **Target Resolution Task:** `DOC-MIG-09` -> Owner Sign-Off (`2026-12-05`)
 - **Conflicting Sources:**
   - `docs/implementation-status.md` (`RELEASE READY`, Phase 1–4 complete, `2026-11-24`), `docs/PHASE-4-INTEGRATION-COMPLETION-REPORT.md` (`PASS / RELEASE READY`), `docs/feature-workflow-inventory.md` (`37/37 accepted`), `docs/phase-gates.md` (`APPROVED / PASS`).
   - `docs/specification-baseline/implementation/IMPLEMENTATION_STATUS.md` (`SPECIFICATION HARDENING IN PROGRESS`, `NOT_AUTHORIZED`), [`README_FIRST.md`](../../specification-baseline/README_FIRST.md), [`AUDIT_COMPARISON_AND_UPGRADE_NOTES.md §5`](../../specification-baseline/AUDIT_COMPARISON_AND_UPGRADE_NOTES.md#5-combined-readiness-position-conf-03).
 - **Evidence:** `SOURCE_OBSERVED` across legacy Phase 1–4 docs vs v2.1 pack, plus `TEST_VERIFIED` live Vitest run (`44/44` PASS on `2026-12-01` at runtime SHA `48394156c20c6eee9fa0082a7247515541bf93ce`).
-- **`DOC-MIG-04` & `DOC-MIG-07` Harmonization & Remaining Owner Action:** `README_FIRST.md`, `AUDIT_COMPARISON_AND_UPGRADE_NOTES.md`, `PRD.md`, `DECISIONS_AND_OPEN_QUESTIONS.md §3`, and `IMPLEMENTATION_STATUS.md` (`DOC-MIG-07`) now cleanly separate **(a) Current Phase 1–4 baseline verification (`48394156`, `44/44` Vitest pass, open `CONF-07..12` tracked)** from **(b) v2.1 target hardening & expansion scope (`NOT_AUTHORIZED` until gates pass)**, and legacy conflicting status/milestone docs (`implementation-status.md`, `phase-gates.md`, `PHASE-4-INTEGRATION-COMPLETION-REPORT.md`) have been archived in `docs/migration/archive/phase-1-4/`. Owner sign-off on combined readiness is requested via `CONF-03`.
+- **Outcome (`OWNER_DECISION`, `2026-12-05`):** Dual-track split approved. Preserve Phase 1–4 baseline (`48394156`), **authorize bounded security reproduction audits (`EM-000b..e`) first**, followed by **conditional P0 hardening authorization** (`EM-002 -> EM-002b -> EM-004 -> EM-003 -> EM-005`, then `EM-001 -> EM-001b -> EM-011 -> EM-012 -> EM-014b`, plus early `EM-005b`), while keeping **v2.1 feature expansion `NO-GO / NOT_AUTHORIZED`** until P0 hardening completes.
 
 ### `CONF-04`
 - **Category:** Core product identity & feature scope
 - **Priority:** `P0`
-- **Status:** **`OPEN`** *(18 capabilities grounded in `DOC-MIG-04`; target LMS scope awaits Owner decision)*
-- **Owner Decision Needed:** **YES**
-- **Target Resolution Task:** `DOC-MIG-04` -> `DOC-MIG-09` (Owner Scope Decision)
+- **Status:** **`RESOLVED`** *(`OWNER_DECISION` `2026-12-05` — preserve all `18` capabilities + stage `8` LMS/CBT/RTL screens behind P0 hardening)*
+- **Owner Decision Needed:** **NO** *(resolved by explicit Owner sign-off on `2026-12-05`)*
+- **Target Resolution Task:** `DOC-MIG-09` -> Owner Sign-Off (`2026-12-05`)
 - **Conflicting Sources:**
   - Current implemented product (`README.md`, `docs/FEATURE-WORKFLOW-SPECIFICATION.md`, `packages/domain/`): Adaptive Learning & **Journey Engine** (`6` visual templates with immutable chapter snapshots), **14 interactive Math/Physics question types** (`graph_plot`, `formula_input`, `diagram_label`, `simulation`, `worked_solution`, etc.), **B2C + B2B multi-tenant + Family/Parent**, separate **Mastery (spaced repetition)** vs **Gamification (XP, Hearts, Streaks, Quests)**, and **School Counseling (BK)**.
   - v2.1 target PRD & Journeys (`PRD.md`, `USER_JOURNEYS.md`, `OPEN-001..011`): broad multi-curriculum institutional LMS adding **Attendance, Promotion, Graduation, Assignment/Submission lifecycle, Gradebook weighting/appeals, Formal CBT scheduling/proctoring (`J-07..09`), Multiscript/Arabic/Regional Scripts, and Multi-Religion source governance**.
 - **Evidence:** `CODE_OBSERVED` / `TEST_VERIFIED` across all `18` capabilities in [`CURRENT_PRODUCT_CAPABILITY_BASELINE.md`](../../specification-baseline/product/CURRENT_PRODUCT_CAPABILITY_BASELINE.md) (`0` `UNKNOWN` rows remaining), [`FEATURE_COMPARISON.md`](../../specification-baseline/research/FEATURE_COMPARISON.md), [`PRD.md`](../../specification-baseline/product/PRD.md), and [`USER_JOURNEYS.md`](../../specification-baseline/product/USER_JOURNEYS.md) (`J-11..14`).
-- **`DOC-MIG-04` & `DOC-MIG-05` Harmonization & Remaining Owner Action:** All Phase 1–4 differentiators are classified `PRESERVE` and cross-mapped in RTM (`50` rows), while unimplemented LMS/CBT/multiscript items (`8` target screens including `SCR-TEA-CRS-001`, `SCR-TEA-ASN-001`, `SCR-STU-ASN-001`, `SCR-SCH-GRD-001`, `SCR-PRO-CBT-001`, `SCR-CUR-XWK-001`, `SCR-TEA-ASM-001`, `SCR-STU-RTL-001`) are cleanly labeled `PROPOSAL` / `PROPOSED / NOT_IMPLEMENTED` in `SCREEN_COVERAGE_REGISTER.md §1.7` pending explicit Owner priority & scope decision (`CONF-04`, `OPEN-001..011`).
+- **Outcome (`OWNER_DECISION`, `2026-12-05`):** All `18` EduMotion capabilities remain intact (`PRESERVE`) and the `8` unimplemented LMS/CBT/multiscript screens (`SCR-TEA-CRS-001`, `SCR-TEA-ASN-001`, `SCR-STU-ASN-001`, `SCR-SCH-GRD-001`, `SCR-PRO-CBT-001`, `SCR-CUR-XWK-001`, `SCR-TEA-ASM-001`, `SCR-STU-RTL-001`) are staged behind P0 hardening.
 
 ### `CONF-05`
 - **Category:** Previously approved ADRs, assumptions & colliding open-question IDs
 - **Priority:** `P1`
-- **Status:** **`OPEN`** *(legacy decisions imported & IDs disambiguated in `DOC-MIG-04`; awaiting Owner re-confirmation)*
-- **Owner Decision Needed:** **YES**
-- **Target Resolution Task:** `DOC-MIG-04` -> `DOC-MIG-09` (Owner Confirmation)
+- **Status:** **`RESOLVED`** *(`OWNER_DECISION` `2026-12-05` — re-confirmed `ADR-001..010`, `ASM-DEC-01..10`, and `LEG-OPEN-01..05` with no overrides)*
+- **Owner Decision Needed:** **NO** *(resolved by explicit Owner sign-off on `2026-12-05`)*
+- **Target Resolution Task:** `DOC-MIG-09` -> Owner Sign-Off (`2026-12-05`)
 - **Conflicting Sources:**
   - Legacy `docs/ARCHITECTURE-DECISIONS.md` (`ADR-001`..`ADR-010`, `Accepted`), `docs/assumptions-and-open-decisions.md` (`ASM-DEC-01`..`10` + `OPEN-01`..`OPEN-05`), `docs/PHASE-2-APPROVAL-PACKAGE.md` (`"oke lanjut phase 2 sampai phase4 selesai"`), `docs/phase-gates.md`.
   - v2.1 [`DECISIONS_AND_OPEN_QUESTIONS.md`](../../specification-baseline/product/DECISIONS_AND_OPEN_QUESTIONS.md) (`ADR-PROD-001`..`005` `PROPOSED`, `OPEN-001`..`012`).
 - **Evidence:** `SOURCE_OBSERVED` and [`DECISIONS_AND_OPEN_QUESTIONS.md`](../../specification-baseline/product/DECISIONS_AND_OPEN_QUESTIONS.md).
-- **`DOC-MIG-04` & `DOC-MIG-07` Harmonization & Remaining Owner Action:** Imported all `ADR-001..010`, `ASM-DEC-01..10`, Phase 2–4 gate approvals, and legacy `OPEN-01..05` renamed cleanly to collision-free **`LEG-OPEN-01..05`** (`PROVISIONAL_APPLIED_PHASE_2_4`) alongside `ADR-PROD-001..005` and `OPEN-001..012`. In `DOC-MIG-07`, absorbed durable FE-first, service-facade portability, prototype non-authorship, and domain invariants from `IMPLEMENTATION-STRATEGY-FE-FIRST-AND-PORTABLE-API.md`, `phase-gates.md`, and `edumotion-master-implementation-prompt.md` into `EXECUTION_PROTOCOL.md §9`, `00_MASTER_PLANNING_PROMPT.md`, `03_ONE_TASK_IMPLEMENTATION_PROMPT.md`, and `ALL_AGENT_PROMPTS.md` before safely archiving the legacy files. Owner is asked to re-confirm or override `ADR-001..010` / `LEG-OPEN-01..05` alongside `OPEN-001..012`.
+- **Outcome (`OWNER_DECISION`, `2026-12-05`):** Re-confirmed `ADR-001..010`, `ASM-DEC-01..10` (preserving `ASM-DEC-02` and `ASM-DEC-09` verification caveats), and `LEG-OPEN-01..05` with **no overrides** (alongside FE-first/portability invariants absorbed into `EXECUTION_PROTOCOL.md §9` and `prompts/*`).
 
 ### `CONF-06`
 - **Category:** RBAC roles, permissions & object-level ownership
 - **Priority:** `P0`
-- **Status:** **`OPEN`** *(14 canonical roles preserved in `PRD.md §3` in `DOC-MIG-04`; `AppRouter` guard nuance documented in `DOC-MIG-05`; v2.1 deltas & `VF-08/09` pending)*
-- **Owner Decision Needed:** **YES**
-- **Target Resolution Task:** `DOC-MIG-04` / `DOC-MIG-05` / `DOC-MIG-06` -> Owner Decision
+- **Status:** **`RESOLVED`** *(`OWNER_DECISION` `2026-12-05` — retain `14` roles + aliases for P0; defer new roles until `EM-012d`; resolve `AppRouter.jsx` `/school/*` guard nuance during P0 RBAC hardening)*
+- **Owner Decision Needed:** **NO** *(resolved by explicit Owner sign-off on `2026-12-05`; code remediation queued in `EM-001`/`EM-001b`)*
+- **Target Resolution Task:** `DOC-MIG-09` -> Owner Sign-Off (`2026-12-05`) -> `EM-001`/`EM-001b`
 - **Conflicting Sources:**
   - Current repository (`docs/AUTH-RBAC-TENANCY-MATRIX.md`, `packages/domain/src/enums.js`): **`14` concrete roles** and **`32` permissions**, plus `school_custom_roles`.
   - v2.1 (`PRD.md §3.2`, `OPEN-003`, `VF-08`, `VF-09`): proposes `Curriculum Manager` (tenant-scoped vs global `platform_curriculum_admin`), `Examiner/Reviewer`, `Proctor/Invigilator`, `Principal/Academic Manager`, and flags unverified object-level ownership on AI runs/items and assessment start paths.
 - **Evidence:** `CODE_OBSERVED` (`packages/domain/src/enums.js:L137-187`, `rbac-engine.js`, `apps/web/src/app/AppRouter.jsx:L231-242`) and `TEST_VERIFIED` (`migrations-and-backup.test.js`, `adapter-parity-and-rbac.test.js`).
-- **`DOC-MIG-04`..`DOC-MIG-06` Harmonization & Remaining Owner Action:** `PRD.md §3` preserves all `14` implemented role IDs (`§3.1`) and separates v2.1 proposed aliases/`proctor`/tenant `curriculum_manager` into `§3.2` (`PROPOSAL` / `OPEN_QUESTION`). `DOC-MIG-05` recorded the exact `CODE_OBSERVED` `AppRouter.jsx` guard nuance in [`SCREEN_COVERAGE_REGISTER.md §1.4`](../../specification-baseline/design/SCREEN_COVERAGE_REGISTER.md#14-school--academy-portal-routes-web--12-explicit-rows). In `DOC-MIG-06`, [`SECURITY_FINDINGS_REGISTER.md`](../../specification-baseline/research/SECURITY_FINDINGS_REGISTER.md) confirmed `VF-08` (`ai-service.js` & `question-service.js` secondary gaps) and `VF-09` (`assessment-service.js` & `learning-service.js` hint/gallery leakage) as `RISK_PATH_CONFIRMED`, and [`SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md §1, §3`](../../specification-baseline/implementation/SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md#1-object-level-authorization-matrix-conf-06--14-canonical-roles--32-permissions) codified the full `14`-role/`32`-permission object-level matrix and `SEC-NEG-01..12` negative tests. Owner confirmation remains requested on `OPEN-003`.
+- **Outcome (`OWNER_DECISION`, `2026-12-05`):** Retain the `14` implemented roles (`enums.js`) + aliases for P0 hardening; defer adding `proctor` / `curriculum_manager` / `examiner` until CBT ops (`EM-012d`) are approved; resolve the `AppRouter.jsx` `/school/*` guard nuance (`SCREEN_COVERAGE_REGISTER.md §1.4`) during P0 RBAC hardening (`EM-001`/`EM-001b`, `SEC-NEG-01..12`).
 
 ### `CONF-07`
 - **Category:** Security & production fail-closed defaults (`VF-01`, `VF-02`)
@@ -143,14 +143,14 @@
 ### `CONF-09`
 - **Category:** Unused Redis infrastructure claim vs ADR policy (`VF-06`)
 - **Priority:** `P2`
-- **Status:** **`OPEN`** *(`ADR-TECH-001` written in `DOC-MIG-06`; awaiting Owner ADR selection)*
-- **Owner Decision Needed:** **YES** (sign-off on `ADR-TECH-001` Option A vs Option B)
-- **Target Resolution Task:** `DOC-MIG-06` (`ADR-TECH-001` complete) -> Owner sign-off
+- **Status:** **`RESOLVED`** *(`OWNER_DECISION` `2026-12-05` — `ADR-TECH-001` Option A PostgreSQL Outbox approved; remove unused `redis:7-alpine` footprint during P0 hardening)*
+- **Owner Decision Needed:** **NO** *(resolved by explicit Owner sign-off on `2026-12-05`)*
+- **Target Resolution Task:** `DOC-MIG-06` -> Owner Sign-Off (`2026-12-05`) -> `EM-003` / `EM-004`
 - **Conflicting Sources:**
   - Legacy `README.md:76` & `DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md` implied `Redis 7` was active; `docker-compose.yml:L19-28,41,51-52` starts `redis:7-alpine`, injects `REDIS_URL`, and gates `api` on Redis health.
   - `CODE_OBSERVED`: zero occurrences of `redis` in `apps/**` or `packages/**`, and `apps/api/package.json` has no Redis dependency. Queueing uses PostgreSQL `outbox_events` + `outbox-worker.js` (non-atomic `SELECT`, silent unknown handler ack, no backoff), and rate limiting uses in-memory `rate-limiter.js` (`Map`).
-- **Evidence:** `CODE_OBSERVED` across `apps/`, `packages/`, `apps/api/package.json`, `docker-compose.yml`, `outbox-worker.js`, `rate-limiter.js`.
-- **`DOC-MIG-06` Resolution:** Corrected `README.md` & `DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md` so Redis is accurately described as unwired in runtime today, and added [`ADR-TECH-001`](../../specification-baseline/architecture/TECHNICAL_DESIGN_BASELINE.md#113-adr-tech-001-postgresql-transactional-outbox-vs-redis--bullmq-proposal--open_question--conf-09-vf-06) comparing PostgreSQL Outbox (`FOR UPDATE SKIP LOCKED`, recommended initially) vs Redis/BullMQ for Owner approval.
+- **Evidence:** `OWNER_DECISION` (`2026-12-05`), `CODE_OBSERVED` across `apps/`, `packages/`, `apps/api/package.json`, `docker-compose.yml`, `outbox-worker.js`, `rate-limiter.js`.
+- **Outcome (`OWNER_DECISION`, `2026-12-05`):** **APPROVED — Option A (PostgreSQL Outbox)** in [`ADR-TECH-001`](../../specification-baseline/architecture/TECHNICAL_DESIGN_BASELINE.md#113-adr-tech-001-postgresql-transactional-outbox-vs-redis--bullmq-proposal--open_question--conf-09-vf-06): use PostgreSQL Outbox (`FOR UPDATE SKIP LOCKED`) + Postgres/Edge rate limiting, and remove the unused `redis:7-alpine` service footprint (`VF-06`) during P0 hardening.
 
 ### `CONF-10`
 - **Category:** Internal legacy documentation count drift (13 vs 17 personas)
@@ -167,13 +167,14 @@
 ### `CONF-11`
 - **Category:** Multilingual, Arabic RTL/Harakat, Regional Scripts & Multi-Religion corpus requirements (`VF-05`, `VF-07`)
 - **Priority:** `P1`
-- **Owner Decision Needed:** **YES**
-- **Target Resolution Task:** `DOC-MIG-04` / `DOC-MIG-06`
+- **Status:** **`RESOLVED`** *(`OWNER_DECISION` `2026-12-05` — defer Arabic RTL UI, OFL fonts, Nusantara scripts, and Madrasah corpus to Phase 6; prioritize early `VF-05` fix `EM-005b`)*
+- **Owner Decision Needed:** **NO** *(resolved by explicit Owner sign-off on `2026-12-05`)*
+- **Target Resolution Task:** `DOC-MIG-04` / `DOC-MIG-06` -> Owner Sign-Off (`2026-12-05`)
 - **Conflicting Sources:**
   - Legacy `docs/` and Phase 1–4 implementation target Bahasa Indonesia Math/Physics (`SD`, `SMP`, `SMA`, `UNIVERSITY`), with no multiscript font bundle, virtual Arabic keyboard, or regional-script rules documented in `docs/`.
   - v2.1 (`docs v2/architecture/MULTISCRIPT_TEXT_AND_GRADING_POLICY.md`, `design/UX_UI_SPECIFICATION.md §6-9`, `OPEN-008`) requires raw-text preservation (`raw_value`), `strict_harakat` vs `ignore_harakat` Arabic grading modes, self-hosted OFL fonts for Arabic/Javanese/Sundanese/Balinese/Batak/Buginese, BiDi isolation, and institution-approved primary religious corpus metadata.
-- **Evidence:** `SOURCE_OBSERVED` in `docs v2/` vs `docs/`.
-- **Recommended & `DOC-MIG-05` / `DOC-MIG-06` Update:** Preserve non-destructive Unicode policy as the v2.1 technical standard (`MULTISCRIPT_TEXT_AND_GRADING_POLICY.md` harmonized in `DOC-MIG-06` with `question-engine.js:L15-223,652-755` `VF-05` defects, `I18N-NORM-01..05` tests, and primary religious corpus metadata), escalate exact release priority (`OPEN-008`, Madrasah `OPEN-001`, religious corpus scope) for Owner decision, and record the `CODE_OBSERVED` UI reality established in `DOC-MIG-05` ([`UX_UI_SPECIFICATION.md §§6, 7, 9`](../../specification-baseline/design/UX_UI_SPECIFICATION.md#6-arabic-rtl-and-mixed-direction-requirements-proposal--open_question--conf-11-open-008-vf-07) & `SCR-STU-RTL-001`): `apps/web/index.html` loads `Nunito` / `Nunito Sans` only (`0` `dir="rtl"`, `0` `<bdi>`, `0` bundled OFL Arabic/regional fonts, `0` virtual Arabic keyboard or regional transliterator).
+- **Evidence:** `OWNER_DECISION` (`2026-12-05`), `SOURCE_OBSERVED` in `docs v2/` vs `docs/`.
+- **Outcome (`OWNER_DECISION`, `2026-12-05`):** Defer Arabic RTL UI, OFL fonts, Nusantara regional scripts, and Madrasah corpus (`EM-016..017b`) to Phase 6, while prioritizing the `VF-05` text comma normalization fix (`EM-005b` in `question-engine.js`) early. `CODE_OBSERVED` UI baseline (`Nunito` only, `0` `dir="rtl"`, `0` `<bdi>`, `0` bundled OFL Arabic/regional fonts) remains preserved honestly.
 
 ### `CONF-12`
 - **Category:** Assessment snapshot immutability, autosave concurrency & AI object ownership (`VF-04`, `VF-08..11`)
@@ -202,14 +203,14 @@
 ### `CONF-14`
 - **Category:** Missing repository governance/license files & unpinned external reference repo URLs
 - **Priority:** `P1`
-- **Status:** **`OPEN`** *(`DOC-MIG-04` documented missing root `LICENSE`/`NOTICE` & labeled all 17 external URLs unpinned discovery refs; awaiting Owner license choice)*
-- **Owner Decision Needed:** **YES** (repository license & third-party reuse policy)
-- **Target Resolution Task:** `DOC-MIG-04` / `DOC-MIG-09`
+- **Status:** **`RESOLVED`** *(`OWNER_DECISION` `2026-12-05` — **Proprietary** license; add `LICENSE`, `SECURITY.md`, and `THIRD_PARTY_NOTICES` pre-distribution; keep `17` external repos clean-room references only)*
+- **Owner Decision Needed:** **NO** *(resolved by explicit Owner sign-off on `2026-12-05`)*
+- **Target Resolution Task:** `DOC-MIG-04` / `DOC-MIG-09` -> Owner Sign-Off (`2026-12-05`)
 - **Conflicting Sources:**
   - Root repository lacks `LICENSE`, `NOTICE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `package.json` `"license"`, and agent instruction files (`AGENTS.md`/`CLAUDE.md`/`GEMINI.md`/`CODEX.md`) *(note: [`docs/README.md`](../../README.md) created in `DOC-MIG-03` Phase B)*.
   - [`SOURCES_AND_VERIFICATION.md`](../../specification-baseline/SOURCES_AND_VERIFICATION.md) and [`REPOSITORY_CATALOG.md`](../../specification-baseline/research/REPOSITORY_CATALOG.md) cite unpinned branch/repo URLs for external repos rather than immutable 40-char commit SHAs.
-- **Evidence:** `CODE_OBSERVED` at `48394156` (root file list & `package.json`) and `SOURCE_OBSERVED` in [`LICENSE_AND_REUSE_GUARDRAILS.md §6`](../../specification-baseline/research/LICENSE_AND_REUSE_GUARDRAILS.md#6-edumotion-repository-governance--license-gap-conf-14-open_question).
-- **`DOC-MIG-04` Progress & Remaining Owner Action:** All external repositories are now uniformly labeled `PUBLICLY_DOCUMENTED` / `NOT_INSPECTED` (unpinned URL) across `SOURCES_AND_VERIFICATION.md`, `REPOSITORY_CATALOG.md`, and `LICENSE_AND_REUSE_GUARDRAILS.md`, and the missing root `LICENSE`/`THIRD_PARTY_NOTICES` gap is escalated for Owner/legal resolution by `DOC-MIG-09`.
+- **Evidence:** `OWNER_DECISION` (`2026-12-05`), `CODE_OBSERVED` at `48394156` (root file list & `package.json`) and `SOURCE_OBSERVED` in [`LICENSE_AND_REUSE_GUARDRAILS.md §6`](../../specification-baseline/research/LICENSE_AND_REUSE_GUARDRAILS.md#6-edumotion-repository-governance--license-gap-conf-14-open_question).
+- **Outcome (`OWNER_DECISION`, `2026-12-05`):** Repository license is **Proprietary**; add root `LICENSE`, `SECURITY.md`, and `THIRD_PARTY_NOTICES` before distribution or font bundling. Keep all `17` external reference repositories as clean-room references only (`PUBLICLY_DOCUMENTED / NOT_INSPECTED`; do not execute `EM-000g` unless a specific repo is later selected for code/asset intake).
 
 ### `CONF-15`
 - **Category:** Retention, disposal & Git-tracking policy for untracked v2.1 input artifacts

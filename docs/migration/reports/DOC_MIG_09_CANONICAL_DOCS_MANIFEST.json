@@ -1,9 +1,9 @@
 {
   "manifest_version": "1.0",
   "generated_at": "2026-12-05",
-  "migration_task": "DOC-MIG-09",
-  "documentation_baseline_status": "READY_FOR_OWNER_REVIEW",
-  "runtime_implementation_status": "NOT_AUTHORIZED",
+  "migration_task": "DOC-MIG-09 (Owner Sign-Off Refreshed)",
+  "documentation_baseline_status": "OWNER_SIGNED_OFF_FOR_P0_AUDITS",
+  "runtime_implementation_status": "NO-GO / NOT_AUTHORIZED (EM-000b..e authorized; P0 hardening conditionally authorized post-EM-000b..e)",
   "pinned_codebase_sha": "48394156c20c6eee9fa0082a7247515541bf93ce",
   "original_v21_manifest_path": "docs/specification-baseline/MANIFEST.json",
   "original_v21_manifest_untouched": true,
@@ -20,10 +20,10 @@
     },
     {
       "path": "docs/README.md",
-      "raw_bytes": 18283,
-      "raw_sha256": "0b7dcdd6499170161ce923c40c4d9c446667cc4aa1cb2bdc8016a41afa969e70",
-      "lf_bytes": 18189,
-      "lf_sha256": "91a2dccc4e8beaf434489ad144c272e25b963a6c2a9e55222a29a812bada961c"
+      "raw_bytes": 18125,
+      "raw_sha256": "b1489cb735ef857778c7e5417ec70531b03eb48ecac52204f1348a11899b80f3",
+      "lf_bytes": 18031,
+      "lf_sha256": "bf41ea3376b83dde8e7db65bf6322273f818621484159ccde48ce9afc74cdf67"
     },
     {
       "path": "docs/DEPLOYMENT-RUNBOOK-AND-ROLLBACK.md",
@@ -41,10 +41,10 @@
     },
     {
       "path": "docs/specification-baseline/architecture/TECHNICAL_DESIGN_BASELINE.md",
-      "raw_bytes": 41310,
-      "raw_sha256": "defc7f2af5ee62e5c9a952e922081f22327e6bcf2a2e94293a303ea7f2fef319",
-      "lf_bytes": 40983,
-      "lf_sha256": "9ac76a730cfb75e8892a5de57f1d730c3e3afaead72d1ae849518de5ff2a32f3"
+      "raw_bytes": 41586,
+      "raw_sha256": "82e106cd7bdde7bb23cc24a49b202541d0efd0d3c4bffd5ae40cbfba49c4d38e",
+      "lf_bytes": 41259,
+      "lf_sha256": "f662592b1c0de10e6e7ee99b1ef1ab33bc897db4aee04e9994b4e27409c40292"
     },
     {
       "path": "docs/specification-baseline/AUDIT_COMPARISON_AND_UPGRADE_NOTES.md",
@@ -90,17 +90,17 @@
     },
     {
       "path": "docs/specification-baseline/implementation/IMPLEMENTATION_STATUS.md",
-      "raw_bytes": 10823,
-      "raw_sha256": "edb5eabba40fe822aa0f187f06e8751091fa81438ce193bf9d9cb0142ef538ba",
-      "lf_bytes": 10738,
-      "lf_sha256": "b0c33ffdf350fdb6a61baba6818e02b7ef0b019aa2b6043bc838f9de63d55be8"
+      "raw_bytes": 12214,
+      "raw_sha256": "be898e49ecdd6d9aab83e59eac07095eb8a37199be862d65b41470ff10467ff9",
+      "lf_bytes": 12128,
+      "lf_sha256": "a0382bef0e4e4f9dac4ab274f1e01f2f5201903c9c66b67f80ebcff898ca32b8"
     },
     {
       "path": "docs/specification-baseline/implementation/ROADMAP_AND_TASK_REGISTRY.md",
-      "raw_bytes": 45085,
-      "raw_sha256": "596a78765a0be2fd6e20a1d39ea33b8b37f2663d216960f4168fedfac0e89c27",
-      "lf_bytes": 44914,
-      "lf_sha256": "a6580304fcb1fd2d8332e3ead50b21f9507f8af6ad9ada81fd40398ac70b4bdd"
+      "raw_bytes": 45803,
+      "raw_sha256": "9b244be940e38db47b14488eb6b4f89cf427decd9e329538a5b04aec959b2bd8",
+      "lf_bytes": 45632,
+      "lf_sha256": "fe05118ff3b27776a9adf589b98fa23d02fcfcf761742c158a637ee3734c7ecd"
     },
     {
       "path": "docs/specification-baseline/implementation/SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md",
@@ -139,10 +139,10 @@
     },
     {
       "path": "docs/specification-baseline/product/DECISIONS_AND_OPEN_QUESTIONS.md",
-      "raw_bytes": 23363,
-      "raw_sha256": "7f71e3622834aedc175a3caba65b544c9625fb7382f4ef78b621dddfaeec9d97",
-      "lf_bytes": 23247,
-      "lf_sha256": "85814a7fcf5c3aeaa69e31ac933e356cdf1193d011bfd35bb1a301704823e9e1"
+      "raw_bytes": 27702,
+      "raw_sha256": "16999c9b6d606afd35d1022e06b412fe20af2556678e817dfe8695746987fbc3",
+      "lf_bytes": 27580,
+      "lf_sha256": "8c849d5b19d39fb41dd9b1b7c404d203ceb35abcb7539a408d650fb81fd21487"
     },
     {
       "path": "docs/specification-baseline/product/PRD.md",

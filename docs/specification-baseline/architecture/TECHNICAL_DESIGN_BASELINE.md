@@ -305,7 +305,7 @@ Normative specification lives in [`MULTISCRIPT_TEXT_AND_GRADING_POLICY.md`](MULT
 | **Operational Complexity & Cost** | **Zero new runtime infra**; simplifies `docker-compose.yml` (removes unused `redis` service & `depends_on` gate). | Adds Redis HA/Sentinel/cluster ops, memory sizing, and TLS/auth management in staging/production. |
 | **Concurrency & Rate-Limit Scaling** | `FOR UPDATE SKIP LOCKED` safely scales multiple API/worker replicas for moderate outbox throughput (`<= ~1k jobs/s`); multi-instance rate limiting can use reverse-proxy/edge limits (Nginx/Cloudflare) or a lightweight unlogged Postgres bucket table. | Superior for high-frequency ephemeral jobs (`> 10k jobs/s`), sub-millisecond distributed rate limiting across many API pods, or real-time WebSocket pub/sub (e.g., live CBT proctor broadcast `OPEN-004`). |
 
-- **Recommendation (`PROPOSAL` awaiting Owner sign-off on `CONF-09`):** Adopt **Option A** for initial production hardening (harden `outbox-worker.js` with `FOR UPDATE SKIP LOCKED`, lease expiry, backoff, and explicit unknown-handler failure; remove unused `redis` dependency from `docker-compose.yml` until needed) and revisit **Option B** only if measured outbox throughput, multi-pod in-app rate limiting, or real-time CBT proctoring (`OPEN-004`) demonstrates PostgreSQL contention.
+- **Approved Decision (`OWNER_DECISION`, `2026-12-05`, [`CONF-09`](../../migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-09) `RESOLVED`):** **Option A (PostgreSQL Outbox)** is approved. Use PostgreSQL Outbox (`FOR UPDATE SKIP LOCKED`, lease expiry, backoff, and explicit unknown-handler failure) + Postgres/Edge rate limiting, and remove the unused `redis:7-alpine` service footprint (`VF-06`) during P0 hardening. Revisit **Option B** only if measured outbox throughput, multi-pod in-app rate limiting, or real-time CBT proctoring (`OPEN-004`) later demonstrates PostgreSQL contention.
 
 ---
 
@@ -321,7 +321,7 @@ Publish freezes `assessment_question_snapshots` pinning exact `question_version_
 Enforce `SELECT ... FOR UPDATE`, committed expiry transitions, `transitionAssessmentSession()` state validation, monotonic `revision` autosave checks (`409 STALE_AUTOSAVE_REVISION`), atomic submit-vs-expiry resolution, and dynamic `release_at` evaluation (`SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md §5`).
 
 ### 12.4 Redis Is a Decision, Not an Assumption (`CONF-09` / `VF-06`)
-Resolved analytically via [`ADR-TECH-001`](#113-adr-tech-001-postgresql-transactional-outbox-vs-redis--bullmq-proposal--open_question--conf-09-vf-06) above; awaits Product Owner sign-off (`OPEN_QUESTION`).
+Resolved via `OWNER_DECISION` (`2026-12-05`, [`CONF-09`](../../migration/reports/DOC_MIG_01_CONFLICT_REGISTER.md#conf-09) `RESOLVED`) selecting **Option A (PostgreSQL Outbox)** in [`ADR-TECH-001`](#113-adr-tech-001-postgresql-transactional-outbox-vs-redis--bullmq-proposal--open_question--conf-09-vf-06) above; unused `redis:7-alpine` removal is queued during P0 hardening.
 
 ### 12.5 Production Security Configuration (`CONF-07` / `VF-01`, `VF-02`)
 Production boot (`NODE_ENV=production`) must fail closed on missing/weak/default `JWT_SECRET`, enabled `ALLOW_DEMO_PERSONA_LOGIN` or `AUTO_SEED_DEMO`, wildcard/missing `ALLOWED_ORIGINS`, or missing `DATABASE_URL` (`SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md §2`).
