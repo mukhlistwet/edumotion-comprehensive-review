@@ -9,15 +9,15 @@
 
 - **`BR-SEC-01`** `[CODE_OBSERVED / TEST_VERIFIED + PROPOSAL VF-08/09]` Every tenant-owned record has an explicit `tenant_id` scope or documented derivation path (`tenantId: null` reserved strictly for B2C personal/family learners or global platform curriculum items).
 - **`BR-SEC-02`** `[CODE_OBSERVED / TEST_VERIFIED + PROPOSAL VF-08/09]` Every read/write/action enforces RBAC (`14` roles, `32` permissions + `school_custom_roles`) and tenant/object scope server-side, including list, detail, export, download, cancel, retry, approve, publish, archive, and delete (`rbac-engine.js`, `authz-helpers.js`).
-- **`BR-SEC-03`** `[OWNER_DECISION + CODE_OBSERVED]` Hiding buttons in UI (`RoleScopeGuard.jsx`) is UX guidance only, never authorization; production startup must fail closed for demo persona login and missing secrets (`VF-01`, `VF-02` deferred to `DOC-MIG-06`).
+- **`BR-SEC-03`** `[OWNER_DECISION + CODE_OBSERVED]` Hiding buttons in UI (`RoleScopeGuard.jsx`) is UX guidance only, never authorization; production startup must fail closed for demo persona login and missing secrets (`VF-01`, `VF-02` audited in `DOC-MIG-06` [`SECURITY_FINDINGS_REGISTER.md`](../research/SECURITY_FINDINGS_REGISTER.md) / [`SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md`](../implementation/SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md) `CFG-FAIL-01..05`).
 - **`BR-SEC-04`** `[PROPOSAL / OPEN_QUESTION VF-08]` Background jobs (`ai-service.js`, `outbox-worker.js`) must re-check tenant/user ownership at execution time, not only at job creation.
-- **`BR-SEC-05`** `[CODE_OBSERVED / TEST_VERIFIED]` Cross-tenant and cross-parent negative tests must exist (`adapter-parity-and-rbac.test.js`, `security-outbox-and-domain.test.js`; additional `ai-service.js` & `assessment-service.js` negative tests queued for `DOC-MIG-06`).
+- **`BR-SEC-05`** `[CODE_OBSERVED / TEST_VERIFIED]` Cross-tenant and cross-parent negative tests must exist (`adapter-parity-and-rbac.test.js`, `security-outbox-and-domain.test.js`; `SEC-NEG-01..12` for `ai-service.js` & `assessment-service.js` specified in `DOC-MIG-06`).
 
 ## 2. Content versioning and publication (`BR-VER-*`)
 
 - **`BR-VER-01`** `[CODE_OBSERVED / TEST_VERIFIED]` Draft content (`draft`, `validation_failed`, `in_review`, `approved`) is never visible to students unless explicit author/reviewer preview permission exists (`ADR-007`).
 - **`BR-VER-02`** `[CODE_OBSERVED + PROPOSAL VF-10]` Published content uses immutable versions (`question_versions`) or immutable publication snapshots (`journey_chapter_snapshots`, `assessment_sessions.snapshots_json`).
-- **`BR-VER-03`** `[CODE_OBSERVED / TEST_VERIFIED QST-004]` Edits to `published` questions are blocked (`PUBLISHED_QUESTION_IMMUTABLE`) and must invoke `createNewVersion` (`version + 1`, `draft`); existing exams must continue referencing the version pinned at publish/start (`VF-10` audit in `DOC-MIG-06`).
+- **`BR-VER-03`** `[CODE_OBSERVED / TEST_VERIFIED QST-004]` Edits to `published` questions are blocked (`PUBLISHED_QUESTION_IMMUTABLE`) and must invoke `createNewVersion` (`version + 1`, `draft`); existing exams must continue referencing the version pinned at publish/start (`VF-10` audited as `RISK_PATH_CONFIRMED` in `DOC-MIG-06`; `ASM-SNAP-01..04` specified).
 - **`BR-VER-04`** `[CODE_OBSERVED]` Archiving (`archived`) prevents new assignment/publication without erasing historical attempts or ledger records.
 - **`BR-VER-05`** `[CODE_OBSERVED + PROPOSAL]` Publication/retraction and cross-tenant admin actions record actor, timestamp, and reason in `audit_logs` (`outbox_events` emitted for publish events).
 

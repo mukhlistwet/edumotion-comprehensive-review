@@ -156,7 +156,7 @@ Do not invent numeric targets before baseline measurement.
 
 ## 9. Product decisions that require owner approval
 
-See [`DECISIONS_AND_OPEN_QUESTIONS.md`](DECISIONS_AND_OPEN_QUESTIONS.md) (`CONF-03..06`, `CONF-11`, `CONF-14`, `CONF-15`, `ADR-001..010`, `ASM-DEC-01..10`, `LEG-OPEN-01..05`, `ADR-PROD-001..005`, `OPEN-001..012`). Anything not explicitly confirmed there must remain marked `OPEN_QUESTION` or `PROPOSAL`, never silently assumed by an agent.
+See [`DECISIONS_AND_OPEN_QUESTIONS.md`](DECISIONS_AND_OPEN_QUESTIONS.md) (`CONF-03..06`, `CONF-09`, `CONF-11`, `CONF-14`, `ADR-001..010`, `ASM-DEC-01..10`, `LEG-OPEN-01..05`, `ADR-PROD-001..005`, `ADR-TECH-001`, `OPEN-001..012`). Anything not explicitly confirmed there must remain marked `OPEN_QUESTION` or `PROPOSAL`, never silently assumed by an agent.
 
 ## 10. Current-product preservation requirement (v2.1)
 

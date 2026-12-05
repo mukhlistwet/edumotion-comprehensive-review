@@ -46,8 +46,8 @@ Do not expand these statements beyond the cited repository content. Branch heads
 
 16. EduMotion primary repository: https://github.com/mukhlistwet/edumotion-comprehensive-review (`commit 48394156c20c6eee9fa0082a7247515541bf93ce`)
 17. EduMotion canonical schema: [`apps/api/migrations/001_canonical_schema.sql`](../../apps/api/migrations/001_canonical_schema.sql) & [`002_indexes_and_guards.sql`](../../apps/api/migrations/002_indexes_and_guards.sql)
-18. EduMotion auth & token security: [`apps/api/src/services/auth-service.js`](../../apps/api/src/services/auth-service.js) & [`apps/api/src/security/tokens.js`](../../apps/api/src/security/tokens.js) *(security call-path reproduction deferred to `DOC-MIG-06`)*
-19. EduMotion AI & assessment services: [`apps/api/src/services/ai-service.js`](../../apps/api/src/services/ai-service.js) & [`apps/api/src/services/assessment-service.js`](../../apps/api/src/services/assessment-service.js) *(concurrency/ownership reproduction deferred to `DOC-MIG-06`)*
+18. EduMotion auth & token security: [`apps/api/src/services/auth-service.js`](../../apps/api/src/services/auth-service.js) & [`apps/api/src/security/tokens.js`](../../apps/api/src/security/tokens.js) *(source-path audit completed in `DOC-MIG-06`: [`research/SECURITY_FINDINGS_REGISTER.md`](research/SECURITY_FINDINGS_REGISTER.md); live reproduction queued in `EM-000b..e`)*
+19. EduMotion AI & assessment services: [`apps/api/src/services/ai-service.js`](../../apps/api/src/services/ai-service.js) & [`apps/api/src/services/assessment-service.js`](../../apps/api/src/services/assessment-service.js) *(source-path audit completed in `DOC-MIG-06`: [`research/SECURITY_FINDINGS_REGISTER.md`](research/SECURITY_FINDINGS_REGISTER.md); live reproduction queued in `EM-000b..e`)*
 20. EduMotion question & domain engines: [`packages/domain/src/question-engine.js`](../../packages/domain/src/question-engine.js) & [`packages/domain/src/`](../../packages/domain/src/index.js)
 
 ### 2.2 Additional External Discovery References (`PUBLICLY_DOCUMENTED` / `NOT_INSPECTED` — `CONF-14`, `CONF-16`)

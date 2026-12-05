@@ -60,10 +60,10 @@
 3. Previews in sanitized student delivery mode (`toStudentDeliveryDto`, zero answer-key leakage; `PROPOSAL` for print/export mode).
 4. Saves `draft`, submits to `in_review`, receives reviewer comments, revises (`approved`), and obtains `publisher` approval (`published`).
 5. Editing a `published` question (`createNewVersion`) creates a new `version + 1` `draft`; `published` versions remain immutable.
-6. Existing exam snapshots continue referencing the pinned version (`verify publish vs attempt pinning in VF-10 / DOC-MIG-06`).
+6. Existing exam snapshots continue referencing the pinned version (`VF-10` audited as `RISK_PATH_CONFIRMED` in `DOC-MIG-06`; `ASM-SNAP-01..04` queued in `EM-011`).
 
 ## J-06 — AI-assisted question generation
-- **Status & Evidence:** **`PARTIAL` (`CODE_OBSERVED` / `TEST_VERIFIED` Mock Pipeline; `PROPOSAL` Live Provider & Document Ingestion)** — `AIQuestionGeneratorPage.jsx`, `ai-pipeline.js` 9-stage deterministic verifier (`AIQ-001..010`), `$1.00` `budgetCapUsd`, and strict `draft`-only acceptance (`promoteGeneratedItemToDraft`) are `CODE_OBSERVED` / `TEST_VERIFIED`. Backend `ai-service.js` currently uses mock deterministic math output (`VF-04`), file upload PDF/DOCX/OCR ingestion is `NOT_IMPLEMENTED` (`OPEN-006`/`007`), and `VF-08` run/item object ownership audit is scheduled in `DOC-MIG-06`.
+- **Status & Evidence:** **`PARTIAL` (`CODE_OBSERVED` / `TEST_VERIFIED` Mock Pipeline; `PROPOSAL` Live Provider & Document Ingestion)** — `AIQuestionGeneratorPage.jsx`, `ai-pipeline.js` 9-stage deterministic verifier (`AIQ-001..010`), `$1.00` `budgetCapUsd`, and strict `draft`-only acceptance (`promoteGeneratedItemToDraft`) are `CODE_OBSERVED` / `TEST_VERIFIED`. Backend `ai-service.js` currently uses mock deterministic math output (`VF-04`), file upload PDF/DOCX/OCR ingestion is `NOT_IMPLEMENTED` (`OPEN-006`/`007`), and `VF-04` / `VF-08` run/item object ownership call paths were source-path audited in `DOC-MIG-06` (`RISK_PATH_CONFIRMED` in `SECURITY_FINDINGS_REGISTER.md`; remediation queued in `EM-001` / `EM-014b`).
 - **Mapped Legacy IDs:** `FEAT-AIQ-01..03`, `AIQ-001..010`, `LEG-OPEN-03`.
 
 1. *(PROPOSAL `OPEN-006`)* Teacher uploads approved source material or selects an authorized repository document; Phase 1–4 uses curriculum/topic/competency brief directly (`/studio/ai-generator`).
@@ -86,17 +86,17 @@
 3. Defines blueprint: outcome weights, topic distribution, difficulty, question types, and total score (`hearts` prohibited).
 4. Selects approved question versions or controlled draft pool (`J-05`).
 5. System validates blueprint constraints, duplicate/exposure policy, score totals, and access.
-6. Reviewer approves; system publishes immutable assessment snapshot and participant assignments (`VF-10` audit in `DOC-MIG-06`).
+6. Reviewer approves; system publishes immutable assessment snapshot and participant assignments (`VF-10` audited as `RISK_PATH_CONFIRMED` in `DOC-MIG-06`; `ASM-SNAP-01..04` queued).
 7. Students see the assessment only when permitted.
 
 ## J-08 — Student takes exam
-- **Status & Evidence:** **`CODE_OBSERVED` / `TEST_VERIFIED` (Tryout/UTS Baseline; Hardening Audit in `DOC-MIG-06`)** — `AssessmentPages.jsx` (`/student/assessments*`), `assessment-engine.js`, `assessment-service.js`, `ASM-001..008` verify server-authoritative timer (`serverNowMs` skew tolerance), no hearts, idempotent autosave & submit (`withTransactionIdempotency`), and zero XP effect on score. Enrollment eligibility (`VF-09`), publish-version snapshot (`VF-10`), monotonic revision / submit-expiry race (`VF-11`), and offline IndexedDB buffer (`PROPOSAL`) are tracked in `DOC-MIG-06`.
+- **Status & Evidence:** **`CODE_OBSERVED` / `TEST_VERIFIED` (Tryout/UTS Baseline; `VF-09..11` Audited in `DOC-MIG-06`)** — `AssessmentPages.jsx` (`/student/assessments*`), `assessment-engine.js`, `assessment-service.js`, `ASM-001..008` verify server-authoritative timer (`serverNowMs` skew tolerance), no hearts, idempotent autosave & submit (`withTransactionIdempotency`), and zero XP effect on score. Enrollment eligibility (`VF-09`), publish-version snapshot (`VF-10`), and monotonic revision / submit-expiry race (`VF-11`) were source-path audited (`RISK_PATH_CONFIRMED`) in `DOC-MIG-06` (`SECURITY_AND_ASSESSMENT_HARDENING_PLAN.md`), while offline IndexedDB buffer remains `PROPOSAL`.
 - **Mapped Legacy IDs:** `FEAT-ASM-01..03`, `ASM-001..007`.
 
-1. Student opens assigned assessment (`/student/assessments`); server checks identity, tenant, enrollment, schedule, attempt allowance, and status (`VF-09` audit in `DOC-MIG-06`).
+1. Student opens assigned assessment (`/student/assessments`); server checks identity, tenant, enrollment, schedule, attempt allowance, and status (`VF-09` `RISK_PATH_CONFIRMED` in `DOC-MIG-06`; `SEC-NEG-06..09` queued).
 2. Student confirms instructions and starts; server creates attempt (`assessment_sessions`) and records authoritative `started_at` / `expires_at`.
 3. Exam loads pinned `snapshots_json` (allowlisted student DTO, no `authoringSnapshot`).
-4. Answers and bookmarks autosave (`PUT /responses/{snapshotId}`) with idempotent writes and clear save status (`VF-11` monotonic revision audit in `DOC-MIG-06`).
+4. Answers and bookmarks autosave (`PUT /responses/{snapshotId}`) with idempotent writes and clear save status (`VF-11` monotonic revision `RISK_PATH_CONFIRMED` in `DOC-MIG-06`; `ASM-RACE-01` queued).
 5. Student can navigate, flag for review, and resume active session (`created`/`started`).
 6. On manual submit or expiry, server grades objective items deterministically and finalizes idempotently (`ASM-004`).
 7. Student receives submission receipt (`/result/:sessionId`); answer keys and explanations remain hidden while `releaseAt > serverNow` (`ASM-006`, `LEG-OPEN-02`).
